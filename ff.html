@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RevoTale // Field Site</title>
+    <meta
+      name="description"
+      content="A standalone concept landing page for RevoTale: browser games, utilities, open-source systems, self-hosted services, and field notes."
+    />
+    <style>
+      :root {
+        --bg: #0b1014;
+        --bg-deep: #090d10;
+        --panel: rgba(17, 24, 28, 0.88);
+        --text: #edf0e7;
+        --muted: #94a19d;
+        --ink: #111515;
+        --amber: #ff8f2a;
+        --amber-glow: rgba(255, 143, 42, 0.45);
+        --ice: #89d6ff;
+        --rail-w: 14rem;
+        --radius-lg: 30px;
+        --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.45);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Trebuchet MS", "Arial Narrow", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top right, rgba(255, 143, 42, 0.12), transparent 24rem),
+          radial-gradient(circle at 14% 18%, rgba(137, 214, 255, 0.12), transparent 20rem),
+          linear-gradient(180deg, #11181e 0%, var(--bg) 38%, var(--bg-deep) 100%);
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.025) 0,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px,
+            transparent 4px
+          );
+        opacity: 0.24;
+        mix-blend-mode: screen;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .shell {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(13rem, var(--rail-w)) 1fr;
+        min-height: 100vh;
+      }
+
+      .nav-rail {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        padding: 1.25rem 1rem 1.25rem 1.25rem;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 14rem),
+          linear-gradient(180deg, rgba(10, 14, 18, 0.97), rgba(8, 11, 14, 0.84));
+        backdrop-filter: blur(18px);
+        overflow: hidden;
+      }
+
+      .nav-rail::before,
+      .nav-rail::after {
+        content: "";
+        position: absolute;
+        left: 2.15rem;
+        width: 1px;
+      }
+
+      .nav-rail::before {
+        top: 8.25rem;
+        bottom: 7rem;
+        background: linear-gradient(180deg, var(--amber), rgba(137, 214, 255, 0.18));
+        box-shadow: 0 0 18px var(--amber-glow);
+      }
+
+      .nav-rail::after {
+        top: 0;
+        bottom: 0;
+        background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+        transform: translateX(2.75rem);
+        opacity: 0.4;
+      }
+
+      .brand {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 2rem;
+        padding: 0.95rem 1rem 1.05rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.035);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+
+      .brand small,
+      .section-label,
+      .eyebrow,
+      .rail-link .index,
+      .pill,
+      .signal span {
+        font-family: "Courier New", "SFMono-Regular", monospace;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .brand small {
+        display: block;
+        color: var(--amber);
+        font-size: 0.66rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .brand strong {
+        display: block;
+        font-size: 1.45rem;
+        letter-spacing: 0.06em;
+      }
+
+      .brand p {
+        margin: 0.6rem 0 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+        line-height: 1.45;
+      }
+
+      .rail-links {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 0.65rem;
+      }
+
+      .rail-link {
+        position: relative;
+        display: grid;
+        grid-template-columns: 2.75rem 1fr;
+        gap: 0.9rem;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0.4rem 0.75rem 0.4rem 0;
+        color: var(--muted);
+        transition: color 180ms ease, transform 180ms ease;
+      }
+
+      .rail-link:hover,
+      .rail-link.active {
+        color: var(--text);
+        transform: translateX(0.2rem);
+      }
+
+      .rail-link .node {
+        position: relative;
+        width: 0.95rem;
+        height: 0.95rem;
+        margin-inline: auto;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(11, 16, 20, 0.95);
+        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.03);
+      }
+
+      .rail-link.active .node,
+      .rail-link:hover .node {
+        border-color: var(--amber);
+        background: radial-gradient(circle, rgba(255, 143, 42, 0.8), rgba(255, 143, 42, 0.05));
+        box-shadow:
+          0 0 0 5px rgba(255, 143, 42, 0.09),
+          0 0 16px rgba(255, 143, 42, 0.35);
+      }
+
+      .rail-link .index {
+        display: block;
+        font-size: 0.62rem;
+        opacity: 0.8;
+        margin-bottom: 0.2rem;
+      }
+
+      .rail-link .label {
+        display: block;
+        font-size: 0.92rem;
+        letter-spacing: 0.04em;
+      }
+
+      .rail-footer {
+        position: absolute;
+        right: 1rem;
+        bottom: 1.25rem;
+        left: 1.25rem;
+        padding: 0.9rem 1rem;
+        border-radius: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background:
+          linear-gradient(135deg, rgba(255, 143, 42, 0.12), transparent 44%),
+          rgba(255, 255, 255, 0.03);
+      }
+
+      .rail-footer p {
+        margin: 0.35rem 0 0;
+        color: var(--muted);
+        font-size: 0.76rem;
+        line-height: 1.45;
+      }
+
+      .content {
+        position: relative;
+        padding: 1.4rem;
+      }
+
+      .bionic-lines {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .bionic-lines span {
+        position: absolute;
+        display: block;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--ice), transparent);
+        box-shadow: 0 0 18px rgba(137, 214, 255, 0.28);
+        opacity: 0.38;
+        transform-origin: left center;
+        animation: pulse 7s ease-in-out infinite;
+      }
+
+      .bionic-lines span::before,
+      .bionic-lines span::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 0.42rem;
+        height: 0.42rem;
+        border-radius: 999px;
+        background: rgba(137, 214, 255, 0.65);
+        transform: translateY(-50%);
+      }
+
+      .bionic-lines span::before {
+        left: 0;
+      }
+
+      .bionic-lines span::after {
+        right: 0;
+      }
+
+      .bionic-lines .l1 {
+        top: 9%;
+        left: 28%;
+        width: 26rem;
+        transform: rotate(8deg);
+      }
+
+      .bionic-lines .l2 {
+        top: 28%;
+        right: 7%;
+        width: 18rem;
+        transform: rotate(-32deg);
+        animation-delay: -2s;
+      }
+
+      .bionic-lines .l3 {
+        top: 50%;
+        left: 22%;
+        width: 22rem;
+        transform: rotate(-12deg);
+        animation-delay: -3.5s;
+      }
+
+      .bionic-lines .l4 {
+        bottom: 18%;
+        right: 18%;
+        width: 20rem;
+        transform: rotate(20deg);
+        animation-delay: -1s;
+      }
+
+      .bionic-lines .l5 {
+        bottom: 9%;
+        left: 18%;
+        width: 28rem;
+        transform: rotate(-6deg);
+        animation-delay: -4.2s;
+      }
+
+      .stage,
+      .section {
+        position: relative;
+        margin: 0 auto 1.2rem;
+        max-width: 92rem;
+        overflow: clip;
+      }
+
+      .stage {
+        min-height: calc(100vh - 2.8rem);
+        display: grid;
+        align-items: stretch;
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(19rem, 0.95fr);
+        gap: 1rem;
+        min-height: 100%;
+      }
+
+      .hero-panel,
+      .display-panel,
+      .service-card,
+      .project-card,
+      .journal-card,
+      .contact-panel {
+        position: relative;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .hero-panel {
+        padding: clamp(1.6rem, 3vw, 2.8rem);
+        background:
+          linear-gradient(135deg, rgba(255, 143, 42, 0.14), transparent 24%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 30%),
+          var(--panel);
+      }
+
+      .hero-panel::before,
+      .display-panel::before,
+      .service-card::before,
+      .project-card::before,
+      .journal-card::before,
+      .contact-panel::before {
+        content: "";
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        width: 4rem;
+        height: 0.32rem;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--amber), transparent);
+        opacity: 0.9;
+      }
+
+      .hero-panel::after {
+        content: "";
+        position: absolute;
+        inset: auto 1.25rem 1.25rem auto;
+        width: 11rem;
+        height: 11rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 28px;
+        background:
+          linear-gradient(135deg, transparent 48%, rgba(137, 214, 255, 0.18)),
+          repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 11px,
+            rgba(255, 255, 255, 0.03) 11px,
+            rgba(255, 255, 255, 0.03) 12px
+          );
+        opacity: 0.85;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-size: 0.72rem;
+        color: var(--amber);
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 1rem;
+        height: 1px;
+        background: currentColor;
+      }
+
+      .section-label {
+        font-size: 0.68rem;
+        color: rgba(237, 240, 231, 0.62);
+      }
+
+      .display-panel .section-label,
+      .white-card span,
+      .signal span {
+        color: rgba(17, 21, 21, 0.55);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-weight: 700;
+        line-height: 0.95;
+        letter-spacing: 0.02em;
+      }
+
+      h1 {
+        margin-top: 1rem;
+        font-size: clamp(3.5rem, 8vw, 7.1rem);
+        max-width: 11ch;
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        max-width: 42rem;
+      }
+
+      .hero-copy p {
+        max-width: 37rem;
+        margin: 1.2rem 0 0;
+        font-size: clamp(1rem, 2vw, 1.18rem);
+        line-height: 1.75;
+        color: #d5dbd0;
+      }
+
+      .hero-note {
+        margin-top: 1.5rem;
+        padding: 1rem 1.1rem;
+        width: min(100%, 34rem);
+        border-left: 3px solid var(--amber);
+        border-radius: 0 1rem 1rem 0;
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--muted);
+      }
+
+      .hero-actions,
+      .meta-row,
+      .project-meta,
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      .hero-actions {
+        margin-top: 1.7rem;
+      }
+
+      .button,
+      .ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3.1rem;
+        padding: 0.85rem 1.25rem;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-size: 0.92rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+      }
+
+      .button {
+        background: linear-gradient(135deg, var(--amber), #ffb057);
+        color: #1b1308;
+        box-shadow: 0 12px 30px rgba(255, 143, 42, 0.28);
+      }
+
+      .ghost {
+        border-color: rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text);
+      }
+
+      .button:hover,
+      .ghost:hover {
+        transform: translateY(-2px);
+      }
+
+      .meta-row {
+        margin-top: 1.65rem;
+      }
+
+      .pill {
+        padding: 0.55rem 0.82rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+        font-size: 0.68rem;
+        color: #c3cac1;
+      }
+
+      .display-panel {
+        display: grid;
+        gap: 1rem;
+        padding: 1.45rem;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(231, 228, 219, 0.86));
+        color: var(--ink);
+      }
+
+      .display-panel::after {
+        content: "";
+        position: absolute;
+        inset: auto 1.1rem 1.1rem auto;
+        width: 6.5rem;
+        height: 6.5rem;
+        border-radius: 50%;
+        border: 10px solid rgba(17, 21, 21, 0.08);
+        box-shadow: inset 0 0 0 6px rgba(137, 214, 255, 0.2);
+      }
+
+      .signal {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+
+      .signal > div,
+      .white-card {
+        padding: 0.9rem 0.95rem;
+        border-radius: 1rem;
+        background: rgba(17, 21, 21, 0.05);
+        border: 1px solid rgba(17, 21, 21, 0.08);
+      }
+
+      .signal strong {
+        font-size: 1.7rem;
+        line-height: 1;
+      }
+
+      .white-card p {
+        margin: 0.45rem 0 0;
+        font-size: 0.93rem;
+        line-height: 1.6;
+        color: rgba(17, 21, 21, 0.76);
+      }
+
+      .white-card ul {
+        margin: 0.8rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .white-card li {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.52rem 0;
+        border-bottom: 1px solid rgba(17, 21, 21, 0.08);
+        font-size: 0.9rem;
+      }
+
+      .white-card li:last-child {
+        border-bottom: 0;
+      }
+
+      .section {
+        padding: clamp(1rem, 2vw, 1.25rem);
+      }
+
+      .section-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 1rem;
+      }
+
+      .section-head {
+        margin-bottom: 1.5rem;
+      }
+
+      .section-head h2 {
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        margin-top: 0.55rem;
+      }
+
+      .section-head p {
+        max-width: 44rem;
+        margin: 0.95rem 0 0;
+        color: var(--muted);
+        font-size: 1.02rem;
+        line-height: 1.8;
+      }
+
+      .service-matrix,
+      .project-grid,
+      .journal-grid {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .service-matrix {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .service-card,
+      .project-card,
+      .journal-card,
+      .contact-panel {
+        padding: 1.3rem 1.2rem 1.2rem;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 26%),
+          rgba(12, 17, 21, 0.86);
+      }
+
+      .service-card h3,
+      .project-card h3,
+      .journal-card h3 {
+        margin-top: 1.1rem;
+        font-size: 1.55rem;
+      }
+
+      .service-card p,
+      .project-card p,
+      .journal-card p,
+      .contact-panel p {
+        margin: 0.85rem 0 0;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .service-card ul {
+        margin: 1rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .service-card li {
+        position: relative;
+        margin-top: 0.52rem;
+        padding-left: 1rem;
+        color: #d4dad1;
+      }
+
+      .service-card li::before {
+        content: "";
+        position: absolute;
+        top: 0.6rem;
+        left: 0;
+        width: 0.4rem;
+        height: 1px;
+        background: var(--amber);
+      }
+
+      .services-note {
+        display: grid;
+        align-content: start;
+        gap: 1rem;
+      }
+
+      .panel-stack {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .project-card {
+        min-height: 16rem;
+      }
+
+      .project-meta {
+        margin-top: 1rem;
+      }
+
+      .project-meta .pill {
+        font-size: 0.62rem;
+      }
+
+      .project-card strong {
+        display: inline-block;
+        margin-top: 0.95rem;
+        color: var(--amber);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-size: 0.82rem;
+      }
+
+      .journal-grid {
+        grid-template-columns: 1.2fr 1fr 1fr;
+      }
+
+      .journal-card.featured {
+        background:
+          linear-gradient(180deg, rgba(255, 143, 42, 0.14), transparent 30%),
+          rgba(12, 17, 21, 0.88);
+      }
+
+      .contact-panel {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 1rem;
+      }
+
+      .contact-panel .right-panel {
+        padding: 1rem;
+        border-radius: 1.2rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .contact-actions {
+        margin-top: 1.5rem;
+      }
+
+      .footer-line {
+        margin-top: 1.2rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        color: #c7cec5;
+      }
+
+      .footer-line strong {
+        color: var(--amber);
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.24;
+          transform: translateY(0) scaleX(1) rotate(var(--rotation, 0deg));
+        }
+        50% {
+          opacity: 0.56;
+          transform: translateY(-0.1rem) scaleX(1.02) rotate(var(--rotation, 0deg));
+        }
+      }
+
+      @media (max-width: 1100px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-rail {
+          position: sticky;
+          z-index: 20;
+          height: auto;
+          padding: 1rem;
+          border-right: 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-rail::before,
+        .nav-rail::after,
+        .rail-footer p {
+          display: none;
+        }
+
+        .brand {
+          margin-bottom: 0.85rem;
+        }
+
+        .rail-links {
+          grid-auto-flow: column;
+          grid-auto-columns: minmax(10rem, 1fr);
+          overflow-x: auto;
+          padding-bottom: 0.25rem;
+        }
+
+        .rail-link {
+          padding: 0.6rem 0.85rem;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.03);
+        }
+
+        .rail-footer {
+          position: static;
+          margin-top: 0.85rem;
+          left: auto;
+          right: auto;
+          bottom: auto;
+        }
+
+        .content {
+          padding: 1rem;
+        }
+
+        .stage {
+          min-height: auto;
+        }
+
+        .hero,
+        .section-grid,
+        .contact-panel,
+        .journal-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .project-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 760px) {
+        h1 {
+          font-size: clamp(2.6rem, 16vw, 4.2rem);
+        }
+
+        .service-matrix,
+        .project-grid,
+        .signal {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-panel,
+        .display-panel,
+        .service-card,
+        .project-card,
+        .journal-card,
+        .contact-panel {
+          border-radius: 1.5rem;
+        }
+
+        .content,
+        .section {
+          padding-inline: 0.8rem;
+        }
+
+        .bionic-lines .l1,
+        .bionic-lines .l3,
+        .bionic-lines .l5 {
+          width: 14rem;
+        }
+
+        .bionic-lines .l2,
+        .bionic-lines .l4 {
+          width: 10rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bionic-lines" aria-hidden="true">
+      <span class="l1" style="--rotation: 8deg"></span>
+      <span class="l2" style="--rotation: -32deg"></span>
+      <span class="l3" style="--rotation: -12deg"></span>
+      <span class="l4" style="--rotation: 20deg"></span>
+      <span class="l5" style="--rotation: -6deg"></span>
+    </div>
+
+    <div class="shell">
+      <aside class="nav-rail">
+        <div class="brand">
+          <small>Field Site / 2026</small>
+          <strong>RevoTale</strong>
+          <p>
+            Independent software outpost. Games, tools, systems, and notes
+            released without corporate theater.
+          </p>
+        </div>
+
+        <nav class="rail-links" aria-label="Section navigation">
+          <a class="rail-link active" href="#dock" data-section-link="dock">
+            <span class="node" aria-hidden="true"></span>
+            <span>
+              <span class="index">00</span>
+              <span class="label">Dock</span>
+            </span>
+          </a>
+          <a class="rail-link" href="#services" data-section-link="services">
+            <span class="node" aria-hidden="true"></span>
+            <span>
+              <span class="index">01</span>
+              <span class="label">Services</span>
+            </span>
+          </a>
+          <a class="rail-link" href="#products" data-section-link="products">
+            <span class="node" aria-hidden="true"></span>
+            <span>
+              <span class="index">02</span>
+              <span class="label">Products</span>
+            </span>
+          </a>
+          <a class="rail-link" href="#systems" data-section-link="systems">
+            <span class="node" aria-hidden="true"></span>
+            <span>
+              <span class="index">03</span>
+              <span class="label">Systems</span>
+            </span>
+          </a>
+          <a class="rail-link" href="#journal" data-section-link="journal">
+            <span class="node" aria-hidden="true"></span>
+            <span>
+              <span class="index">04</span>
+              <span class="label">Journal</span>
+            </span>
+          </a>
+          <a class="rail-link" href="#contact" data-section-link="contact">
+            <span class="node" aria-hidden="true"></span>
+            <span>
+              <span class="index">05</span>
+              <span class="label">Contact</span>
+            </span>
+          </a>
+        </nav>
+
+        <div class="rail-footer">
+          <small class="section-label">Transit Readout</small>
+          <p id="rail-status">
+            Active channel: Dock. Ambient state: online, low noise, clear
+            signal.
+          </p>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="stage" id="dock" data-section>
+          <div class="hero">
+            <article class="hero-panel">
+              <span class="eyebrow">Software / Games / Notes</span>
+              <div class="hero-copy">
+                <h1>Build worlds. Ship tools. Leave signals.</h1>
+                <p>
+                  RevoTale already spans browser games, blog notes, utilities,
+                  open-source packages, and self-hosted public services. This
+                  concept turns that mix into a sharper identity: not a formal
+                  organization, but a compact software lab that keeps shipping
+                  strange, useful, and lightweight things.
+                </p>
+                <p class="hero-note">
+                  The atmosphere borrows from industrial research facilities and
+                  clean test chambers: hazard warmth, sterile light, hard edges,
+                  and visible infrastructure. It feels engineered, not polished
+                  into corporate anonymity.
+                </p>
+              </div>
+
+              <div class="hero-actions">
+                <a class="button" href="#services">Enter Field Map</a>
+                <a class="ghost" href="#products">Inspect Releases</a>
+              </div>
+
+              <div class="meta-row">
+                <span class="pill">Browser Games</span>
+                <span class="pill">Utilities</span>
+                <span class="pill">Open Source</span>
+                <span class="pill">Self-Hosted Nodes</span>
+                <span class="pill">Notes &amp; Micro Tales</span>
+              </div>
+            </article>
+
+            <aside class="display-panel">
+              <div>
+                <span class="section-label">Current Positioning</span>
+                <h2 style="margin-top: 0.65rem; font-size: clamp(2rem, 4vw, 3rem); line-height: 1;">
+                  A non-corporate software station.
+                </h2>
+              </div>
+
+              <div class="signal">
+                <div>
+                  <span>Games</span>
+                  <strong>01</strong>
+                </div>
+                <div>
+                  <span>Utilities</span>
+                  <strong>04</strong>
+                </div>
+                <div>
+                  <span>Self-hosted</span>
+                  <strong>03</strong>
+                </div>
+                <div>
+                  <span>Open source</span>
+                  <strong>04</strong>
+                </div>
+              </div>
+
+              <div class="white-card">
+                <span>Observed Assets</span>
+                <p>
+                  Battleship by Link, Record Randomizer, URL Encoder/Decoder,
+                  Video Speed Changer, Screen Fill Gallery, Lovely Eye,
+                  Scroll restoration for Next.js, Watcharr, Gatus, and Memos.
+                </p>
+              </div>
+
+              <div class="white-card">
+                <span>Voice Calibration</span>
+                <ul>
+                  <li><span>Identity</span> <strong>Independent lab</strong></li>
+                  <li><span>Tone</span> <strong>Measured / curious</strong></li>
+                  <li><span>Promise</span> <strong>Useful software</strong></li>
+                  <li><span>Method</span> <strong>Small, direct, open</strong></li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section" id="services" data-section>
+          <div class="section-grid">
+            <div>
+              <div class="section-head">
+                <span class="eyebrow">Service Architecture</span>
+                <h2>More than a link list.</h2>
+                <p>
+                  The current site proves range. This redesign reframes that
+                  range into service lines, so RevoTale reads as a software
+                  maker with clear operating modes instead of a loose collection
+                  of pages.
+                </p>
+              </div>
+
+              <div class="service-matrix">
+                <article class="service-card">
+                  <span class="section-label">01 / Interactive Products</span>
+                  <h3>Browser Games</h3>
+                  <p>
+                    Lightweight online games with instant entry, no installs,
+                    and direct sharing. Built for short frictionless play.
+                  </p>
+                  <ul>
+                    <li>Battleship by Link as the lead social game</li>
+                    <li>Fast-loading layouts for any device</li>
+                    <li>Clear updates and changelog visibility</li>
+                  </ul>
+                </article>
+
+                <article class="service-card">
+                  <span class="section-label">02 / Everyday Software</span>
+                  <h3>Utility Tools</h3>
+                  <p>
+                    Simple tools that solve one problem cleanly, mostly in the
+                    browser, often with privacy-preserving local processing.
+                  </p>
+                  <ul>
+                    <li>Record Randomizer and URL Encoder/Decoder</li>
+                    <li>Video Speed Changer with client-side processing</li>
+                    <li>Screen Fill Gallery for immersive layouts</li>
+                  </ul>
+                </article>
+
+                <article class="service-card">
+                  <span class="section-label">03 / Infra Mindset</span>
+                  <h3>Open Source Systems</h3>
+                  <p>
+                    Public components and small systems released to be reused,
+                    self-hosted, or studied without platform lock-in.
+                  </p>
+                  <ul>
+                    <li>Lovely Eye analytics</li>
+                    <li>Scroll restoration for Next.js</li>
+                    <li>Focused plugins and framework helpers</li>
+                  </ul>
+                </article>
+
+                <article class="service-card">
+                  <span class="section-label">04 / Narrative Layer</span>
+                  <h3>Writing &amp; Research</h3>
+                  <p>
+                    Notes, engineering posts, reflections, and micro tales that
+                    document process instead of hiding it behind marketing copy.
+                  </p>
+                  <ul>
+                    <li>Daily coder logs and changelogs</li>
+                    <li>Micro tales and reflections</li>
+                    <li>Technical essays with real tradeoffs</li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+
+            <div class="services-note">
+              <article class="service-card">
+                <span class="section-label">Positioning Shift</span>
+                <h3>Independent software, not organizational theater.</h3>
+                <p>
+                  The page should say this directly. RevoTale is not a glossy
+                  agency or startup persona. It is an active workshop that
+                  designs software, operates a few public services, writes down
+                  experiments, and occasionally turns code into play.
+                </p>
+              </article>
+
+              <div class="panel-stack">
+                <article class="service-card">
+                  <span class="section-label">Suggested Navigation Logic</span>
+                  <h3>Transit rail</h3>
+                  <p>
+                    A vertical station map replaces a standard header. It feels
+                    like moving through a facility: Dock, Services, Products,
+                    Systems, Journal, Contact.
+                  </p>
+                </article>
+
+                <article class="service-card">
+                  <span class="section-label">Visual Protocol</span>
+                  <h3>Bionic lines</h3>
+                  <p>
+                    Animated linework threads through the page like exposed
+                    control circuitry, giving the design a live-infrastructure
+                    feel without turning it into a neon cyberpunk cliché.
+                  </p>
+                </article>
+
+                <article class="service-card">
+                  <span class="section-label">Expansion Room</span>
+                  <h3>Ready for more services</h3>
+                  <p>
+                    The grid can grow into consulting, experimental prototypes,
+                    or custom software systems later without redesigning the
+                    entire site structure.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="products" data-section>
+          <div class="section-head">
+            <span class="eyebrow">Product Signals</span>
+            <h2>What the site already proves.</h2>
+            <p>
+              These cards are based on public RevoTale offerings today. They
+              show the mix of playful products, practical tools, and software
+              infrastructure the brand already carries.
+            </p>
+          </div>
+
+          <div class="project-grid">
+            <article class="project-card">
+              <span class="section-label">Browser Game</span>
+              <h3>Battleship by Link</h3>
+              <p>
+                Social multiplayer in the browser with instant invites and no
+                installation barrier. A good flagship because it is simple,
+                memorable, and human.
+              </p>
+              <div class="project-meta">
+                <span class="pill">Instant link play</span>
+                <span class="pill">Mobile friendly</span>
+              </div>
+              <strong>Lead game signal</strong>
+            </article>
+
+            <article class="project-card">
+              <span class="section-label">Utilities</span>
+              <h3>Daily Tool Shelf</h3>
+              <p>
+                Record Randomizer, URL Encoder/Decoder, Video Speed Changer,
+                and Screen Fill Gallery make the utility section feel like a
+                practical instrument wall rather than a dump of small apps.
+              </p>
+              <div class="project-meta">
+                <span class="pill">Single-purpose</span>
+                <span class="pill">Fast interactions</span>
+              </div>
+              <strong>Everyday usefulness</strong>
+            </article>
+
+            <article class="project-card">
+              <span class="section-label">Open Source</span>
+              <h3>Shared Components</h3>
+              <p>
+                Lovely Eye analytics, reCAPTCHA V3 for React, Scroll
+                restoration for Next.js, and the Obsidian tag distributor show
+                a clear bias toward compact, reusable software parts.
+              </p>
+              <div class="project-meta">
+                <span class="pill">Reusable</span>
+                <span class="pill">Inspectable</span>
+              </div>
+              <strong>Public code path</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="systems" data-section>
+          <div class="section-head">
+            <span class="eyebrow">Systems Layer</span>
+            <h2>Self-hosted and visibly operational.</h2>
+            <p>
+              RevoTale already runs public-facing services. This section treats
+              them as active infrastructure, not footer links: personal media
+              tracking with Watcharr, public monitoring with Gatus, and note
+              systems via Memos.
+            </p>
+          </div>
+
+          <div class="project-grid">
+            <article class="project-card">
+              <span class="section-label">Self-hosted Node</span>
+              <h3>Watcharr</h3>
+              <p>
+                Media tracking, watched lists, and a clean UI. Presented here as
+                part of a living service layer rather than a side experiment.
+              </p>
+              <div class="project-meta">
+                <span class="pill">Movies / TV / Games</span>
+                <span class="pill">Auth ready</span>
+              </div>
+              <strong>Personal system</strong>
+            </article>
+
+            <article class="project-card">
+              <span class="section-label">Status Surface</span>
+              <h3>Gatus</h3>
+              <p>
+                Public uptime visibility is a strong trust signal. It reinforces
+                the lab identity: services are real, monitored, and accountable.
+              </p>
+              <div class="project-meta">
+                <span class="pill">HTTP / ICMP / TCP / DNS</span>
+                <span class="pill">Public board</span>
+              </div>
+              <strong>Operational transparency</strong>
+            </article>
+
+            <article class="project-card">
+              <span class="section-label">Knowledge Base</span>
+              <h3>Memos &amp; Notes</h3>
+              <p>
+                The writing side matters because it keeps the software human.
+                Notes, micro tales, and technical entries give the entire site a
+                documented inner life.
+              </p>
+              <div class="project-meta">
+                <span class="pill">Notes</span>
+                <span class="pill">Micro tales</span>
+              </div>
+              <strong>Documented process</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="journal" data-section>
+          <div class="section-head">
+            <span class="eyebrow">Journal Layer</span>
+            <h2>Blog as signal log.</h2>
+            <p>
+              The blog does not need soft marketing language. It works better as
+              an incident log, build diary, research notebook, and reflection
+              stream that sits beside the products.
+            </p>
+          </div>
+
+          <div class="journal-grid">
+            <article class="journal-card featured">
+              <span class="section-label">Primary Feed</span>
+              <h3>Changelog + field notes</h3>
+              <p>
+                Recent public entries already cover product moves, engineering
+                migrations, label discipline, containerized workflows, design
+                experiments, and broader reflections. That range is a strength
+                if the interface frames it as an active log instead of a generic
+                blog roll.
+              </p>
+            </article>
+
+            <article class="journal-card">
+              <span class="section-label">Writing Modes</span>
+              <h3>Daily coder</h3>
+              <p>
+                Engineering notes, architectural tradeoffs, and lessons from
+                production work.
+              </p>
+            </article>
+
+            <article class="journal-card">
+              <span class="section-label">Narrative Modes</span>
+              <h3>Micro tales</h3>
+              <p>
+                Reflections, compact fiction, and thought fragments that give
+                the brand a voice beyond product release notes.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="contact" data-section>
+          <div class="contact-panel">
+            <div>
+              <span class="eyebrow">Contact / Exit</span>
+              <h2 style="margin-top: 0.65rem; font-size: clamp(2rem, 4vw, 3.4rem);">
+                Keep the signal direct.
+              </h2>
+              <p>
+                End on the same tone the site begins with: accessible,
+                independent, and precise. Contact should feel like reaching a
+                small software station, not entering a sales funnel.
+              </p>
+              <div class="contact-actions">
+                <a class="button" href="https://revotale.com/">Current Site</a>
+                <a class="ghost" href="https://github.com/RevoTale">GitHub</a>
+                <a class="ghost" href="https://blog.revotale.com/">Blog</a>
+              </div>
+              <p class="footer-line">
+                <strong>Positioning summary:</strong> RevoTale is an independent
+                software lab that builds browser experiences, practical tools,
+                open-source components, self-hosted services, and a living body
+                of technical writing.
+              </p>
+            </div>
+
+            <div class="right-panel">
+              <span class="section-label">Interface Notes</span>
+              <p>
+                This file is fully standalone, so it opens directly in a browser
+                with no build step. The visual system is ready to be split into
+                components later if you want to migrate it into the live site.
+              </p>
+              <p>
+                Suggested next step: decide whether this becomes a public landing
+                page, a full-site direction, or a design study for iteration.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const sectionLinks = document.querySelectorAll("[data-section-link]");
+      const sections = document.querySelectorAll("[data-section]");
+      const railStatus = document.getElementById("rail-status");
+
+      const sectionMessages = {
+        dock: "Active channel: Dock. Ambient state: online, low noise, clear signal.",
+        services:
+          "Active channel: Services. Mapping RevoTale into game, tool, system, and writing lanes.",
+        products:
+          "Active channel: Products. Public releases are being framed as a coherent product wall.",
+        systems:
+          "Active channel: Systems. Self-hosted nodes and status visibility are online.",
+        journal:
+          "Active channel: Journal. Notes are treated as signal logs, not filler content.",
+        contact:
+          "Active channel: Contact. Exit path stays direct and non-corporate."
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            const id = entry.target.id;
+
+            sectionLinks.forEach((link) => {
+              link.classList.toggle(
+                "active",
+                link.getAttribute("data-section-link") === id
+              );
+            });
+
+            if (railStatus && sectionMessages[id]) {
+              railStatus.textContent = sectionMessages[id];
+            }
+          });
+        },
+        {
+          threshold: 0.42,
+          rootMargin: "-12% 0px -32% 0px"
+        }
+      );
+
+      sections.forEach((section) => observer.observe(section));
+    </script>
+  </body>
+</html>

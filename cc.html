@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>RevoTale // Laboratory Field Site</title>
+    <meta
+      name="description"
+      content="RevoTale concept landing page: an eye-friendly laboratory interface for games, tools, open-source systems, and notes."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+
+        --bg: #edf2f5;
+        --bg-2: #dce4ea;
+        --surface: rgba(255, 255, 255, 0.8);
+        --surface-strong: rgba(255, 255, 255, 0.93);
+        --surface-soft: rgba(247, 250, 252, 0.84);
+        --ink: #15212a;
+        --muted: #586871;
+        --accent: #57c0ea;
+        --accent-soft: rgba(87, 192, 234, 0.12);
+        --warm: #e6a04f;
+        --warm-soft: rgba(230, 160, 79, 0.14);
+        --line: rgba(28, 51, 66, 0.09);
+        --line-strong: rgba(87, 192, 234, 0.32);
+        --panel-edge: rgba(255, 255, 255, 0.88);
+        --shadow: 0 24px 64px rgba(53, 76, 91, 0.16);
+        --shadow-soft: 0 14px 30px rgba(53, 76, 91, 0.12);
+        --radius-xl: 30px;
+        --radius-lg: 22px;
+        --radius-md: 16px;
+        --rail-w: 15rem;
+        --maxw: 92rem;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e171d;
+          --bg-2: #15222c;
+          --surface: rgba(18, 29, 37, 0.82);
+          --surface-strong: rgba(22, 34, 43, 0.94);
+          --surface-soft: rgba(25, 38, 47, 0.84);
+          --ink: #e9f3f7;
+          --muted: #9cafba;
+          --accent: #66d0ff;
+          --accent-soft: rgba(102, 208, 255, 0.11);
+          --warm: #ffb261;
+          --warm-soft: rgba(255, 178, 97, 0.12);
+          --line: rgba(255, 255, 255, 0.08);
+          --line-strong: rgba(102, 208, 255, 0.28);
+          --panel-edge: rgba(255, 255, 255, 0.12);
+          --shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+          --shadow-soft: 0 14px 30px rgba(0, 0, 0, 0.24);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 18% 8%, var(--accent-soft), transparent 22rem),
+          radial-gradient(circle at 84% 16%, var(--warm-soft), transparent 18rem),
+          linear-gradient(180deg, var(--bg) 0%, var(--bg) 42%, var(--bg-2) 100%);
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(90deg, transparent 0, transparent 28px, rgba(255,255,255,0.07) 28px, transparent 29px),
+          linear-gradient(180deg, rgba(255,255,255,0.06), transparent 18rem);
+        opacity: 0.8;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .mono,
+      .eyebrow,
+      .nav-link .count,
+      .chip,
+      .stat span,
+      .card-label {
+        font-family: "Courier New", monospace;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .tech-lines {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .tech-lines span {
+        position: absolute;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+        box-shadow: 0 0 18px rgba(87, 192, 234, 0.16);
+        opacity: 0.75;
+        animation: drift 8s ease-in-out infinite;
+      }
+
+      .tech-lines span::before,
+      .tech-lines span::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 10px;
+        height: 10px;
+        margin-top: -5px;
+        border-radius: 50%;
+        background: var(--surface-strong);
+        border: 2px solid var(--line-strong);
+      }
+
+      .tech-lines span::before { left: 0; }
+      .tech-lines span::after { right: 0; }
+
+      .l1 { top: 10%; left: 24%; width: 24rem; transform: rotate(7deg); }
+      .l2 { top: 34%; right: 10%; width: 16rem; transform: rotate(-25deg); animation-delay: -2s; }
+      .l3 { top: 58%; left: 22%; width: 20rem; transform: rotate(-8deg); animation-delay: -4s; }
+      .l4 { bottom: 16%; right: 14%; width: 22rem; transform: rotate(16deg); animation-delay: -1s; }
+      .l5 { bottom: 10%; left: 12%; width: 28rem; transform: rotate(-5deg); animation-delay: -3s; }
+
+      .shell {
+        display: grid;
+        grid-template-columns: minmax(14rem, var(--rail-w)) 1fr;
+        min-height: 100vh;
+        position: relative;
+      }
+
+      .rail {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        padding:
+          max(1rem, env(safe-area-inset-top))
+          1.1rem
+          max(1.1rem, env(safe-area-inset-bottom));
+        background:
+          linear-gradient(180deg, var(--surface) 0%, rgba(255,255,255,0.02) 100%);
+        border-right: 1px solid var(--line);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+
+      .brand,
+      .status-box,
+      .panel,
+      .card,
+      .contact-box {
+        background:
+          linear-gradient(180deg, rgba(255,255,255,0.16), transparent 18%),
+          var(--surface);
+        border: 1px solid var(--panel-edge);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .brand {
+        position: relative;
+        overflow: hidden;
+        padding: 1rem;
+        border-radius: 24px;
+        margin-bottom: 1rem;
+      }
+
+      .brand::after {
+        content: "";
+        position: absolute;
+        inset: auto -1.25rem -1.25rem auto;
+        width: 7rem;
+        height: 7rem;
+        border-radius: 50%;
+        border: 15px solid rgba(87, 192, 234, 0.1);
+      }
+
+      .brand .mono {
+        display: block;
+        color: var(--warm);
+        font-size: 0.67rem;
+        margin-bottom: 0.45rem;
+      }
+
+      .brand strong {
+        display: block;
+        font-size: 1.5rem;
+        letter-spacing: 0.04em;
+      }
+
+      .brand p {
+        margin: 0.55rem 0 0;
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      .nav {
+        display: grid;
+        gap: 0.7rem;
+      }
+
+      .nav-link {
+        display: grid;
+        grid-template-columns: 3rem 1fr;
+        gap: 0.75rem;
+        align-items: center;
+        min-height: 3.1rem;
+        padding: 0.45rem 0.7rem;
+        border-radius: 999px;
+        color: var(--muted);
+        transition: 180ms ease;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        transform: translateX(4px);
+        background: var(--surface-soft);
+        color: var(--ink);
+      }
+
+      .node {
+        position: relative;
+        width: 2.15rem;
+        height: 2.15rem;
+        margin: 0 auto;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 42% 34%, rgba(255,255,255,0.95) 0%, rgba(210,221,229,0.75) 58%, rgba(174,191,202,0.45) 100%);
+        border: 1px solid var(--line);
+        box-shadow:
+          inset 0 -8px 12px rgba(20, 32, 40, 0.08),
+          inset 0 5px 10px rgba(255,255,255,0.3),
+          0 8px 18px rgba(20, 32, 40, 0.12);
+      }
+
+      .node::before {
+        content: "";
+        position: absolute;
+        inset: 0.48rem;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--accent) 0%, rgba(255,255,255,0.85) 88%);
+        box-shadow: 0 0 18px rgba(87, 192, 234, 0.32);
+        opacity: 0.2;
+        transition: 180ms ease;
+      }
+
+      .nav-link:hover .node::before,
+      .nav-link.active .node::before {
+        opacity: 1;
+      }
+
+      .nav-link .count {
+        display: block;
+        font-size: 0.62rem;
+      }
+
+      .nav-link .label {
+        display: block;
+        font-size: 0.94rem;
+        letter-spacing: 0.03em;
+      }
+
+      .status-box {
+        position: absolute;
+        left: 1.1rem;
+        right: 1.1rem;
+        bottom: max(1.1rem, env(safe-area-inset-bottom));
+        padding: 0.9rem 1rem;
+        border-radius: 20px;
+      }
+
+      .status-box p {
+        margin: 0.45rem 0 0;
+        color: var(--muted);
+        font-size: 0.8rem;
+        line-height: 1.45;
+      }
+
+      .content {
+        padding: 1.3rem;
+      }
+
+      .hero,
+      .section {
+        max-width: var(--maxw);
+        margin: 0 auto 1.15rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(20rem, 0.92fr);
+        gap: 1rem;
+        min-height: calc(100vh - 2.6rem);
+      }
+
+      .panel,
+      .contact-box,
+      .card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .panel {
+        border-radius: var(--radius-xl);
+        padding: clamp(1.2rem, 3vw, 2.35rem);
+        box-shadow: var(--shadow);
+      }
+
+      .panel::before,
+      .card::before,
+      .contact-box::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 1.1rem;
+        width: 5rem;
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent), transparent);
+      }
+
+      .panel::after {
+        content: "";
+        position: absolute;
+        right: 1.5rem;
+        bottom: 1.5rem;
+        width: 11rem;
+        height: 11rem;
+        border-radius: 50%;
+        border: 18px solid rgba(21, 33, 42, 0.06);
+        box-shadow:
+          inset 0 0 0 8px rgba(87, 192, 234, 0.12),
+          inset 0 0 24px rgba(87, 192, 234, 0.08);
+      }
+
+      .panel-grid {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(var(--line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size: 100% 5rem, 5rem 100%;
+        mask-image: linear-gradient(180deg, rgba(0,0,0,0.18), transparent 40%);
+        pointer-events: none;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.72rem;
+        color: var(--warm);
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 1rem;
+        height: 2px;
+        border-radius: 999px;
+        background: currentColor;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        line-height: 0.98;
+        letter-spacing: 0.02em;
+      }
+
+      h1 {
+        margin-top: 0.95rem;
+        font-size: clamp(3rem, 8vw, 6.3rem);
+        max-width: 9ch;
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        max-width: 42rem;
+      }
+
+      .hero-copy p {
+        max-width: 37rem;
+        margin: 1rem 0 0;
+        font-size: clamp(1rem, 1.8vw, 1.12rem);
+        line-height: 1.75;
+        color: var(--muted);
+      }
+
+      .hero-note {
+        margin-top: 1.3rem;
+        width: min(100%, 36rem);
+        padding: 1rem 1.05rem;
+        border-radius: 18px;
+        background: linear-gradient(180deg, var(--accent-soft), rgba(255,255,255,0.02));
+        border: 1px solid rgba(87, 192, 234, 0.14);
+      }
+
+      .actions,
+      .chips,
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .actions {
+        margin-top: 1.45rem;
+      }
+
+      .btn,
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3rem;
+        padding: 0.85rem 1.2rem;
+        border-radius: 999px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: 0.88rem;
+        transition: 180ms ease;
+      }
+
+      .btn {
+        background: linear-gradient(135deg, var(--accent), #8fdefa);
+        color: #07141c;
+        box-shadow: 0 12px 26px rgba(87, 192, 234, 0.22);
+      }
+
+      .btn-ghost {
+        background: var(--surface-soft);
+        border: 1px solid var(--line);
+      }
+
+      .btn:hover,
+      .btn-ghost:hover {
+        transform: translateY(-2px);
+      }
+
+      .chips {
+        margin-top: 1.35rem;
+      }
+
+      .chip {
+        padding: 0.54rem 0.76rem;
+        border-radius: 999px;
+        font-size: 0.64rem;
+        color: var(--muted);
+        background: var(--surface-soft);
+        border: 1px solid var(--line);
+      }
+
+      .sign-box {
+        display: grid;
+        gap: 0.9rem;
+        align-content: start;
+      }
+
+      .sign-box h2 {
+        margin-top: 0.55rem;
+        font-size: clamp(2rem, 4vw, 2.9rem);
+      }
+
+      .sign-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+      }
+
+      .stat {
+        padding: 0.9rem;
+        border-radius: 18px;
+        background: var(--surface-soft);
+        border: 1px solid var(--line);
+      }
+
+      .stat span {
+        display: block;
+        font-size: 0.62rem;
+        color: var(--muted);
+        margin-bottom: 0.45rem;
+      }
+
+      .stat strong {
+        font-size: 1.62rem;
+      }
+
+      .sign-note {
+        padding: 0.95rem;
+        border-radius: 18px;
+        background: var(--surface-soft);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .section {
+        padding: 0.25rem 0;
+      }
+
+      .section-head {
+        margin-bottom: 1.2rem;
+      }
+
+      .section-head h2 {
+        margin-top: 0.55rem;
+        font-size: clamp(2rem, 4.8vw, 3.5rem);
+      }
+
+      .section-head p {
+        max-width: 46rem;
+        margin: 0.85rem 0 0;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .grid-2,
+      .grid-3,
+      .stack {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .stack {
+        align-content: start;
+      }
+
+      .card {
+        border-radius: var(--radius-lg);
+        padding: 1.2rem;
+      }
+
+      .card-label {
+        font-size: 0.65rem;
+        color: var(--warm);
+      }
+
+      .card h3 {
+        margin-top: 0.95rem;
+        font-size: 1.4rem;
+      }
+
+      .card p {
+        margin: 0.8rem 0 0;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .card ul {
+        margin: 0.95rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .card li {
+        position: relative;
+        padding-left: 1rem;
+        margin-top: 0.52rem;
+        line-height: 1.6;
+      }
+
+      .card li::before {
+        content: "";
+        position: absolute;
+        top: 0.68rem;
+        left: 0;
+        width: 0.42rem;
+        height: 2px;
+        border-radius: 999px;
+        background: var(--warm);
+      }
+
+      .accent-cyan {
+        background:
+          linear-gradient(180deg, var(--accent-soft), transparent 30%),
+          var(--surface);
+      }
+
+      .accent-warm {
+        background:
+          linear-gradient(180deg, var(--warm-soft), transparent 30%),
+          var(--surface);
+      }
+
+      .protocol-row {
+        display: grid;
+        gap: 0.72rem;
+        margin-top: 1rem;
+      }
+
+      .protocol {
+        display: grid;
+        grid-template-columns: 2.4rem 1fr;
+        gap: 0.8rem;
+        align-items: start;
+        padding: 0.75rem 0.8rem;
+        border-radius: 16px;
+        background: var(--surface-soft);
+        border: 1px solid var(--line);
+      }
+
+      .protocol strong {
+        display: grid;
+        place-items: center;
+        width: 2.4rem;
+        height: 2.4rem;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--accent) 0%, rgba(255,255,255,0.9) 90%);
+        color: #07141c;
+        font-size: 0.84rem;
+      }
+
+      .protocol p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .contact-box {
+        border-radius: var(--radius-xl);
+        padding: 1.25rem;
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 1rem;
+      }
+
+      .contact-box h2 {
+        margin-top: 0.55rem;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+      }
+
+      .contact-box p {
+        margin: 0.9rem 0 0;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .contact-actions {
+        margin-top: 1.35rem;
+      }
+
+      .subpanel {
+        padding: 1rem;
+        border-radius: 18px;
+        background: var(--surface-soft);
+        border: 1px solid var(--line);
+      }
+
+      .subpanel p {
+        margin-top: 0.7rem;
+      }
+
+      .footer-note {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+      }
+
+      @keyframes drift {
+        0%, 100% {
+          opacity: 0.45;
+          transform: translateY(0) scaleX(1) rotate(var(--rot, 0deg));
+        }
+        50% {
+          opacity: 0.9;
+          transform: translateY(-2px) scaleX(1.02) rotate(var(--rot, 0deg));
+        }
+      }
+
+      @media (max-width: 1100px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+
+        .rail {
+          height: auto;
+          z-index: 20;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+          grid-auto-flow: column;
+          grid-auto-columns: minmax(10rem, 1fr);
+          overflow-x: auto;
+          padding-bottom: 0.25rem;
+          scrollbar-width: none;
+        }
+
+        .nav::-webkit-scrollbar {
+          display: none;
+        }
+
+        .status-box {
+          position: static;
+          margin-top: 1rem;
+        }
+
+        .content {
+          padding: 1rem;
+        }
+
+        .hero-grid,
+        .grid-2,
+        .contact-box {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-grid {
+          min-height: auto;
+        }
+
+        .grid-3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 760px) {
+        .rail {
+          padding-left: max(0.85rem, env(safe-area-inset-left));
+          padding-right: max(0.85rem, env(safe-area-inset-right));
+        }
+
+        .content {
+          padding: 0.8rem;
+        }
+
+        h1 {
+          font-size: clamp(2.5rem, 14vw, 4.2rem);
+        }
+
+        .section-head h2 {
+          font-size: clamp(1.85rem, 10vw, 2.7rem);
+        }
+
+        .panel,
+        .card,
+        .contact-box {
+          padding: 1rem;
+          border-radius: 22px;
+        }
+
+        .sign-grid,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+
+        .btn,
+        .btn-ghost {
+          width: 100%;
+        }
+
+        .panel::after {
+          width: 7.5rem;
+          height: 7.5rem;
+          border-width: 12px;
+          right: 1rem;
+          bottom: 1rem;
+        }
+
+        .l1, .l5 { width: 14rem; }
+        .l2, .l3, .l4 { width: 10rem; }
+      }
+
+      @media (max-width: 520px) {
+        .nav {
+          grid-auto-columns: minmax(8.4rem, 1fr);
+        }
+
+        .nav-link {
+          min-height: 2.9rem;
+          gap: 0.55rem;
+          padding: 0.35rem 0.55rem;
+        }
+
+        .node {
+          width: 1.9rem;
+          height: 1.9rem;
+        }
+
+        .chip {
+          width: 100%;
+          text-align: center;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .tech-lines span,
+        .nav-link,
+        .node::before,
+        .btn,
+        .btn-ghost {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tech-lines" aria-hidden="true">
+      <span class="l1" style="--rot: 7deg"></span>
+      <span class="l2" style="--rot: -25deg"></span>
+      <span class="l3" style="--rot: -8deg"></span>
+      <span class="l4" style="--rot: 16deg"></span>
+      <span class="l5" style="--rot: -5deg"></span>
+    </div>
+
+    <div class="shell">
+      <aside class="rail">
+        <div class="brand">
+          <span class="mono">Field Site / 2026</span>
+          <strong>RevoTale</strong>
+          <p>
+            Independent software station for games, tools, systems, and notes.
+          </p>
+        </div>
+
+        <nav class="nav" aria-label="Section navigation">
+          <a class="nav-link active" href="#dock" data-link="dock">
+            <span class="node"></span>
+            <span>
+              <span class="count">00</span>
+              <span class="label">Dock</span>
+            </span>
+          </a>
+          <a class="nav-link" href="#services" data-link="services">
+            <span class="node"></span>
+            <span>
+              <span class="count">01</span>
+              <span class="label">Services</span>
+            </span>
+          </a>
+          <a class="nav-link" href="#protocols" data-link="protocols">
+            <span class="node"></span>
+            <span>
+              <span class="count">02</span>
+              <span class="label">Protocols</span>
+            </span>
+          </a>
+          <a class="nav-link" href="#products" data-link="products">
+            <span class="node"></span>
+            <span>
+              <span class="count">03</span>
+              <span class="label">Products</span>
+            </span>
+          </a>
+          <a class="nav-link" href="#contact" data-link="contact">
+            <span class="node"></span>
+            <span>
+              <span class="count">04</span>
+              <span class="label">Contact</span>
+            </span>
+          </a>
+        </nav>
+
+        <div class="status-box">
+          <span class="mono">Facility Status</span>
+          <p id="status-text">Dock online. Chamber clean. Signal stable.</p>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="hero" id="dock" data-section>
+          <div class="hero-grid">
+            <article class="panel">
+              <div class="panel-grid"></div>
+              <span class="eyebrow">Games / Tools / Systems / Notes</span>
+              <div class="hero-copy">
+                <h1>Ordered lab. Useful software.</h1>
+                <p>
+                  RevoTale already spans browser games, practical utilities,
+                  open-source packages, self-hosted services, and writing. This
+                  version frames all of that as one calm software laboratory:
+                  modular, readable, and intentionally structured.
+                </p>
+                <p class="hero-note">
+                  The style takes cues from Portal’s clean chamber logic and
+                  Half-Life’s functional research spaces: controlled geometry,
+                  visible systems, explicit wayfinding, restrained accents, and
+                  a strong sense that every panel has a purpose.
+                </p>
+              </div>
+
+              <div class="actions">
+                <a class="btn" href="#services">Open Field Map</a>
+                <a class="btn-ghost" href="#products">Inspect Releases</a>
+              </div>
+
+              <div class="chips">
+                <span class="chip">Browser Games</span>
+                <span class="chip">Utility Software</span>
+                <span class="chip">Open Source</span>
+                <span class="chip">Self-Hosted Systems</span>
+                <span class="chip">Blog / Notes</span>
+              </div>
+            </article>
+
+            <aside class="panel sign-box">
+              <span class="mono">Test Sign / Current Mix</span>
+              <h2>Non-corporate software station.</h2>
+
+              <div class="sign-grid">
+                <div class="stat">
+                  <span>Games</span>
+                  <strong>01</strong>
+                </div>
+                <div class="stat">
+                  <span>Utilities</span>
+                  <strong>04</strong>
+                </div>
+                <div class="stat">
+                  <span>Open source</span>
+                  <strong>04</strong>
+                </div>
+                <div class="stat">
+                  <span>Services</span>
+                  <strong>03</strong>
+                </div>
+              </div>
+
+              <div class="sign-note">
+                Public signals already visible around RevoTale include
+                Battleship by Link, Record Randomizer, URL Encoder/Decoder,
+                Video Speed Changer, Screen Fill Gallery, Lovely Eye, Watcharr,
+                Gatus, Memos, and the blog.
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section" id="services" data-section>
+          <div class="section-head">
+            <span class="eyebrow">Service Layout</span>
+            <h2>Organized like a lab with departments.</h2>
+            <p>
+              The structure should read clearly at a glance: games, tools,
+              systems, and notes. The goal is not decoration first, but a
+              facility-like layout where each category has a clean chamber of
+              its own.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="grid-3">
+              <article class="card accent-cyan">
+                <span class="card-label">01 / Interactive</span>
+                <h3>Browser Games</h3>
+                <p>
+                  Short-session projects with low friction, instant entry, and
+                  playful mechanics.
+                </p>
+                <ul>
+                  <li>Battleship by Link as the lead game signal</li>
+                  <li>Fast entry with link-based sharing</li>
+                  <li>Clear call to action and session start</li>
+                </ul>
+              </article>
+
+              <article class="card">
+                <span class="card-label">02 / Practical</span>
+                <h3>Utility Tools</h3>
+                <p>
+                  Small, focused browser software that solves one problem with
+                  minimal ceremony.
+                </p>
+                <ul>
+                  <li>Record Randomizer</li>
+                  <li>URL Encoder / Decoder</li>
+                  <li>Video Speed Changer</li>
+                </ul>
+              </article>
+
+              <article class="card accent-warm">
+                <span class="card-label">03 / Shared Code</span>
+                <h3>Open Source</h3>
+                <p>
+                  Reusable software parts meant to be inspected, adapted, and
+                  self-hosted.
+                </p>
+                <ul>
+                  <li>Lovely Eye analytics</li>
+                  <li>Next.js scroll restoration</li>
+                  <li>Small framework-focused packages</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="stack">
+              <article class="card accent-cyan">
+                <span class="card-label">Positioning</span>
+                <h3>Independent software, not organization theater.</h3>
+                <p>
+                  RevoTale reads stronger as a working software station:
+                  building products, operating systems, writing notes, and
+                  releasing experiments.
+                </p>
+              </article>
+
+              <article class="card">
+                <span class="card-label">Narrative Layer</span>
+                <h3>Notes stay part of the system.</h3>
+                <p>
+                  The blog should work like a signal log: engineering changes,
+                  reflections, micro tales, and release notes living beside the
+                  products instead of below them.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="protocols" data-section>
+          <div class="section-head">
+            <span class="eyebrow">Design Protocols</span>
+            <h2>Eye-friendly and structurally disciplined.</h2>
+            <p>
+              I adjusted the direction around a few principles taken from the
+              lab aesthetic and translated into web design rather than direct
+              game imitation.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <span class="card-label">Visual Rules</span>
+              <h3>Lab principles</h3>
+
+              <div class="protocol-row">
+                <div class="protocol">
+                  <strong>1</strong>
+                  <p>
+                    Use modular surfaces and clean seams so the page feels built
+                    from repeatable chamber parts, not random decorative blocks.
+                  </p>
+                </div>
+                <div class="protocol">
+                  <strong>2</strong>
+                  <p>
+                    Keep cyan and amber as guidance colors only. They signal
+                    action, state, and movement, instead of flooding the entire
+                    page.
+                  </p>
+                </div>
+                <div class="protocol">
+                  <strong>3</strong>
+                  <p>
+                    Put exposed systems at the edges: tech lines, panel seams,
+                    rails, status boxes. Keep the main reading zones calm and
+                    uncluttered.
+                  </p>
+                </div>
+                <div class="protocol">
+                  <strong>4</strong>
+                  <p>
+                    Prefer signage, counts, and section labels over abstract
+                    flourish. The interface should explain itself quickly.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="card accent-cyan">
+              <span class="card-label">Comfort Rules</span>
+              <h3>Reading and motion</h3>
+              <p>
+                To make the style easier on the eyes, this version lowers glare,
+                softens white surfaces, increases spacing, limits text width,
+                keeps shadows diffuse, and reduces animation intensity. Dark
+                theme preserves the same hierarchy instead of just inverting
+                everything to black.
+              </p>
+              <p>
+                On mobile, the rail becomes a horizontal chamber strip, action
+                buttons stack cleanly, and cards collapse into a single-column
+                flow without losing the lab structure.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="products" data-section>
+          <div class="section-head">
+            <span class="eyebrow">Product Wall</span>
+            <h2>Current public signals, framed cleanly.</h2>
+            <p>
+              These are the categories already proven by RevoTale’s public
+              footprint, just presented with stronger hierarchy and clearer
+              roles.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card accent-cyan">
+              <span class="card-label">Browser Game</span>
+              <h3>Battleship by Link</h3>
+              <p>
+                The strongest lead product because it is social, direct, and
+                instantly understandable.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="card-label">Utility Shelf</span>
+              <h3>Daily tools</h3>
+              <p>
+                A tighter grouped presentation for small software like
+                randomizers, converters, speed tools, and display utilities.
+              </p>
+            </article>
+
+            <article class="card accent-warm">
+              <span class="card-label">Systems Layer</span>
+              <h3>Public services</h3>
+              <p>
+                Watcharr, Gatus, and note systems become visible operational
+                proof that the lab runs real software in public.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="contact" data-section>
+          <div class="contact-box">
+            <div>
+              <span class="eyebrow">Exit Chamber</span>
+              <h2>Keep the signal direct.</h2>
+              <p>
+                The close of the page should feel as precise as the opening:
+                direct contact, clear links, no fake startup voice, no vague
+                slogan fog.
+              </p>
+
+              <div class="contact-actions">
+                <a class="btn" href="https://revotale.com/">Current Site</a>
+                <a class="btn-ghost" href="https://github.com/RevoTale">GitHub</a>
+                <a class="btn-ghost" href="https://blog.revotale.com/">Blog</a>
+              </div>
+
+              <p class="footer-note">
+                <strong>Positioning summary:</strong> RevoTale is an independent
+                software laboratory that builds browser experiences, useful
+                tools, open-source systems, self-hosted services, and documented
+                notes.
+              </p>
+            </div>
+
+            <div class="subpanel">
+              <span class="mono">Implementation Note</span>
+              <p>
+                This file stays standalone, mobile-capable, and system-theme
+                aware. The style is now less glossy-for-the-sake-of-gloss and
+                more aligned with lab design logic: modular, readable, and calm.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const links = document.querySelectorAll("[data-link]");
+      const sections = document.querySelectorAll("[data-section]");
+      const status = document.getElementById("status-text");
+
+      const messages = {
+        dock: "Dock online. Chamber clean. Signal stable.",
+        services: "Services chamber active. Categories aligned.",
+        protocols: "Protocols active. Structure and comfort balanced.",
+        products: "Product wall active. Public signals in view.",
+        contact: "Exit chamber active. Path clear."
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            links.forEach((link) => {
+              link.classList.toggle("active", link.dataset.link === id);
+            });
+            if (messages[id]) status.textContent = messages[id];
+          });
+        },
+        {
+          threshold: 0.42,
+          rootMargin: "-10% 0px -34% 0px"
+        }
+      );
+
+      sections.forEach((section) => observer.observe(section));
+    </script>
+  </body>
+</html>
