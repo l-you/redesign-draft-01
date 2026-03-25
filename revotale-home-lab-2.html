@@ -587,45 +587,6 @@
           var(--panel);
       }
 
-      .hero-main::before,
-      .hero-side::before,
-      .exit-panel::before,
-      .footer-meta::before {
-        content: "";
-        position: absolute;
-        z-index: 0;
-        inset: 0.9rem;
-        border-radius: calc(var(--radius-lg) - 0.9rem);
-        background:
-          radial-gradient(
-            ellipse 22rem 6.5rem at calc(var(--sheet-band-inset) + 5.5rem) calc(var(--sheet-band-top) + 0.45rem),
-            rgba(242, 166, 90, 0.14) 0%,
-            rgba(242, 166, 90, 0.1) 20%,
-            rgba(122, 214, 255, 0.07) 52%,
-            transparent 78%
-          ),
-          linear-gradient(
-            90deg,
-            rgba(255, 255, 255, 0.08),
-            rgba(255, 255, 255, 0.01)
-          )
-          0 0 / 100% 1px no-repeat,
-          linear-gradient(
-            90deg,
-            rgba(242, 166, 90, 0.96) 0%,
-            rgba(242, 166, 90, 0.62) 24%,
-            rgba(122, 214, 255, 0.3) 56%,
-            rgba(122, 214, 255, 0.08) 82%,
-            transparent 100%
-          )
-          var(--sheet-band-inset) var(--sheet-band-top) / calc(var(--sheet-band-width) + 9rem) var(--sheet-band-height) no-repeat;
-        filter:
-          drop-shadow(0 0 12px rgba(242, 166, 90, 0.16))
-          drop-shadow(0 0 22px rgba(122, 214, 255, 0.08));
-        opacity: 0.92;
-        pointer-events: none;
-      }
-
       .hero-main::after {
         content: "";
         position: absolute;
