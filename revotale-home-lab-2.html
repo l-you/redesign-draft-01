@@ -47,6 +47,8 @@
         --sheet-band-radius: 999px;
         --sheet-label-center: calc(var(--sheet-band-top) + var(--sheet-band-height) + 0.9rem);
         --sheet-content-gap: calc(var(--sheet-label-center) + 1rem);
+        --card-seam-width: clamp(12rem, 72%, 22rem);
+        --card-seam-offset: 1.18rem;
       }
 
       @media (prefers-color-scheme: light) {
@@ -145,7 +147,7 @@
       .eyebrow,
       .rail-link .index,
       .section-tag,
-      .card-label,
+      .card-kicker,
       .chip,
       .status-label,
       .footer-kicker {
@@ -587,7 +589,6 @@
 
       .hero-main::before,
       .hero-side::before,
-      .card::before,
       .exit-panel::before,
       .footer-meta::before {
         content: "";
@@ -913,17 +914,36 @@
       .card {
         grid-column: span 4;
         display: grid;
-        gap: 0.85rem;
+        align-content: start;
+        gap: 0.95rem;
         align-self: start;
         min-height: 0;
-        padding: calc(var(--sheet-content-gap) + 0.35rem) 1rem 1rem;
+        padding: 1.05rem;
         border-radius: var(--radius-lg);
         overflow: hidden;
         transition: transform 180ms ease, border-color 180ms ease;
       }
 
-      .card.card-text {
-        padding-top: calc(var(--sheet-content-gap) + 1.15rem);
+      .card::after {
+        top: 0;
+        left: var(--card-seam-offset);
+        width: min(calc(100% - (var(--card-seam-offset) * 2)), var(--card-seam-width));
+        height: 4px;
+        content: "";
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          rgba(242, 166, 90, 0.96) 0%,
+          rgba(242, 166, 90, 0.6) 24%,
+          rgba(122, 214, 255, 0.24) 58%,
+          transparent 100%
+        );
+        box-shadow:
+          0 0 6px rgba(242, 166, 90, 0.1),
+          0 0 10px rgba(122, 214, 255, 0.05);
       }
 
       .card:hover {
@@ -935,51 +955,66 @@
         grid-column: span 8;
       }
 
-      .card.tall {
-        min-height: 0;
+      .card-head {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        min-height: 2.45rem;
+        padding-top: 1.05rem;
       }
 
-      .card-label {
+      .card-kicker {
+        position: relative;
+        z-index: 1;
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        position: absolute;
-        top: var(--sheet-label-center);
-        left: var(--sheet-band-inset);
-        z-index: 2;
-        transform: translateY(-50%);
-        max-width: calc(100% - (var(--sheet-band-inset) * 2) - 0.45rem);
+        gap: 0.48rem;
+        min-height: 1.2rem;
         line-height: 1.1;
         font-size: 0.68rem;
         font-weight: 600;
         color: var(--muted-strong);
       }
 
-      .card-label::before {
+      .card-kicker::before {
         content: "";
         width: 0.62rem;
         height: 0.62rem;
         border-radius: 50%;
-        background: var(--cyan);
-        box-shadow: 0 0 12px var(--cyan-soft);
+        border: 1px solid rgba(122, 214, 255, 0.24);
+        background: radial-gradient(
+          circle,
+          rgba(122, 214, 255, 0.34),
+          rgba(122, 214, 255, 0.04)
+        );
+        box-shadow: 0 0 12px rgba(122, 214, 255, 0.1);
       }
 
-      .card h3 {
+      .card-copy {
+        display: grid;
+        gap: 0.72rem;
+      }
+
+      .card-copy h3 {
         margin: 0;
-        font-size: 1.42rem;
+        font-size: 1.38rem;
         font-weight: 650;
         line-height: 1.14;
         color: var(--text);
       }
 
-      .card p {
+      .card.wide .card-copy h3 {
+        font-size: 1.5rem;
+      }
+
+      .card-copy p {
         margin: 0;
         color: var(--muted-strong);
         line-height: 1.68;
       }
 
-      .card-surface {
-        min-height: 6rem;
+      .card-media {
+        min-height: 5rem;
         border-radius: 18px;
         border: 1px solid var(--line);
         background:
@@ -989,25 +1024,29 @@
         overflow: hidden;
       }
 
-      .card-surface.radar {
+      .card-media.is-prominent {
+        min-height: 6rem;
+      }
+
+      .card-media.radar {
         position: relative;
       }
 
-      .card-surface.radar::before,
-      .card-surface.radar::after {
+      .card-media.radar::before,
+      .card-media.radar::after {
         content: "";
         position: absolute;
         border-radius: 50%;
       }
 
-      .card-surface.radar::before {
+      .card-media.radar::before {
         inset: 1rem auto auto 1rem;
         width: 6.5rem;
         height: 6.5rem;
         border: 1px solid rgba(122, 214, 255, 0.22);
       }
 
-      .card-surface.radar::after {
+      .card-media.radar::after {
         right: 1rem;
         bottom: 1rem;
         width: 7rem;
@@ -1015,19 +1054,24 @@
         background: linear-gradient(90deg, transparent, var(--amber), transparent);
       }
 
-      .card-surface.grid {
+      .card-media.grid {
         background:
           linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 30%),
           linear-gradient(90deg, transparent 0, transparent 16px, rgba(255, 255, 255, 0.03) 16px, transparent 17px),
           var(--panel-strong);
       }
 
-      .card-surface.beacon {
+      .card-media.beacon {
         position: relative;
         background:
           radial-gradient(circle at 76% 30%, rgba(242, 166, 90, 0.18), transparent 18%),
           radial-gradient(circle at 28% 76%, rgba(122, 214, 255, 0.12), transparent 24%),
           var(--panel-strong);
+      }
+
+      .card-meta {
+        display: grid;
+        gap: 0.75rem;
       }
 
       .stack {
@@ -1069,7 +1113,6 @@
         display: flex;
         flex-wrap: wrap;
         gap: 0.55rem;
-        margin-top: 0.3rem;
       }
 
       .exit-panel {
@@ -1268,6 +1311,8 @@
           --sheet-band-height: 2px;
           --sheet-label-center: calc(var(--sheet-band-top) + var(--sheet-band-height) + 0.78rem);
           --sheet-content-gap: calc(var(--sheet-band-top) + 0.95rem);
+          --card-seam-width: clamp(8.5rem, 82%, 14rem);
+          --card-seam-offset: 1rem;
         }
 
         [data-section] {
@@ -1416,12 +1461,8 @@
         .card.wide {
           grid-column: auto;
           min-height: auto;
-          padding: calc(var(--sheet-content-gap) + 0.35rem) 0.95rem 0.95rem;
-        }
-
-        .card.card-text,
-        .card.wide.card-text {
-          padding-top: calc(var(--sheet-content-gap) + 0.35rem);
+          gap: 0.78rem;
+          padding: 0.95rem;
         }
 
         .board-head {
@@ -1476,7 +1517,6 @@
         }
 
         .hero-main .eyebrow,
-        .card-label,
         .exit-panel > div:first-child .eyebrow,
         .footer-kicker {
           position: static;
@@ -1503,29 +1543,52 @@
 
         .hero p,
         .board-head p,
-        .card p,
+        .card-copy p,
         .exit-panel p,
         .footer-meta p {
           font-size: 0.96rem;
           line-height: 1.58;
         }
 
-        .card h3 {
+        .card-head {
+          min-height: 2.1rem;
+          padding-top: 0.9rem;
+        }
+
+        .card-kicker {
+          gap: 0.42rem;
+          font-size: 0.64rem;
+        }
+
+        .card-kicker::before {
+          width: 0.58rem;
+          height: 0.58rem;
+        }
+
+        .card-copy {
+          gap: 0.6rem;
+        }
+
+        .card-copy h3 {
           font-size: 1.26rem;
           line-height: 1.08;
         }
 
-        .card-surface {
+        .card-media {
           min-height: 4.75rem;
         }
 
-        .card-surface.radar::before {
+        .card-media.is-prominent {
+          min-height: 5.15rem;
+        }
+
+        .card-media.radar::before {
           inset: 0.75rem auto auto 0.75rem;
           width: 4.6rem;
           height: 4.6rem;
         }
 
-        .card-surface.radar::after {
+        .card-media.radar::after {
           right: 0.75rem;
           bottom: 0.75rem;
           width: 5rem;
@@ -1832,43 +1895,55 @@
             </div>
           </div>
           <div class="cards">
-            <article class="card wide tall">
-              <span class="card-label">Flagship</span>
-              <div class="card-surface radar"></div>
-              <h3>Sea Battle gets the largest chamber and the shortest path in.</h3>
-              <p>
-                One big playable entry works better than several equal-size game
-                cards. Give it tactical density, a strong route hint, and a
-                cleaner action path than the rest of the site.
-              </p>
-              <div class="card-footer">
-                <span class="chip">/browser-games</span>
-                <span class="chip">short-session</span>
-                <span class="chip">lead signal</span>
+            <article class="card wide">
+              <header class="card-head">
+                <span class="card-kicker">Flagship</span>
+              </header>
+              <div class="card-media radar is-prominent" aria-hidden="true"></div>
+              <div class="card-copy">
+                <h3>Sea Battle gets the largest chamber and the shortest path in.</h3>
+                <p>
+                  One big playable entry works better than several equal-size game
+                  cards. Give it tactical density, a strong route hint, and a
+                  cleaner action path than the rest of the site.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-footer">
+                  <span class="chip">/browser-games</span>
+                  <span class="chip">short-session</span>
+                  <span class="chip">lead signal</span>
+                </div>
               </div>
             </article>
-            <article class="card card-text">
-              <span class="card-label">Supporting rule</span>
-              <h3>Use chamber geometry, not loud playfulness.</h3>
-              <p>
-                The game board can be energetic without looking childish:
-                plotted lines, lens cues, tracked states, and a clear battlefield
-                logic.
-              </p>
-              <div class="stack">
-                <div class="stack-row">
-                  <div>
-                    <strong>Entry</strong>
-                    <span>Fast route from hero to playable page.</span>
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">Supporting rule</span>
+              </header>
+              <div class="card-copy">
+                <h3>Use chamber geometry, not loud playfulness.</h3>
+                <p>
+                  The game board can be energetic without looking childish:
+                  plotted lines, lens cues, tracked states, and a clear battlefield
+                  logic.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="stack">
+                  <div class="stack-row">
+                    <div>
+                      <strong>Entry</strong>
+                      <span>Fast route from hero to playable page.</span>
+                    </div>
+                    <code>low friction</code>
                   </div>
-                  <code>low friction</code>
-                </div>
-                <div class="stack-row">
-                  <div>
-                    <strong>Visual cue</strong>
-                    <span>Instrument look over arcade look.</span>
+                  <div class="stack-row">
+                    <div>
+                      <strong>Visual cue</strong>
+                      <span>Instrument look over arcade look.</span>
+                    </div>
+                    <code>controlled</code>
                   </div>
-                  <code>controlled</code>
                 </div>
               </div>
             </article>
@@ -1890,48 +1965,60 @@
           </div>
           <div class="cards">
             <article class="card">
-              <span class="card-label">Articles</span>
-              <div class="card-surface grid"></div>
-              <h3>Long-form posts stay calmer and broader.</h3>
-              <p>
-                The article lane needs more white space, quieter cards, and less
-                urgency so written pieces read as deliberate documents.
-              </p>
-              <div class="card-footer">
-                <span class="chip">/blog</span>
-                <span class="chip">archive mode</span>
+              <header class="card-head">
+                <span class="card-kicker">Articles</span>
+              </header>
+              <div class="card-media grid" aria-hidden="true"></div>
+              <div class="card-copy">
+                <h3>Long-form posts stay calmer and broader.</h3>
+                <p>
+                  The article lane needs more white space, quieter cards, and less
+                  urgency so written pieces read as deliberate documents.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-footer">
+                  <span class="chip">/blog</span>
+                  <span class="chip">archive mode</span>
+                </div>
               </div>
             </article>
-            <article class="card wide card-text">
-              <span class="card-label">Micro posts</span>
-              <h3>The notes stream should feel relational and alive.</h3>
-              <p>
-                Tags, authors, outgoing links, and internal note references are
-                not decoration. They are the texture of the notes system. Use a
-                denser card treatment here with visible dates and compact
-                excerpts so the feed feels active.
-              </p>
-              <div class="stack">
-                <div class="stack-row">
-                  <div>
-                    <strong>Primary route</strong>
-                    <span>Notes deserve a dedicated board entry, not a tab buried inside blog.</span>
+            <article class="card wide">
+              <header class="card-head">
+                <span class="card-kicker">Micro posts</span>
+              </header>
+              <div class="card-copy">
+                <h3>The notes stream should feel relational and alive.</h3>
+                <p>
+                  Tags, authors, outgoing links, and internal note references are
+                  not decoration. They are the texture of the notes system. Use a
+                  denser card treatment here with visible dates and compact
+                  excerpts so the feed feels active.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="stack">
+                  <div class="stack-row">
+                    <div>
+                      <strong>Primary route</strong>
+                      <span>Notes deserve a dedicated board entry, not a tab buried inside blog.</span>
+                    </div>
+                    <code>/blog/notes</code>
                   </div>
-                  <code>/blog/notes</code>
-                </div>
-                <div class="stack-row">
-                  <div>
-                    <strong>Metadata</strong>
-                    <span>Authors, tags, and links should visibly matter.</span>
+                  <div class="stack-row">
+                    <div>
+                      <strong>Metadata</strong>
+                      <span>Authors, tags, and links should visibly matter.</span>
+                    </div>
+                    <code>connected</code>
                   </div>
-                  <code>connected</code>
-                </div>
-                <div class="stack-row">
-                  <div>
-                    <strong>Tempo</strong>
-                    <span>Shorter cards and stronger chronology than article tiles.</span>
+                  <div class="stack-row">
+                    <div>
+                      <strong>Tempo</strong>
+                      <span>Shorter cards and stronger chronology than article tiles.</span>
+                    </div>
+                    <code>live feed</code>
                   </div>
-                  <code>live feed</code>
                 </div>
               </div>
             </article>
@@ -1952,54 +2039,78 @@
             </div>
           </div>
           <div class="cards">
-            <article class="card card-text">
-              <span class="card-label">GitHub</span>
-              <h3>Obsidian Folder by Tags Distributor</h3>
-              <p>
-                Practical niche utility. This is where clear use-case framing
-                matters more than visual drama.
-              </p>
-              <div class="card-footer">
-                <span class="chip">plugin</span>
-                <span class="chip">focused utility</span>
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">GitHub</span>
+              </header>
+              <div class="card-copy">
+                <h3>Obsidian Folder by Tags Distributor</h3>
+                <p>
+                  Practical niche utility. This is where clear use-case framing
+                  matters more than visual drama.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-footer">
+                  <span class="chip">plugin</span>
+                  <span class="chip">focused utility</span>
+                </div>
               </div>
             </article>
-            <article class="card card-text">
-              <span class="card-label">GitHub</span>
-              <h3>react-grecaptcha-v3</h3>
-              <p>
-                A good anchor for the engineering side of the brand. Keep cards
-                like this direct, compact, and trust-oriented.
-              </p>
-              <div class="card-footer">
-                <span class="chip">frontend package</span>
-                <span class="chip">practical</span>
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">GitHub</span>
+              </header>
+              <div class="card-copy">
+                <h3>react-grecaptcha-v3</h3>
+                <p>
+                  A good anchor for the engineering side of the brand. Keep cards
+                  like this direct, compact, and trust-oriented.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-footer">
+                  <span class="chip">frontend package</span>
+                  <span class="chip">practical</span>
+                </div>
               </div>
             </article>
-            <article class="card card-text">
-              <span class="card-label">GitHub</span>
-              <h3>Lovely Eye</h3>
-              <p>
-                This item can carry a little more personality in the board, but
-                it should still sit inside the same lab grammar.
-              </p>
-              <div class="card-footer">
-                <span class="chip">visual tool</span>
-                <span class="chip">personality tile</span>
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">GitHub</span>
+              </header>
+              <div class="card-copy">
+                <h3>Lovely Eye</h3>
+                <p>
+                  This item can carry a little more personality in the board, but
+                  it should still sit inside the same lab grammar.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-footer">
+                  <span class="chip">visual tool</span>
+                  <span class="chip">personality tile</span>
+                </div>
               </div>
             </article>
-            <article class="card wide card-text">
-              <span class="card-label">GitHub</span>
-              <h3>next-scroll-restorer and the shared parts shelf.</h3>
-              <p>
-                Treat the broader repo set as a stable workshop rather than a
-                random link dump. This is where consistent card spacing and
-                label treatment do more work than oversized imagery.
-              </p>
-              <div class="card-footer">
-                <span class="chip">inspectable</span>
-                <span class="chip">reusable</span>
-                <span class="chip">direct GitHub links</span>
+            <article class="card wide">
+              <header class="card-head">
+                <span class="card-kicker">GitHub</span>
+              </header>
+              <div class="card-copy">
+                <h3>next-scroll-restorer and the shared parts shelf.</h3>
+                <p>
+                  Treat the broader repo set as a stable workshop rather than a
+                  random link dump. This is where consistent card spacing and
+                  label treatment do more work than oversized imagery.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-footer">
+                  <span class="chip">inspectable</span>
+                  <span class="chip">reusable</span>
+                  <span class="chip">direct GitHub links</span>
+                </div>
               </div>
             </article>
           </div>
@@ -2020,43 +2131,53 @@
           </div>
           <div class="cards">
             <article class="card wide">
-              <span class="card-label">Live surface</span>
-              <div class="card-surface beacon"></div>
-              <h3>Self-hosted services work best as a calm operations board.</h3>
-              <p>
-                The systems board should read like an active monitoring surface:
-                stable, modest, and maintained. This part of the site gives the
-                whole brand a sense of accountability.
-              </p>
-              <div class="card-footer">
-                <span class="chip">Watcharr</span>
-                <span class="chip">Glance / board</span>
-                <span class="chip">Memos / notes</span>
+              <header class="card-head">
+                <span class="card-kicker">Live surface</span>
+              </header>
+              <div class="card-media beacon is-prominent" aria-hidden="true"></div>
+              <div class="card-copy">
+                <h3>Self-hosted services work best as a calm operations board.</h3>
+                <p>
+                  The systems board should read like an active monitoring surface:
+                  stable, modest, and maintained. This part of the site gives the
+                  whole brand a sense of accountability.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-footer">
+                  <span class="chip">Watcharr</span>
+                  <span class="chip">Glance / board</span>
+                  <span class="chip">Memos / notes</span>
+                </div>
               </div>
             </article>
-            <article class="card card-text">
-              <span class="card-label">Readout rules</span>
-              <div class="stack">
-                <div class="stack-row">
-                  <div>
-                    <strong>Status first</strong>
-                    <span>Show that services are real and reachable.</span>
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">Readout rules</span>
+              </header>
+              <div class="card-meta">
+                <div class="stack">
+                  <div class="stack-row">
+                    <div>
+                      <strong>Status first</strong>
+                      <span>Show that services are real and reachable.</span>
+                    </div>
+                    <code>operational</code>
                   </div>
-                  <code>operational</code>
-                </div>
-                <div class="stack-row">
-                  <div>
-                    <strong>Attribution</strong>
-                    <span>Pair public link with source project where relevant.</span>
+                  <div class="stack-row">
+                    <div>
+                      <strong>Attribution</strong>
+                      <span>Pair public link with source project where relevant.</span>
+                    </div>
+                    <code>honest</code>
                   </div>
-                  <code>honest</code>
-                </div>
-                <div class="stack-row">
-                  <div>
-                    <strong>Tone</strong>
-                    <span>Reads like infrastructure, not like feature marketing.</span>
+                  <div class="stack-row">
+                    <div>
+                      <strong>Tone</strong>
+                      <span>Reads like infrastructure, not like feature marketing.</span>
+                    </div>
+                    <code>steady</code>
                   </div>
-                  <code>steady</code>
                 </div>
               </div>
             </article>
@@ -2077,54 +2198,78 @@
             </div>
           </div>
           <div class="cards">
-            <article class="card card-text">
-              <span class="card-label">Utility</span>
-              <h3>Record Randomizer</h3>
-              <p>
-                Compact, immediate, and tactile. The card should suggest a
-                machine you can operate right now.
-              </p>
-              <div class="card-footer">
-                <span class="chip">shuffle</span>
-                <span class="chip">instant use</span>
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">Utility</span>
+              </header>
+              <div class="card-copy">
+                <h3>Record Randomizer</h3>
+                <p>
+                  Compact, immediate, and tactile. The card should suggest a
+                  machine you can operate right now.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-footer">
+                  <span class="chip">shuffle</span>
+                  <span class="chip">instant use</span>
+                </div>
               </div>
             </article>
-            <article class="card card-text">
-              <span class="card-label">Utility</span>
-              <h3>URL Encode / Decode</h3>
-              <p>
-                Best represented with the most stripped-back card in the board:
-                clean input/output thinking with almost terminal-like clarity.
-              </p>
-              <div class="card-footer">
-                <span class="chip">text tool</span>
-                <span class="chip">minimal UI</span>
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">Utility</span>
+              </header>
+              <div class="card-copy">
+                <h3>URL Encode / Decode</h3>
+                <p>
+                  Best represented with the most stripped-back card in the board:
+                  clean input/output thinking with almost terminal-like clarity.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-footer">
+                  <span class="chip">text tool</span>
+                  <span class="chip">minimal UI</span>
+                </div>
               </div>
             </article>
-            <article class="card card-text">
-              <span class="card-label">Utility</span>
-              <h3>Video Speed Changer</h3>
-              <p>
-                Timing and motion cues can appear here in a controlled way:
-                slider marks, meter lines, and rhythm indicators.
-              </p>
-              <div class="card-footer">
-                <span class="chip">timing UI</span>
-                <span class="chip">precise task</span>
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">Utility</span>
+              </header>
+              <div class="card-copy">
+                <h3>Video Speed Changer</h3>
+                <p>
+                  Timing and motion cues can appear here in a controlled way:
+                  slider marks, meter lines, and rhythm indicators.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-footer">
+                  <span class="chip">timing UI</span>
+                  <span class="chip">precise task</span>
+                </div>
               </div>
             </article>
-            <article class="card wide card-text">
-              <span class="card-label">Utility</span>
-              <h3>Screen Fill Gallery becomes the loud card in an otherwise disciplined shelf.</h3>
-              <p>
-                This board needs one visually stronger anchor. The rest of the
-                tool cards can stay compact and pragmatic while this one gives
-                the shelf a more memorable silhouette.
-              </p>
-              <div class="card-footer">
-                <span class="chip">visual anchor</span>
-                <span class="chip">board contrast</span>
-                <span class="chip">still modular</span>
+            <article class="card wide">
+              <header class="card-head">
+                <span class="card-kicker">Utility</span>
+              </header>
+              <div class="card-copy">
+                <h3>Screen Fill Gallery becomes the loud card in an otherwise disciplined shelf.</h3>
+                <p>
+                  This board needs one visually stronger anchor. The rest of the
+                  tool cards can stay compact and pragmatic while this one gives
+                  the shelf a more memorable silhouette.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-footer">
+                  <span class="chip">visual anchor</span>
+                  <span class="chip">board contrast</span>
+                  <span class="chip">still modular</span>
+                </div>
               </div>
             </article>
           </div>
