@@ -6,10 +6,10 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>RevoTale // Research Site Draft</title>
+    <title>RevoTale</title>
     <meta
       name="description"
-      content="A dark, lab-inspired homepage draft for RevoTale built around the real CMS boards: games, notes, open source, self-hosted systems, and tools."
+      content="We are a software company that specializes in building web applications. Elegant solutions for demanding tasks."
     />
     <style>
       :root {
@@ -52,7 +52,7 @@
         --sheet-band-radius: 999px;
         --sheet-label-center: calc(var(--sheet-band-top) + var(--sheet-band-height) + 0.9rem);
         --sheet-content-gap: calc(var(--sheet-label-center) + 1rem);
-        --card-seam-width: clamp(12rem, 72%, 22rem);
+        --card-seam-width: clamp(14rem, 76%, 24rem);
         --card-seam-offset: 1.18rem;
       }
 
@@ -96,9 +96,9 @@
         min-height: 100vh;
         color: var(--text);
         font-family: var(--font-body);
-        font-size: clamp(1rem, 0.18vw + 0.96rem, 1.05rem);
+        font-size: clamp(1.04rem, 0.24vw + 0.99rem, 1.12rem);
         font-weight: 400;
-        line-height: 1.72;
+        line-height: 1.76;
         letter-spacing: 0.003em;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
@@ -369,7 +369,7 @@
       .brand small {
         display: block;
         color: var(--amber);
-        font-size: 0.66rem;
+        font-size: 0.72rem;
         margin-bottom: 0.5rem;
       }
 
@@ -387,8 +387,8 @@
         position: relative;
         z-index: 1;
         margin: 0.65rem 0 0;
-        font-size: 0.9rem;
-        line-height: 1.52;
+        font-size: 0.98rem;
+        line-height: 1.6;
         color: var(--muted-strong);
       }
 
@@ -519,15 +519,15 @@
 
       .rail-link .index {
         display: block;
-        font-size: 0.66rem;
+        font-size: 0.72rem;
         color: rgba(242, 166, 90, 0.8);
         margin-bottom: 0.24rem;
       }
 
       .rail-link .label {
         display: block;
-        font-size: 0.98rem;
-        font-weight: 550;
+        font-size: 1.05rem;
+        font-weight: 600;
         letter-spacing: 0.04em;
         color: inherit;
       }
@@ -551,7 +551,7 @@
 
       .rail-status .mono {
         display: block;
-        font-size: 0.65rem;
+        font-size: 0.72rem;
         color: var(--amber);
         margin-bottom: 0.45rem;
       }
@@ -560,8 +560,8 @@
         position: relative;
         z-index: 1;
         margin: 0;
-        font-size: 0.8rem;
-        line-height: 1.54;
+        font-size: 0.9rem;
+        line-height: 1.62;
         color: var(--muted-strong);
       }
 
@@ -625,7 +625,7 @@
         display: inline-flex;
         align-items: center;
         gap: 0.55rem;
-        font-size: 0.76rem;
+        font-size: 0.82rem;
         font-weight: 600;
         color: var(--muted-strong);
       }
@@ -671,8 +671,8 @@
 
       .hero p {
         margin: 0;
-        font-size: clamp(1rem, 0.3vw + 0.95rem, 1.06rem);
-        line-height: 1.72;
+        font-size: clamp(1.05rem, 0.34vw + 0.99rem, 1.12rem);
+        line-height: 1.78;
         color: var(--muted-strong);
         text-wrap: pretty;
       }
@@ -733,7 +733,7 @@
         border-radius: 999px;
         border: 1px solid var(--line);
         background: rgba(255, 255, 255, 0.04);
-        font-size: 0.69rem;
+        font-size: 0.75rem;
         color: var(--muted-strong);
       }
 
@@ -805,7 +805,7 @@
 
       .status-label {
         display: block;
-        font-size: 0.62rem;
+        font-size: 0.74rem;
         color: var(--amber);
         margin-bottom: 0.26rem;
       }
@@ -820,8 +820,8 @@
 
       .mini-panel span:last-child,
       .mini-panel p {
-        font-size: 0.84rem;
-        line-height: 1.54;
+        font-size: 0.92rem;
+        line-height: 1.62;
         color: var(--muted-strong);
         margin: 0;
       }
@@ -848,7 +848,7 @@
         align-items: center;
         justify-content: center;
         min-width: 6rem;
-        min-height: 3rem;
+        min-height: 3.15rem;
         padding: 0.72rem 1rem;
         border-radius: 18px;
         background:
@@ -856,7 +856,7 @@
           var(--panel-soft);
         border: 1px solid var(--line);
         color: var(--muted);
-        font-size: 0.88rem;
+        font-size: 1rem;
         font-weight: 650;
         letter-spacing: 0.06em;
       }
@@ -869,15 +869,26 @@
       .board-head p {
         margin: 0;
         inline-size: min(100%, 46rem);
-        font-size: clamp(0.98rem, 0.25vw + 0.94rem, 1.03rem);
-        line-height: 1.7;
+        font-size: clamp(1.03rem, 0.28vw + 0.97rem, 1.1rem);
+        line-height: 1.76;
         color: var(--muted-strong);
         text-wrap: pretty;
       }
 
+      .board-copy {
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      .board-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+      }
+
       .cards {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
         gap: clamp(0.85rem, 1.8vw, 1.1rem);
         align-items: start;
       }
@@ -919,6 +930,39 @@
         border-color: var(--line-strong);
       }
 
+      .card.span-all {
+        grid-column: 1 / -1;
+        inline-size: 100%;
+      }
+
+      @media (min-width: 72rem) {
+        .card.span-all.is-flagship {
+          display: grid;
+          grid-template-columns: minmax(0, 1.5fr) minmax(21rem, 1fr);
+          gap: 1rem 1.2rem;
+          align-items: start;
+        }
+
+        .card.span-all.is-flagship .card-head,
+        .card.span-all.is-flagship .card-media {
+          grid-column: 1;
+        }
+
+        .card.span-all.is-flagship .card-copy,
+        .card.span-all.is-flagship .card-meta {
+          grid-column: 2;
+        }
+
+        .card.span-all.is-flagship .card-copy {
+          align-content: start;
+          padding-top: 0.2rem;
+        }
+
+        .card.span-all.is-flagship .card-meta {
+          align-content: end;
+        }
+      }
+
       @media (min-width: 72rem) {
         .card.wide {
           grid-column: span 2;
@@ -940,7 +984,7 @@
         gap: 0.48rem;
         min-height: 1rem;
         line-height: 1.1;
-        font-size: 0.66rem;
+        font-size: 0.8rem;
         font-weight: 600;
         color: var(--muted-strong);
       }
@@ -966,7 +1010,7 @@
 
       .card-copy h3 {
         margin: 0;
-        font-size: clamp(1.22rem, 0.9vw + 1rem, 1.44rem);
+        font-size: clamp(1.3rem, 0.96vw + 1.04rem, 1.56rem);
         font-weight: 650;
         line-height: 1.16;
         color: var(--text);
@@ -974,18 +1018,25 @@
       }
 
       .card.wide .card-copy h3 {
-        font-size: clamp(1.32rem, 1vw + 1rem, 1.62rem);
+        font-size: clamp(1.42rem, 1.08vw + 1.04rem, 1.76rem);
+      }
+
+      .card.span-all.is-flagship .card-copy h3 {
+        font-size: clamp(1.9rem, 1.8vw + 1.2rem, 2.6rem);
+        line-height: 1.02;
       }
 
       .card-copy p {
         margin: 0;
-        font-size: clamp(0.97rem, 0.2vw + 0.93rem, 1.02rem);
+        font-size: clamp(1.05rem, 0.28vw + 0.98rem, 1.13rem);
         color: var(--muted-strong);
-        line-height: 1.7;
+        line-height: 1.76;
         text-wrap: pretty;
       }
 
       .card-media {
+        display: block;
+        inline-size: 100%;
         min-height: 4.9rem;
         aspect-ratio: 2.6 / 1;
         border-radius: 18px;
@@ -997,9 +1048,44 @@
         overflow: hidden;
       }
 
+      .card-media img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
       .card-media.is-prominent {
-        min-height: 6rem;
-        aspect-ratio: 3.1 / 1.15;
+        min-height: 7rem;
+        aspect-ratio: 3.2 / 1.08;
+      }
+
+      .card.span-all.is-flagship .card-media.is-prominent {
+        min-height: 100%;
+        aspect-ratio: auto;
+      }
+
+      .card-media.note-thumb {
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+      }
+
+      .card-media.placeholder {
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(122, 214, 255, 0.12), transparent 32%),
+          radial-gradient(circle at 82% 78%, rgba(242, 166, 90, 0.14), transparent 30%),
+          var(--panel-strong);
+      }
+
+      .placeholder-mark {
+        padding: 0.45rem 0.72rem;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        font-size: 0.72rem;
+        color: var(--muted-strong);
       }
 
       .card-media.radar {
@@ -1048,6 +1134,59 @@
         gap: 0.72rem;
       }
 
+      .note-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem 0.9rem;
+        align-items: center;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .note-meta a {
+        color: inherit;
+      }
+
+      .note-date {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--amber);
+      }
+
+      .note-excerpt {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-line-clamp: 5;
+        -webkit-box-orient: vertical;
+      }
+
+      .card-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.42rem;
+        font-size: 0.96rem;
+        font-weight: 650;
+        color: var(--text);
+      }
+
+      .card-link.secondary {
+        color: var(--muted-strong);
+      }
+
+      .card-link::after {
+        content: "->";
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+      }
+
       .stack {
         display: grid;
         gap: 0.6rem;
@@ -1071,7 +1210,7 @@
 
       .stack-row span {
         display: block;
-        font-size: 0.89rem;
+        font-size: 0.95rem;
         line-height: 1.56;
         color: var(--muted-strong);
       }
@@ -1094,18 +1233,18 @@
         display: grid;
         grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.8fr);
         gap: 1rem;
-        padding: calc(var(--sheet-content-gap) + 1.15rem) clamp(1.4rem, 2.5vw, 2rem)
+        padding: clamp(1.4rem, 2vw, 1.85rem) clamp(1.4rem, 2.5vw, 2rem)
           clamp(1.55rem, 2.5vw, 2rem);
         border-radius: var(--radius-xl);
       }
 
-      .exit-panel > div:first-child .eyebrow {
-        position: absolute;
-        top: var(--sheet-label-center);
-        left: var(--sheet-band-inset);
-        z-index: 2;
-        transform: translateY(-50%);
-        inline-size: calc(100% - (var(--sheet-band-inset) * 2) - 0.45rem);
+      .exit-main {
+        display: grid;
+        align-content: start;
+        gap: 1rem;
+      }
+
+      .exit-main .eyebrow {
         margin: 0;
         line-height: 1.1;
       }
@@ -1123,7 +1262,7 @@
       }
 
       .footer-summary {
-        margin-top: 1.3rem;
+        margin-top: 0.1rem;
         padding-top: 1rem;
         border-top: 1px solid var(--line);
       }
@@ -1137,31 +1276,45 @@
       .footer-side {
         display: grid;
         gap: 0.85rem;
+        align-content: start;
       }
 
       .footer-meta {
-        padding: calc(var(--sheet-content-gap) + 0.35rem) 1rem 1rem;
+        display: grid;
+        align-content: start;
+        gap: 0.9rem;
+        padding: 1.05rem 1rem 1rem;
         border-radius: 20px;
       }
 
       .footer-kicker {
-        display: block;
-        position: absolute;
-        top: var(--sheet-label-center);
-        left: var(--sheet-band-inset);
-        z-index: 2;
-        transform: translateY(-50%);
-        inline-size: calc(100% - (var(--sheet-band-inset) * 2) - 0.45rem);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
         line-height: 1.1;
-        font-size: 0.65rem;
+        font-size: 0.74rem;
         color: var(--amber);
-        margin-bottom: 0;
+        margin: 0;
+      }
+
+      .footer-kicker::before {
+        content: "";
+        width: 0.58rem;
+        height: 0.58rem;
+        border-radius: 50%;
+        border: 1px solid rgba(122, 214, 255, 0.24);
+        background: radial-gradient(
+          circle,
+          rgba(122, 214, 255, 0.34),
+          rgba(122, 214, 255, 0.04)
+        );
+        box-shadow: 0 0 12px rgba(122, 214, 255, 0.1);
       }
 
       .footer-meta p {
-        font-size: 0.93rem;
+        font-size: 0.98rem;
         color: var(--muted-strong);
-        line-height: 1.66;
+        line-height: 1.72;
       }
 
       .footer-meta ul {
@@ -1286,7 +1439,7 @@
           --sheet-band-height: 2px;
           --sheet-label-center: calc(var(--sheet-band-top) + var(--sheet-band-height) + 0.78rem);
           --sheet-content-gap: calc(var(--sheet-band-top) + 0.95rem);
-          --card-seam-width: clamp(8.5rem, 82%, 14rem);
+          --card-seam-width: clamp(10rem, 84%, 16rem);
           --card-seam-offset: 1rem;
         }
 
@@ -1343,12 +1496,12 @@
         }
 
         .mobile-current small {
-          font-size: 0.58rem;
+          font-size: 0.66rem;
           color: var(--amber);
         }
 
         .mobile-current strong {
-          font-size: 0.86rem;
+          font-size: 0.94rem;
           font-weight: 650;
           color: var(--text);
         }
@@ -1376,7 +1529,7 @@
           border: 1px solid var(--line);
           background: rgba(255, 255, 255, 0.04);
           color: var(--muted-strong);
-          font-size: 0.72rem;
+          font-size: 0.78rem;
         }
 
         .mobile-link .mobile-link-node {
@@ -1427,6 +1580,12 @@
           gap: 0.8rem;
         }
 
+        .board-actions,
+        .card-links {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+
         .cards {
           grid-template-columns: 1fr;
           gap: 0.8rem;
@@ -1436,6 +1595,10 @@
         .card.wide {
           gap: 0.78rem;
           padding: 0.95rem;
+        }
+
+        .card.span-all.is-flagship {
+          display: flex;
         }
 
         .board-head {
@@ -1473,11 +1636,11 @@
         }
 
         .exit-panel {
-          padding: calc(var(--sheet-content-gap) + 0.45rem) 1rem 1rem;
+          padding: 1rem;
         }
 
         .footer-meta {
-          padding: calc(var(--sheet-content-gap) + 0.3rem) 1rem 0.95rem;
+          padding: 1rem 1rem 0.95rem;
         }
 
         .hero-main::after,
@@ -1490,7 +1653,7 @@
         }
 
         .hero-main .eyebrow,
-        .exit-panel > div:first-child .eyebrow,
+        .exit-main .eyebrow,
         .footer-kicker {
           position: static;
           transform: none;
@@ -1529,7 +1692,7 @@
 
         .card-kicker {
           gap: 0.42rem;
-          font-size: 0.64rem;
+          font-size: 0.72rem;
         }
 
         .card-kicker::before {
@@ -1542,8 +1705,13 @@
         }
 
         .card-copy h3 {
-          font-size: clamp(1.18rem, 4vw, 1.34rem);
+          font-size: clamp(1.26rem, 4vw, 1.42rem);
           line-height: 1.14;
+        }
+
+        .card.span-all.is-flagship .card-copy h3 {
+          font-size: clamp(1.54rem, 5.4vw, 2rem);
+          line-height: 1.06;
         }
 
         .card-media {
@@ -1606,7 +1774,7 @@
         .chip {
           min-height: 1.95rem;
           padding: 0.36rem 0.6rem;
-          font-size: 0.64rem;
+          font-size: 0.74rem;
         }
 
         .side-grid {
@@ -1701,25 +1869,25 @@
             <span class="mobile-link-node"></span>
             <span>Games</span>
           </a>
-          <a class="mobile-link" href="#notes" data-link="notes" data-mobile-link>
+          <a class="mobile-link" href="#blog" data-link="blog" data-mobile-link>
             <span class="mobile-link-node"></span>
-            <span>Notes</span>
+            <span>Blog</span>
           </a>
           <a class="mobile-link" href="#source" data-link="source" data-mobile-link>
             <span class="mobile-link-node"></span>
             <span>Open Source</span>
           </a>
-          <a class="mobile-link" href="#systems" data-link="systems" data-mobile-link>
+          <a class="mobile-link" href="#services" data-link="services" data-mobile-link>
             <span class="mobile-link-node"></span>
-            <span>Systems</span>
+            <span>Services</span>
           </a>
-          <a class="mobile-link" href="#tools" data-link="tools" data-mobile-link>
+          <a class="mobile-link" href="#utilities" data-link="utilities" data-mobile-link>
             <span class="mobile-link-node"></span>
-            <span>Tools</span>
+            <span>Utilities</span>
           </a>
-          <a class="mobile-link" href="#exit" data-link="exit" data-mobile-link>
+          <a class="mobile-link" href="#footer" data-link="footer" data-mobile-link>
             <span class="mobile-link-node"></span>
-            <span>Exit</span>
+            <span>Footer</span>
           </a>
         </nav>
       </div>
@@ -1728,11 +1896,11 @@
     <div class="shell">
       <aside class="rail">
         <div class="brand reveal">
-          <small class="mono">Research Site / Dark Direction</small>
+          <small class="mono">Production Landing / Real Content</small>
           <strong>RevoTale</strong>
           <p>
-            Independent software station for playable systems, live notes,
-            public code, and practical browser tools.
+            Software company building browser games, blog notes, open-source
+            software, self-hosted services, and practical browser utilities.
           </p>
         </div>
 
@@ -1751,11 +1919,11 @@
               <span class="label">Games</span>
             </span>
           </a>
-          <a class="rail-link" href="#notes" data-link="notes">
+          <a class="rail-link" href="#blog" data-link="blog">
             <span class="node"></span>
             <span>
               <span class="index">02</span>
-              <span class="label">Notes</span>
+              <span class="label">Blog</span>
             </span>
           </a>
           <a class="rail-link" href="#source" data-link="source">
@@ -1765,25 +1933,25 @@
               <span class="label">Open Source</span>
             </span>
           </a>
-          <a class="rail-link" href="#systems" data-link="systems">
+          <a class="rail-link" href="#services" data-link="services">
             <span class="node"></span>
             <span>
               <span class="index">04</span>
-              <span class="label">Systems</span>
+              <span class="label">Services</span>
             </span>
           </a>
-          <a class="rail-link" href="#tools" data-link="tools">
+          <a class="rail-link" href="#utilities" data-link="utilities">
             <span class="node"></span>
             <span>
               <span class="index">05</span>
-              <span class="label">Tools</span>
+              <span class="label">Utilities</span>
             </span>
           </a>
-          <a class="rail-link" href="#exit" data-link="exit">
+          <a class="rail-link" href="#footer" data-link="footer">
             <span class="node"></span>
             <span>
               <span class="index">06</span>
-              <span class="label">Exit</span>
+              <span class="label">Footer</span>
             </span>
           </a>
         </nav>
@@ -1791,7 +1959,7 @@
         <div class="rail-status reveal delay-2">
           <span class="mono">Status Readout</span>
           <p id="status-text">
-            Dock online. Board stack aligned. Dark chamber stable.
+            Dock online. Real RevoTale content mapped into the chamber stack.
           </p>
         </div>
       </aside>
@@ -1800,30 +1968,35 @@
         <section class="hero" id="dock" data-section>
           <article class="hero-panel hero-main reveal">
             <div class="hero-copy">
-              <span class="eyebrow">Games / Notes / Code / Systems / Tools</span>
-              <h1>Research-grade interfaces for live software.</h1>
+              <span class="eyebrow">
+                Software company / browser games / blog / open source / self hosted
+                services / utilities
+              </span>
+              <h1>Elegant solutions for demanding tasks.</h1>
               <p>
-                RevoTale already has a real public shape: a browser game, a
-                running notes surface, open-source releases, self-hosted
-                services, and browser tools that do useful work. The homepage
-                should present that as one coherent facility instead of a loose
-                set of links.
+                We are a software company that specializes in building web
+                applications. Elegant solutions for demanding tasks.
               </p>
               <p class="hero-note">
-                This direction keeps the board-first structure from the CMS,
-                uses the darker atmosphere from the field-site draft, and pushes
-                the visual language toward optics, chamber seams, signal lines,
-                and institutional clarity.
+                RevoTale already exposes its real public structure through
+                Browser Games, Blog, Open Source, Self Hosted Services, and
+                Utilities. This landing page keeps that exact stack, but
+                presents it through the darker chamber layout, section rail, and
+                board logic from the current concept.
               </p>
               <div class="action-row">
-                <a class="btn" href="#games">Open Field Map</a>
-                <a class="btn-ghost" href="#notes">Read Notes Stream</a>
+                <a class="btn" href="https://revotale.com/search?s=">Search Site</a>
+                <a class="btn-ghost" href="https://revotale.com/blog/notes">View Notes</a>
+                <a class="btn-ghost" href="https://revotale.com/navigation-map">
+                  Open Navigation Map
+                </a>
               </div>
               <div class="chips">
-                <span class="chip">board-first homepage</span>
-                <span class="chip">dark by default</span>
-                <span class="chip">operational tone</span>
-                <span class="chip">section-based nav</span>
+                <span class="chip">browser games</span>
+                <span class="chip">current notes</span>
+                <span class="chip">public code</span>
+                <span class="chip">self hosting</span>
+                <span class="chip">utilities</span>
               </div>
             </div>
           </article>
@@ -1834,22 +2007,22 @@
               <div class="mini-panel">
                 <span class="status-label">Boards</span>
                 <strong>5</strong>
-                <span>Real homepage modules already present in the CMS.</span>
+                <span>Browser Games, Blog, Open Source, Services, Utilities.</span>
               </div>
               <div class="mini-panel">
-                <span class="status-label">Modes</span>
-                <strong>2</strong>
-                <span>Articles and micro-notes both visible on the public site.</span>
+                <span class="status-label">Notes</span>
+                <strong>10</strong>
+                <span>Current note cards visible in the saved homepage.</span>
               </div>
               <div class="mini-panel">
-                <span class="status-label">Infra</span>
+                <span class="status-label">Languages</span>
+                <strong>8</strong>
+                <span>Public locale entries listed in the live footer.</span>
+              </div>
+              <div class="mini-panel">
+                <span class="status-label">Reach</span>
                 <strong>3</strong>
-                <span>Public self-hosted services worth showing as live systems.</span>
-              </div>
-              <div class="mini-panel">
-                <span class="status-label">Utilities</span>
-                <strong>4</strong>
-                <span>Concrete browser tools already strong enough for a board.</span>
+                <span>GitHub, Twitter, and email stay directly reachable.</span>
               </div>
             </div>
           </aside>
@@ -1858,141 +2031,519 @@
         <section class="board reveal" id="games" data-section>
           <div class="board-head">
             <span class="section-tag">01 / Section</span>
-            <div>
-              <span class="eyebrow">Games board</span>
-              <h2>Lead with the playable surface.</h2>
-              <p>
-                The game board should open the homepage stack with confidence.
-                It is the clearest proof that RevoTale is not just a profile
-                page. It is software you can enter.
-              </p>
+            <div class="board-copy">
+              <span class="eyebrow">Browser Games</span>
+              <h2>Browser Games</h2>
+              <p>We develop a games for browser to play online!</p>
+              <div class="board-actions">
+                <a class="btn-ghost" href="https://revotale.com/browser-games">
+                  Open Games Page
+                </a>
+                <a class="btn" href="https://sea-battle.revotale.com">
+                  Play Battleship by Link
+                </a>
+              </div>
             </div>
           </div>
           <div class="cards">
-            <article class="card wide">
+            <article class="card span-all is-flagship">
               <header class="card-head">
-                <span class="card-kicker">Flagship</span>
+                <span class="card-kicker">Current game</span>
               </header>
-              <div class="card-media radar is-prominent" aria-hidden="true"></div>
+              <a
+                class="card-media is-prominent"
+                href="https://sea-battle.revotale.com"
+                title="Battleship by Link"
+              >
+                <img
+                  src="https://revotale.com/cdn/image/relative/1920/_next/static/media/sea-battle.27ba381f.png"
+                  alt="Battleship by Link"
+                />
+              </a>
               <div class="card-copy">
-                <h3>Sea Battle gets the largest chamber and the shortest path in.</h3>
+                <h3>
+                  <a href="https://sea-battle.revotale.com">Battleship by Link</a>
+                </h3>
                 <p>
-                  One big playable entry works better than several equal-size game
-                  cards. Give it tactical density, a strong route hint, and a
-                  cleaner action path than the rest of the site.
+                  Tired of messaging boring text to your friend? Message him an
+                  invite link to join sea battle against you! No app download
+                  required. Lightweight game in browser for any device.
                 </p>
               </div>
               <div class="card-meta">
-                <div class="card-footer">
-                  <span class="chip">/browser-games</span>
-                  <span class="chip">short-session</span>
-                  <span class="chip">lead signal</span>
+                <div class="card-links">
+                  <a class="card-link" href="https://sea-battle.revotale.com">
+                    Open game
+                  </a>
+                  <a
+                    class="card-link secondary"
+                    href="https://revotale.com/browser-games"
+                  >
+                    Browser games page
+                  </a>
                 </div>
-              </div>
-            </article>
-            <article class="card">
-              <header class="card-head">
-                <span class="card-kicker">Supporting rule</span>
-              </header>
-              <div class="card-copy">
-                <h3>Use chamber geometry, not loud playfulness.</h3>
-                <p>
-                  The game board can be energetic without looking childish:
-                  plotted lines, lens cues, tracked states, and a clear battlefield
-                  logic.
-                </p>
-              </div>
-              <div class="card-meta">
-                <div class="stack">
-                  <div class="stack-row">
-                    <div>
-                      <strong>Entry</strong>
-                      <span>Fast route from hero to playable page.</span>
-                    </div>
-                    <code>low friction</code>
-                  </div>
-                  <div class="stack-row">
-                    <div>
-                      <strong>Visual cue</strong>
-                      <span>Instrument look over arcade look.</span>
-                    </div>
-                    <code>controlled</code>
-                  </div>
+                <div class="card-footer">
+                  <span class="chip">invite by link</span>
+                  <span class="chip">no app download</span>
+                  <span class="chip">browser multiplayer</span>
                 </div>
               </div>
             </article>
           </div>
         </section>
 
-        <section class="board reveal delay-1" id="notes" data-section>
+        <section class="board reveal delay-1" id="blog" data-section>
           <div class="board-head">
             <span class="section-tag">02 / Section</span>
-            <div>
-              <span class="eyebrow">Notes board</span>
-              <h2>Turn the blog into a live signal log.</h2>
+            <div class="board-copy">
+              <span class="eyebrow">Blog</span>
+              <h2>Blog</h2>
               <p>
-                The CMS already distinguishes longer articles from note-like
-                posts. The homepage should expose both modes. Articles feel like
-                reports. Notes feel like active lab chatter.
+                Sharing IT related stuff, news, science, experiences and
+                thoughts.
               </p>
+              <div class="board-actions">
+                <a class="btn-ghost" href="https://revotale.com/blog">Open Blog</a>
+                <a class="btn" href="https://revotale.com/blog/notes">View Notes</a>
+                <a class="btn-ghost" href="https://revotale.com/blog/micro">
+                  View Micro Tales
+                </a>
+              </div>
             </div>
           </div>
           <div class="cards">
             <article class="card">
               <header class="card-head">
-                <span class="card-kicker">Articles</span>
+                <span class="card-kicker">Daily Coder</span>
               </header>
-              <div class="card-media grid" aria-hidden="true"></div>
+              <div class="card-media note-thumb placeholder">
+                <span class="placeholder-mark">No image</span>
+              </div>
               <div class="card-copy">
-                <h3>Long-form posts stay calmer and broader.</h3>
-                <p>
-                  The article lane needs more white space, quieter cards, and less
-                  urgency so written pieces read as deliberate documents.
+                <div class="note-meta">
+                  <span class="note-date">Mar 20, 2026 at 01:23 AM</span>
+                  <a href="https://revotale.com/blog/author/l-you">l-you</a>
+                </div>
+                <h3>
+                  <a
+                    href="https://revotale.com/blog/note/i-started-the-extraction-of-the-blog-web-engine"
+                  >
+                    Work in Progress: No-JS web framework
+                  </a>
+                </h3>
+                <p class="note-excerpt">
+                  I started extracting the blog's internal micro web framework
+                  into a separate project. The brand-new framework is called
+                  No-JS because it was created to eliminate JavaScript and
+                  Node.js from the server runtime.
                 </p>
               </div>
               <div class="card-meta">
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://revotale.com/blog/note/i-started-the-extraction-of-the-blog-web-engine"
+                  >
+                    Open note
+                  </a>
+                </div>
                 <div class="card-footer">
-                  <span class="chip">/blog</span>
-                  <span class="chip">archive mode</span>
+                  <span class="chip">Daily Coder</span>
+                  <span class="chip">Open-Source Software</span>
                 </div>
               </div>
             </article>
-            <article class="card wide">
+
+            <article class="card">
               <header class="card-head">
-                <span class="card-kicker">Micro posts</span>
+                <span class="card-kicker">Insights</span>
               </header>
+              <a
+                class="card-media note-thumb"
+                href="https://revotale.com/blog/note/the-same-issue-mentioned-in-httpsblogrevotalecomnoteit-took-5-days-to-index-the-personal-revotale-website-after-icorrect-robots-txthttpsblogrevotalecomnoteit-took-5-days-to-index-the-personal-revotale-website-after-icorrect-robots-txt"
+              >
+                <img
+                  src="https://revotale.com/cdn/image/s3/1920/main_/Screenshot%202026-03-11%20at%2016.49.08.png"
+                  alt="Google Search Console robots.txt issue screenshot"
+                />
+              </a>
               <div class="card-copy">
-                <h3>The notes stream should feel relational and alive.</h3>
-                <p>
-                  Tags, authors, outgoing links, and internal note references are
-                  not decoration. They are the texture of the notes system. Use a
-                  denser card treatment here with visible dates and compact
-                  excerpts so the feed feels active.
+                <div class="note-meta">
+                  <span class="note-date">Mar 11, 2026 at 04:46 PM</span>
+                  <a href="https://revotale.com/blog/author/l-you">l-you</a>
+                </div>
+                <h3>
+                  <a
+                    href="https://revotale.com/blog/note/the-same-issue-mentioned-in-httpsblogrevotalecomnoteit-took-5-days-to-index-the-personal-revotale-website-after-icorrect-robots-txthttpsblogrevotalecomnoteit-took-5-days-to-index-the-personal-revotale-website-after-icorrect-robots-txt"
+                  >
+                    Google indexing disabled for a blog due to accidental
+                    misconfiguration
+                  </a>
+                </h3>
+                <p class="note-excerpt">
+                  The same robots.txt issue that previously affected the personal
+                  site occurred again after migrating the blog to a new design
+                  and tech stack, even after the infrastructure fix.
                 </p>
               </div>
               <div class="card-meta">
-                <div class="stack">
-                  <div class="stack-row">
-                    <div>
-                      <strong>Primary route</strong>
-                      <span>Notes deserve a dedicated board entry, not a tab buried inside blog.</span>
-                    </div>
-                    <code>/blog/notes</code>
-                  </div>
-                  <div class="stack-row">
-                    <div>
-                      <strong>Metadata</strong>
-                      <span>Authors, tags, and links should visibly matter.</span>
-                    </div>
-                    <code>connected</code>
-                  </div>
-                  <div class="stack-row">
-                    <div>
-                      <strong>Tempo</strong>
-                      <span>Shorter cards and stronger chronology than article tiles.</span>
-                    </div>
-                    <code>live feed</code>
-                  </div>
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://revotale.com/blog/note/the-same-issue-mentioned-in-httpsblogrevotalecomnoteit-took-5-days-to-index-the-personal-revotale-website-after-icorrect-robots-txthttpsblogrevotalecomnoteit-took-5-days-to-index-the-personal-revotale-website-after-icorrect-robots-txt"
+                  >
+                    Open note
+                  </a>
+                </div>
+                <div class="card-footer">
+                  <span class="chip">Insights</span>
+                  <span class="chip">Daily Coder</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">Changelog</span>
+              </header>
+              <div class="card-media note-thumb placeholder">
+                <span class="placeholder-mark">No image</span>
+              </div>
+              <div class="card-copy">
+                <div class="note-meta">
+                  <span class="note-date">Feb 8, 2026 at 12:29 AM</span>
+                  <a href="https://revotale.com/blog/author/l-you">l-you</a>
+                </div>
+                <h3>
+                  <a
+                    href="https://revotale.com/blog/note/sea-battle-game-has-been-moved-from-httpsrevotalecomsea-battle-game-url-to-httpssea-battlerevotalecomen"
+                  >
+                    Sea Battle Game has been moved
+                  </a>
+                </h3>
+                <p class="note-excerpt">
+                  Sea Battle moved from the old `revotale.com/sea-battle-game`
+                  route to `sea-battle.revotale.com/en/`, and the web client is
+                  now being built as a separate internal repository.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://revotale.com/blog/note/sea-battle-game-has-been-moved-from-httpsrevotalecomsea-battle-game-url-to-httpssea-battlerevotalecomen"
+                  >
+                    Open note
+                  </a>
+                </div>
+                <div class="card-footer">
+                  <span class="chip">Changelog</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">Reflections</span>
+              </header>
+              <a
+                class="card-media note-thumb"
+                href="https://revotale.com/blog/note/reflection-on-how-66-of-reddit-voters-deny-the-bias-against-content-containing-dashes"
+              >
+                <img
+                  src="https://revotale.com/cdn/image/s3/1920/main_/Screenshot%202026-01-12%20at%2002.11.20.png"
+                  alt="Screenshot of the 44.5% upvote stats"
+                />
+              </a>
+              <div class="card-copy">
+                <div class="note-meta">
+                  <span class="note-date">Jan 12, 2026 at 02:08 AM</span>
+                  <a href="https://revotale.com/blog/author/l-you">l-you</a>
+                </div>
+                <h3>
+                  <a
+                    href="https://revotale.com/blog/note/reflection-on-how-66-of-reddit-voters-deny-the-bias-against-content-containing-dashes"
+                  >
+                    Reflection on how 55% of Reddit voters deny the bias against
+                    content containing dashes
+                  </a>
+                </h3>
+                <p class="note-excerpt">
+                  A follow-up reflection on the Reddit thread about dashes being
+                  mislabeled as AI, after the post settled at a 44.5% upvote
+                  ratio and the bias still felt obvious.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://revotale.com/blog/note/reflection-on-how-66-of-reddit-voters-deny-the-bias-against-content-containing-dashes"
+                  >
+                    Open note
+                  </a>
+                </div>
+                <div class="card-footer">
+                  <span class="chip">Reflections</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">Daily Coder</span>
+              </header>
+              <a
+                class="card-media note-thumb"
+                href="https://revotale.com/blog/note/how-did-i-fail-to-make-my-nextjs-runtime-lightweight"
+              >
+                <img
+                  src="https://revotale.com/cdn/image/s3/1920/main_/Screenshot%202026-01-05%20at%2015.13.54.png"
+                  alt="Git changes screenshot for the lightweight NextJS runtime attempt"
+                />
+              </a>
+              <div class="card-copy">
+                <div class="note-meta">
+                  <span class="note-date">Jan 5, 2026 at 03:08 PM</span>
+                  <a href="https://revotale.com/blog/author/l-you">l-you</a>
+                </div>
+                <h3>
+                  <a
+                    href="https://revotale.com/blog/note/how-did-i-fail-to-make-my-nextjs-runtime-lightweight"
+                  >
+                    How did I fail to make lightweight NextJS runtime
+                  </a>
+                </h3>
+                <p class="note-excerpt">
+                  A postmortem on trying to replace a heavy production Next.js
+                  runtime with a lightweight Go-based setup, only to run into
+                  SEO and canonical URL constraints.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://revotale.com/blog/note/how-did-i-fail-to-make-my-nextjs-runtime-lightweight"
+                  >
+                    Open note
+                  </a>
+                </div>
+                <div class="card-footer">
+                  <span class="chip">Daily Coder</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">Daily Coder</span>
+              </header>
+              <div class="card-media note-thumb placeholder">
+                <span class="placeholder-mark">No image</span>
+              </div>
+              <div class="card-copy">
+                <div class="note-meta">
+                  <span class="note-date">Dec 21, 2025 at 02:37 AM</span>
+                  <a href="https://revotale.com/blog/author/l-you">l-you</a>
+                </div>
+                <h3>
+                  <a
+                    href="https://revotale.com/blog/note/how-to-use-labels-bug-feature-improvement-or-chore-during-development-of-program"
+                  >
+                    How to use labels "bug", "feature", "improvement" or
+                    "chore” during development of program
+                  </a>
+                </h3>
+                <p class="note-excerpt">
+                  Explaining when to use bug, feature, improvement, or chore
+                  labels while working on an IT project, with practical guidance
+                  for categorizing work clearly.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://revotale.com/blog/note/how-to-use-labels-bug-feature-improvement-or-chore-during-development-of-program"
+                  >
+                    Open note
+                  </a>
+                </div>
+                <div class="card-footer">
+                  <span class="chip">Daily Coder</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">Sea Battle Game</span>
+              </header>
+              <a
+                class="card-media note-thumb"
+                href="https://revotale.com/blog/note/battle-ship-updated-added-chatting-with-your-opponent"
+              >
+                <img
+                  src="https://revotale.com/cdn/image/s3/1920/main_/Screenshot%202025-11-03%20at%2021.10.52.png"
+                  alt="Battleship update chat screenshot"
+                />
+              </a>
+              <div class="card-copy">
+                <div class="note-meta">
+                  <span class="note-date">Oct 31, 2025 at 03:32 PM</span>
+                  <a href="https://revotale.com/blog/author/grisaia">Grisaia</a>
+                </div>
+                <h3>
+                  <a
+                    href="https://revotale.com/blog/note/battle-ship-updated-added-chatting-with-your-opponent"
+                  >
+                    Battleship update: Chat with your opponent
+                  </a>
+                </h3>
+                <p class="note-excerpt">
+                  Real-time chat messaging between opponents, emoji reactions,
+                  and a set of internal bug fixes and gameplay improvements for
+                  smoother Sea Battle sessions.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://revotale.com/blog/note/battle-ship-updated-added-chatting-with-your-opponent"
+                  >
+                    Open note
+                  </a>
+                </div>
+                <div class="card-footer">
+                  <span class="chip">Sea Battle Game</span>
+                  <span class="chip">Changelog</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">Daily Coder</span>
+              </header>
+              <div class="card-media note-thumb placeholder">
+                <span class="placeholder-mark">No image</span>
+              </div>
+              <div class="card-copy">
+                <div class="note-meta">
+                  <span class="note-date">Oct 30, 2025 at 03:51 PM</span>
+                  <a href="https://revotale.com/blog/author/l-you">l-you</a>
+                </div>
+                <h3>
+                  <a
+                    href="https://revotale.com/blog/note/reasons-to-containerize-development-workflow"
+                  >
+                    Reasons to containerize the development workflow
+                  </a>
+                </h3>
+                <p class="note-excerpt">
+                  A practical argument for development containers: production
+                  parity, cleaner onboarding, fewer environment conflicts, and a
+                  more reproducible team workflow.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://revotale.com/blog/note/reasons-to-containerize-development-workflow"
+                  >
+                    Open note
+                  </a>
+                </div>
+                <div class="card-footer">
+                  <span class="chip">Daily Coder</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">AI Usage Case</span>
+              </header>
+              <a
+                class="card-media note-thumb"
+                href="https://revotale.com/blog/note/liquid-glass-revotale-logo-chatgpt"
+              >
+                <img
+                  src="https://revotale.com/cdn/image/s3/1920/main_/ChatGPT%20Image%20Sep%2025,%202025%20at%2011_45_29%20PM.png"
+                  alt="Liquid Glass Revotale Logo"
+                />
+              </a>
+              <div class="card-copy">
+                <div class="note-meta">
+                  <span class="note-date">Oct 24, 2025 at 12:49 AM</span>
+                  <a href="https://revotale.com/blog/author/grisaia">Grisaia</a>
+                </div>
+                <h3>
+                  <a
+                    href="https://revotale.com/blog/note/liquid-glass-revotale-logo-chatgpt"
+                  >
+                    Liquid Glass Revotale Logo
+                  </a>
+                </h3>
+                <p class="note-excerpt">
+                  Since Apple released the Liquid Glass design for their
+                  products, the project explored how a new RevoTale logo could
+                  look when generated with that direction in mind.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://revotale.com/blog/note/liquid-glass-revotale-logo-chatgpt"
+                  >
+                    Open note
+                  </a>
+                </div>
+                <div class="card-footer">
+                  <span class="chip">AI Usage Case</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">Random Thought</span>
+              </header>
+              <div class="card-media note-thumb placeholder">
+                <span class="placeholder-mark">No image</span>
+              </div>
+              <div class="card-copy">
+                <div class="note-meta">
+                  <span class="note-date">Aug 15, 2025 at 10:50 AM</span>
+                  <a href="https://revotale.com/blog/author/l-you">l-you</a>
+                </div>
+                <h3>
+                  <a href="https://revotale.com/blog/note/689ee6339e9e2e0a003b17c7">
+                    Populism as a Consequence of Democracy
+                  </a>
+                </h3>
+                <p class="note-excerpt">
+                  A reflection on populism as a product of democracy itself,
+                  especially when emotional incentives, limited information, and
+                  attention-driven media shape political choice.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://revotale.com/blog/note/689ee6339e9e2e0a003b17c7"
+                  >
+                    Open note
+                  </a>
+                </div>
+                <div class="card-footer">
+                  <span class="chip">Random Thought</span>
+                  <span class="chip">Politics</span>
                 </div>
               </div>
             </article>
@@ -2002,14 +2553,18 @@
         <section class="board reveal delay-2" id="source" data-section>
           <div class="board-head">
             <span class="section-tag">03 / Section</span>
-            <div>
-              <span class="eyebrow">Open source board</span>
-              <h2>Public code should look maintained and inspectable.</h2>
+            <div class="board-copy">
+              <span class="eyebrow">Open Source</span>
+              <h2>Open Source</h2>
               <p>
-                The open-source section works best as a disciplined instrument
-                wall. Each repo card can differ in emphasis, but the board
-                should keep one common rhythm and one common anatomy.
+                Sharing the code with the open source community to help the
+                world move forward faster.
               </p>
+              <div class="board-actions">
+                <a class="btn-ghost" href="https://github.com/RevoTale">
+                  Open GitHub Profile
+                </a>
+              </div>
             </div>
           </div>
           <div class="cards">
@@ -2017,158 +2572,276 @@
               <header class="card-head">
                 <span class="card-kicker">GitHub</span>
               </header>
+              <a
+                class="card-media note-thumb"
+                href="https://github.com/RevoTale/obsidian-folder-by-tags-distributor"
+              >
+                <img
+                  src="https://revotale.com/cdn/image/relative/1920/_next/static/media/obsidian-tag-plugin.0e12fde3.png"
+                  alt="Obsidian Folder By Tags Distributor Plugin"
+                />
+              </a>
               <div class="card-copy">
-                <h3>Obsidian Folder by Tags Distributor</h3>
+                <h3>
+                  <a
+                    href="https://github.com/RevoTale/obsidian-folder-by-tags-distributor"
+                  >
+                    Obsidian Folder By Tags Distributor Plugin
+                  </a>
+                </h3>
                 <p>
-                  Practical niche utility. This is where clear use-case framing
-                  matters more than visual drama.
+                  Automatically sort your Obsidian Vault notes between folders
+                  based on tags and keep folder structure aligned with tag
+                  structure.
                 </p>
               </div>
               <div class="card-meta">
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://github.com/RevoTale/obsidian-folder-by-tags-distributor"
+                  >
+                    Open repository
+                  </a>
+                </div>
                 <div class="card-footer">
                   <span class="chip">plugin</span>
-                  <span class="chip">focused utility</span>
+                  <span class="chip">obsidian</span>
                 </div>
               </div>
             </article>
+
             <article class="card">
               <header class="card-head">
                 <span class="card-kicker">GitHub</span>
               </header>
+              <a class="card-media note-thumb" href="https://github.com/RevoTale/lovely-eye">
+                <img
+                  src="https://revotale.com/cdn/image/relative/1920/_next/static/media/lovely-eye.10fb9c8f.png"
+                  alt="Lovely Eye"
+                />
+              </a>
               <div class="card-copy">
-                <h3>react-grecaptcha-v3</h3>
+                <h3><a href="https://github.com/RevoTale/lovely-eye">Lovely Eye</a></h3>
                 <p>
-                  A good anchor for the engineering side of the brand. Keep cards
-                  like this direct, compact, and trust-oriented.
+                  Privacy-first, open-source analytics with a simple dashboard
+                  that you can self-host.
                 </p>
               </div>
               <div class="card-meta">
+                <div class="card-links">
+                  <a class="card-link" href="https://github.com/RevoTale/lovely-eye">
+                    Open repository
+                  </a>
+                </div>
                 <div class="card-footer">
-                  <span class="chip">frontend package</span>
-                  <span class="chip">practical</span>
+                  <span class="chip">analytics</span>
+                  <span class="chip">privacy-first</span>
                 </div>
               </div>
             </article>
+
             <article class="card">
               <header class="card-head">
                 <span class="card-kicker">GitHub</span>
               </header>
+              <a
+                class="card-media note-thumb"
+                href="https://github.com/RevoTale/react-grecaptcha-v3"
+              >
+                <img
+                  src="https://revotale.com/cdn/image/relative/1920/_next/static/media/recaptch-v3.48600aff.png"
+                  alt="Google reCAPTCHA V3 for React"
+                />
+              </a>
               <div class="card-copy">
-                <h3>Lovely Eye</h3>
+                <h3>
+                  <a href="https://github.com/RevoTale/react-grecaptcha-v3">
+                    Google reCAPTCHA V3 for React
+                  </a>
+                </h3>
                 <p>
-                  This item can carry a little more personality in the board, but
-                  it should still sit inside the same lab grammar.
+                  Invisible Google reCAPTCHA integration into any React
+                  application without sacrificing UX or Page Speed Score.
                 </p>
               </div>
               <div class="card-meta">
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://github.com/RevoTale/react-grecaptcha-v3"
+                  >
+                    Open repository
+                  </a>
+                </div>
                 <div class="card-footer">
-                  <span class="chip">visual tool</span>
-                  <span class="chip">personality tile</span>
+                  <span class="chip">React</span>
+                  <span class="chip">security</span>
                 </div>
               </div>
             </article>
-            <article class="card wide">
+
+            <article class="card">
               <header class="card-head">
                 <span class="card-kicker">GitHub</span>
               </header>
+              <a
+                class="card-media note-thumb"
+                href="https://github.com/RevoTale/next-scroll-restorer"
+              >
+                <img
+                  src="https://revotale.com/cdn/image/relative/1920/_next/static/media/scroll-restoration.735d51f4.png"
+                  alt="Scroll restoration for Next.js"
+                />
+              </a>
               <div class="card-copy">
-                <h3>next-scroll-restorer and the shared parts shelf.</h3>
+                <h3>
+                  <a href="https://github.com/RevoTale/next-scroll-restorer">
+                    Scroll restoration for Next.js
+                  </a>
+                </h3>
                 <p>
-                  Treat the broader repo set as a stable workshop rather than a
-                  random link dump. This is where consistent card spacing and
-                  label treatment do more work than oversized imagery.
+                  Scroll restoration for Next.js built from scratch as a
+                  production-oriented replacement for buggy native behavior.
                 </p>
               </div>
               <div class="card-meta">
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://github.com/RevoTale/next-scroll-restorer"
+                  >
+                    Open repository
+                  </a>
+                </div>
                 <div class="card-footer">
-                  <span class="chip">inspectable</span>
-                  <span class="chip">reusable</span>
-                  <span class="chip">direct GitHub links</span>
+                  <span class="chip">Next.js</span>
+                  <span class="chip">frontend</span>
                 </div>
               </div>
             </article>
           </div>
         </section>
 
-        <section class="board reveal delay-3" id="systems" data-section>
+        <section class="board reveal delay-3" id="services" data-section>
           <div class="board-head">
             <span class="section-tag">04 / Section</span>
-            <div>
-              <span class="eyebrow">Systems board</span>
-              <h2>Make the public infrastructure feel visibly alive.</h2>
+            <div class="board-copy">
+              <span class="eyebrow">Self Hosted Services</span>
+              <h2>Self Hosted Services</h2>
               <p>
-                Watcharr, Gatus, and Memos should not feel like footer leftovers.
-                They are a credibility layer. Present them as public systems with
-                routes, status hints, and origin links.
+                Self-hosting open-source projects for personal use. My thanks to
+                the authors and contributors of those projects!
               </p>
+              <div class="board-actions">
+                <a class="btn-ghost" href="https://revotale.com/homelab">
+                  Open Services Page
+                </a>
+              </div>
             </div>
           </div>
           <div class="cards">
-            <article class="card wide">
+            <article class="card">
               <header class="card-head">
-                <span class="card-kicker">Live surface</span>
+                <span class="card-kicker">Public service</span>
               </header>
-              <div class="card-media beacon is-prominent" aria-hidden="true"></div>
               <div class="card-copy">
-                <h3>Self-hosted services work best as a calm operations board.</h3>
+                <h3><a href="https://tv.revotale.com/">Watcharr</a></h3>
                 <p>
-                  The systems board should read like an active monitoring surface:
-                  stable, modest, and maintained. This part of the site gives the
-                  whole brand a sense of accountability.
+                  Watcharr is an open source, self-hostable watched list for
+                  movies, TV series, anime, and games with user authentication,
+                  modern UI, and very simple setup.
                 </p>
               </div>
               <div class="card-meta">
+                <div class="card-links">
+                  <a class="card-link" href="https://tv.revotale.com/">Open service</a>
+                  <a
+                    class="card-link secondary"
+                    href="https://github.com/sbondCo/Watcharr"
+                  >
+                    Open on GitHub
+                  </a>
+                </div>
                 <div class="card-footer">
-                  <span class="chip">Watcharr</span>
-                  <span class="chip">Glance / board</span>
-                  <span class="chip">Memos / notes</span>
+                  <span class="chip">watch list</span>
+                  <span class="chip">self-hosted</span>
                 </div>
               </div>
             </article>
+
             <article class="card">
               <header class="card-head">
-                <span class="card-kicker">Readout rules</span>
+                <span class="card-kicker">Public service</span>
               </header>
+              <div class="card-copy">
+                <h3><a href="https://board.revotale.com/">Gatus</a></h3>
+                <p>
+                  Gatus is a developer-oriented status page that monitors
+                  services with HTTP, ICMP, TCP, and DNS checks and exposes a
+                  public status view.
+                </p>
+              </div>
               <div class="card-meta">
-                <div class="stack">
-                  <div class="stack-row">
-                    <div>
-                      <strong>Status first</strong>
-                      <span>Show that services are real and reachable.</span>
-                    </div>
-                    <code>operational</code>
-                  </div>
-                  <div class="stack-row">
-                    <div>
-                      <strong>Attribution</strong>
-                      <span>Pair public link with source project where relevant.</span>
-                    </div>
-                    <code>honest</code>
-                  </div>
-                  <div class="stack-row">
-                    <div>
-                      <strong>Tone</strong>
-                      <span>Reads like infrastructure, not like feature marketing.</span>
-                    </div>
-                    <code>steady</code>
-                  </div>
+                <div class="card-links">
+                  <a class="card-link" href="https://board.revotale.com/">Open service</a>
+                  <a
+                    class="card-link secondary"
+                    href="https://github.com/TwiN/gatus"
+                  >
+                    Open on GitHub
+                  </a>
+                </div>
+                <div class="card-footer">
+                  <span class="chip">status board</span>
+                  <span class="chip">monitoring</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <header class="card-head">
+                <span class="card-kicker">Public service</span>
+              </header>
+              <div class="card-copy">
+                <h3><a href="https://notes.revotale.com/">Memos</a></h3>
+                <p>
+                  Memos is an open-source, lightweight note-taking solution. The
+                  pain-less way to create your meaningful notes. Your Notes, Your
+                  Way.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div class="card-links">
+                  <a class="card-link" href="https://notes.revotale.com/">Open service</a>
+                  <a
+                    class="card-link secondary"
+                    href="https://github.com/usememos/memos"
+                  >
+                    Open on GitHub
+                  </a>
+                </div>
+                <div class="card-footer">
+                  <span class="chip">notes</span>
+                  <span class="chip">lightweight</span>
                 </div>
               </div>
             </article>
           </div>
         </section>
 
-        <section class="board reveal delay-4" id="tools" data-section>
+        <section class="board reveal delay-4" id="utilities" data-section>
           <div class="board-head">
             <span class="section-tag">05 / Section</span>
-            <div>
-              <span class="eyebrow">Tools board</span>
-              <h2>Useful browser tools deserve first-class placement.</h2>
-              <p>
-                These are concrete interfaces, not conceptual experiments. Give
-                them a denser, more machine-like card style so each one reads as
-                a specific instrument with a job.
-              </p>
+            <div class="board-copy">
+              <span class="eyebrow">Utilities</span>
+              <h2>Utilities</h2>
+              <p>Tools that simplify the daily life of the average person.</p>
+              <div class="board-actions">
+                <a class="btn-ghost" href="https://revotale.com/utilities">
+                  Open Utilities Page
+                </a>
+              </div>
             </div>
           </div>
           <div class="cards">
@@ -2176,131 +2849,231 @@
               <header class="card-head">
                 <span class="card-kicker">Utility</span>
               </header>
+              <a
+                class="card-media note-thumb"
+                href="https://revotale.com/utilities/random-record-selector"
+              >
+                <img
+                  src="https://revotale.com/cdn/image/relative/1920/_next/static/media/record-randomizer.f4ca1d0a.png"
+                  alt="Record Randomizer"
+                />
+              </a>
               <div class="card-copy">
-                <h3>Record Randomizer</h3>
+                <h3>
+                  <a href="https://revotale.com/utilities/random-record-selector">
+                    Record Randomizer
+                  </a>
+                </h3>
                 <p>
-                  Compact, immediate, and tactile. The card should suggest a
-                  machine you can operate right now.
+                  Enter the list of records, spin the wheel and get a randomly
+                  selected line. Perfect for giveaways, decision making, or any
+                  quick random selection.
                 </p>
               </div>
               <div class="card-meta">
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://revotale.com/utilities/random-record-selector"
+                  >
+                    Open tool
+                  </a>
+                </div>
                 <div class="card-footer">
-                  <span class="chip">shuffle</span>
-                  <span class="chip">instant use</span>
+                  <span class="chip">randomizer</span>
+                  <span class="chip">browser tool</span>
                 </div>
               </div>
             </article>
+
             <article class="card">
               <header class="card-head">
                 <span class="card-kicker">Utility</span>
               </header>
+              <a
+                class="card-media note-thumb"
+                href="https://revotale.com/utilities/url/encode-decode"
+              >
+                <img
+                  src="https://revotale.com/cdn/image/relative/1920/_next/static/media/encode-decode.b57f150c.png"
+                  alt="URL Encoder/Decoder"
+                />
+              </a>
               <div class="card-copy">
-                <h3>URL Encode / Decode</h3>
+                <h3>
+                  <a href="https://revotale.com/utilities/url/encode-decode">
+                    URL Encoder/Decoder
+                  </a>
+                </h3>
                 <p>
-                  Best represented with the most stripped-back card in the board:
-                  clean input/output thinking with almost terminal-like clarity.
+                  Simple tool to decode or encode URL entities without
+                  programming knowledge.
                 </p>
               </div>
               <div class="card-meta">
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://revotale.com/utilities/url/encode-decode"
+                  >
+                    Open tool
+                  </a>
+                </div>
                 <div class="card-footer">
-                  <span class="chip">text tool</span>
-                  <span class="chip">minimal UI</span>
+                  <span class="chip">text</span>
+                  <span class="chip">encode / decode</span>
                 </div>
               </div>
             </article>
+
             <article class="card">
               <header class="card-head">
                 <span class="card-kicker">Utility</span>
               </header>
+              <a
+                class="card-media note-thumb"
+                href="https://revotale.com/utilities/video-speed-up-slow-down"
+              >
+                <img
+                  src="https://revotale.com/cdn/image/relative/1920/_next/static/media/video-speed-changer.314e6ab3.png"
+                  alt="Video Speed Changer"
+                />
+              </a>
               <div class="card-copy">
-                <h3>Video Speed Changer</h3>
+                <h3>
+                  <a href="https://revotale.com/utilities/video-speed-up-slow-down">
+                    Video Speed Changer
+                  </a>
+                </h3>
                 <p>
-                  Timing and motion cues can appear here in a controlled way:
-                  slider marks, meter lines, and rhythm indicators.
+                  Change the speed of the video directly in the browser. No data
+                  is shared with any server because processing is done on your
+                  device through WASM.
                 </p>
               </div>
               <div class="card-meta">
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://revotale.com/utilities/video-speed-up-slow-down"
+                  >
+                    Open tool
+                  </a>
+                </div>
                 <div class="card-footer">
-                  <span class="chip">timing UI</span>
-                  <span class="chip">precise task</span>
+                  <span class="chip">video</span>
+                  <span class="chip">WASM</span>
                 </div>
               </div>
             </article>
-            <article class="card wide">
+
+            <article class="card">
               <header class="card-head">
                 <span class="card-kicker">Utility</span>
               </header>
+              <a
+                class="card-media note-thumb"
+                href="https://revotale.com/utilities/screen-fill-gallery"
+              >
+                <img
+                  src="https://revotale.com/cdn/image/relative/1920/_next/static/media/screen-fill-gallery.57246226.png"
+                  alt="Screen Fill Gallery"
+                />
+              </a>
               <div class="card-copy">
-                <h3>Screen Fill Gallery becomes the loud card in an otherwise disciplined shelf.</h3>
+                <h3>
+                  <a href="https://revotale.com/utilities/screen-fill-gallery">
+                    Screen Fill Gallery
+                  </a>
+                </h3>
                 <p>
-                  This board needs one visually stronger anchor. The rest of the
-                  tool cards can stay compact and pragmatic while this one gives
-                  the shelf a more memorable silhouette.
+                  Upload images and fill your entire screen equally while
+                  preserving aspect ratios. Perfect for immersive photo
+                  galleries.
                 </p>
               </div>
               <div class="card-meta">
+                <div class="card-links">
+                  <a
+                    class="card-link"
+                    href="https://revotale.com/utilities/screen-fill-gallery"
+                  >
+                    Open tool
+                  </a>
+                </div>
                 <div class="card-footer">
-                  <span class="chip">visual anchor</span>
-                  <span class="chip">board contrast</span>
-                  <span class="chip">still modular</span>
+                  <span class="chip">gallery</span>
+                  <span class="chip">screen fill</span>
                 </div>
               </div>
             </article>
           </div>
         </section>
 
-        <section class="reveal" id="exit" data-section>
+        <section class="reveal" id="footer" data-section>
           <div class="exit-panel">
-            <div>
-              <span class="eyebrow">Exit chamber</span>
-              <h2>Keep the final signal direct and well-spaced.</h2>
+            <div class="exit-main">
+              <span class="eyebrow">Footer</span>
+              <h2>Footer navigation, locales, and reach-out links.</h2>
               <p>
-                The footer should close the page with the same level of control
-                as the opening: strong spacing, readable muted text, fewer but
-                better actions, and a positioning statement that is short enough
-                to remember.
+                The real footer on RevoTale does real work: locale switching,
+                social/contact routes, website navigation, the navigation map,
+                and the privacy note about Lovely Eye analytics.
               </p>
               <div class="footer-actions">
-                <a class="btn" href="https://revotale.com/">Current Site</a>
+                <a class="btn" href="https://revotale.com/navigation-map">
+                  Open Website Navigation Map
+                </a>
                 <a class="btn-ghost" href="https://github.com/RevoTale">GitHub</a>
-                <a class="btn-ghost" href="https://blog.revotale.com/">Blog</a>
+                <a class="btn-ghost" href="https://twitter.com/RevoTale">Twitter</a>
               </div>
               <div class="footer-summary">
-                <strong>Positioning summary</strong>
+                <strong>Privacy</strong>
                 <p>
-                  RevoTale is an independent software lab that builds browser
-                  games, useful tools, public code, self-hosted systems, and a
-                  living body of notes.
+                  We care about your privacy. Analytics are powered by
+                  <a href="https://github.com/RevoTale/lovely-eye">Open Source software</a>.
                 </p>
               </div>
             </div>
 
             <div class="footer-side">
               <div class="footer-meta">
-                <span class="footer-kicker">Footer treatment</span>
-                <p>
-                  This version pushes the footer closer to a real end-state:
-                  more padding, brighter muted copy, clearer grouping, and a
-                  stronger split between primary actions and supporting context.
-                </p>
+                <span class="footer-kicker">Languages</span>
+                <ul>
+                  <li><a href="https://revotale.com/">English</a></li>
+                  <li><a href="https://revotale.com/de">Deutsch</a></li>
+                  <li><a href="https://revotale.com/es">Español</a></li>
+                  <li><a href="https://revotale.com/hi">हिंदी</a></li>
+                  <li><a href="https://revotale.com/uk">Українська</a></li>
+                  <li><a href="https://revotale.com/ru">Русский</a></li>
+                  <li><a href="https://revotale.com/ja">日本語</a></li>
+                  <li><a href="https://revotale.com/fr">Français</a></li>
+                </ul>
               </div>
               <div class="footer-meta">
-                <span class="footer-kicker">Implementation notes</span>
+                <span class="footer-kicker">Reach out to us</span>
                 <ul>
-                  <li>The board stack matches the CMS homepage shape.</li>
-                  <li>Navigation stays `Section` based, not `Board` based.</li>
-                  <li>Dark mode is primary, light mode preserves the hierarchy.</li>
+                  <li><a href="https://github.com/RevoTale">GitHub</a></li>
+                  <li><a href="https://twitter.com/RevoTale">Twitter</a></li>
+                  <li><a href="mailto:contact@revotale.com">contact@revotale.com</a></li>
+                </ul>
+              </div>
+              <div class="footer-meta">
+                <span class="footer-kicker">Navigation</span>
+                <ul>
+                  <li><a href="https://revotale.com/utilities">Utilities</a></li>
+                  <li><a href="https://revotale.com/blog">Blog</a></li>
+                  <li><a href="https://revotale.com/blog/notes">Notes</a></li>
+                  <li><a href="https://sea-battle.revotale.com">Classic Battleship Game</a></li>
+                  <li><a href="https://revotale.com/love-rain">For you, sweetheart</a></li>
                 </ul>
               </div>
             </div>
           </div>
 
           <div class="bottom-strip">
-            <span>
-              Draft note: this version is intended as a stronger candidate for a
-              real RevoTale homepage than the earlier pure mood studies.
-            </span>
-            <span>Standalone HTML study. No build step required.</span>
+            <span>© 2026 RevoTale. All rights reserved.</span>
+            <span>Real routes, real content, chamber-based landing shell.</span>
           </div>
         </section>
       </main>
@@ -2308,7 +3081,6 @@
 
     <script>
       const links = document.querySelectorAll("[data-link]");
-      const mobileLinks = document.querySelectorAll("[data-mobile-link]");
       const sections = document.querySelectorAll("[data-section]");
       const status = document.getElementById("status-text");
       const mobileSectionIndex = document.getElementById("mobile-section-index");
@@ -2319,37 +3091,37 @@
         dock: {
           index: "00 / Section",
           title: "Dock",
-          status: "Dock online. Board stack aligned. Dark chamber stable.",
+          status: "Dock online. Real RevoTale homepage structure loaded.",
         },
         games: {
           index: "01 / Section",
           title: "Games",
-          status: "Games section active. Primary play route in view.",
+          status: "Browser Games active. Battleship by Link occupies the primary chamber.",
         },
-        notes: {
+        blog: {
           index: "02 / Section",
-          title: "Notes",
-          status: "Notes section active. Signal log and article lanes separated.",
+          title: "Blog",
+          status: "Blog active. Notes, micro tales, and post routes are in view.",
         },
         source: {
           index: "03 / Section",
           title: "Open Source",
-          status: "Open source section active. Public code shelf in view.",
+          status: "Open Source active. Public repositories and direct GitHub routes are in view.",
         },
-        systems: {
+        services: {
           index: "04 / Section",
-          title: "Systems",
-          status: "Systems section active. Public services presented as live surfaces.",
+          title: "Services",
+          status: "Self Hosted Services active. Public routes and source links are visible.",
         },
-        tools: {
+        utilities: {
           index: "05 / Section",
-          title: "Tools",
-          status: "Tools section active. Utility shelf stable and task-focused.",
+          title: "Utilities",
+          status: "Utilities active. Practical browser tools are in view.",
         },
-        exit: {
+        footer: {
           index: "06 / Section",
-          title: "Exit",
-          status: "Exit chamber active. Footer spacing and hierarchy locked.",
+          title: "Footer",
+          status: "Footer active. Languages, social routes, navigation, and privacy note are visible.",
         },
       };
 
@@ -2361,10 +3133,7 @@
         activeSectionId = id;
 
         links.forEach(link => {
-          link.classList.toggle(
-            "active",
-            link.getAttribute("data-link") === id,
-          );
+          link.classList.toggle("active", link.getAttribute("data-link") === id);
         });
 
         if (status) {
