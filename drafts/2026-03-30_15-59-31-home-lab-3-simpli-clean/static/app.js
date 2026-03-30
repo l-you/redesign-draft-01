@@ -3,6 +3,7 @@ const sections = Array.from(document.querySelectorAll("[data-section]"));
 const status = document.getElementById("status-text");
 const mobileSectionIndex = document.getElementById("mobile-section-index");
 const mobileSectionTitle = document.getElementById("mobile-section-title");
+const mobileBar = document.querySelector(".mobile-bar");
 const initialSectionId = sections[0]?.getAttribute("id") ?? "dock";
 
 let activeSectionId = initialSectionId;
@@ -54,8 +55,13 @@ const updateActiveSection = (id, { scrollMobileNav = true } = {}) => {
   });
 };
 
-const getScrollOffset = () =>
-  window.matchMedia("(max-width: 780px)").matches ? 132 : 112;
+const getScrollOffset = () => {
+  if (window.matchMedia("(max-width: 1120px)").matches) {
+    return (mobileBar?.getBoundingClientRect().height ?? 0) + 28;
+  }
+
+  return 112;
+};
 
 const getCurrentSectionId = () => {
   const offset = getScrollOffset();

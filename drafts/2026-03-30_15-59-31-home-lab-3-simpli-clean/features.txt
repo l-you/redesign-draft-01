@@ -1,1 +1,1 @@
-Dark chamber-style RevoTale homepage with rail navigation, CMS-mapped sections, and section-aware mobile/scroll state.
+Bright clean-lab RevoTale homepage with turret-inspired orange and blue accents, structured section navigation, and an eloquent live-site footer.

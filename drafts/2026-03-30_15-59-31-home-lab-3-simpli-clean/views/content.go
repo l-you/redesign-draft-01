@@ -9,9 +9,9 @@ func DefaultPageModel() PageModel {
 		ActiveSectionID:      navSections[0].ID,
 		RailBrandEyebrow:     "Live Site Map",
 		RailBrandTitle:       "RevoTale",
-		RailBrandDescription: "Games, notes, code, services, and browser tools.",
+		RailBrandDescription: "Games, notes, code, services, and browser tools arranged as a calm diagnostics deck.",
 		RailStatusLabel:      "Status Readout",
-		RailStatusText:       "Dock online. Real RevoTale content mapped into the chamber stack.",
+		RailStatusText:       "Dock online. RevoTale content routed into the clean lab directory.",
 		NavSections:          navSections,
 		Hero:                 defaultHero(navSections[0]),
 		Boards: []BoardSectionModel{
@@ -87,9 +87,9 @@ func defaultHero(section NavSection) HeroModel {
 		Description: "We are a software company that specializes in building web applications. Elegant " +
 			"solutions for demanding tasks.",
 		Note: "RevoTale already exposes its real public structure through Browser Games, Blog, Open " +
-			"Source, Self Hosted Services, and Utilities. This landing page keeps that exact stack, " +
-			"but presents it through the darker chamber layout, section rail, and board logic from " +
-			"the current concept.",
+			"Source, Self Hosted Services, and Utilities. This concept keeps that exact stack, but " +
+			"recasts it as a bright lab directory with calm instrumentation, turret-inspired accents, " +
+			"and a footer that feels closer to the live site.",
 		Actions: []ActionLink{
 			button("Search Site", "https://revotale.com/search?s="),
 			ghostButton("View Notes", "https://revotale.com/blog/notes"),
@@ -518,7 +518,7 @@ func defaultFooter(section NavSection) FooterModel {
 				Class:  "footer-meta footer-meta-nav",
 				Kicker: "Navigation",
 				Links: []FooterLink{
-					{Label: "Utilities", URL: "https://revotale.com/utilities"},
+					{Label: "Services", URL: "https://revotale.com/homelab"},
 					{Label: "Blog", URL: "https://revotale.com/blog"},
 					{Label: "Notes", URL: "https://revotale.com/blog/notes"},
 					{Label: "Classic Battleship Game", URL: "https://sea-battle.revotale.com"},
@@ -527,7 +527,7 @@ func defaultFooter(section NavSection) FooterModel {
 			},
 		},
 		BottomLeft:  "© 2026 RevoTale. All rights reserved.",
-		BottomRight: "Real routes, real content, chamber-based landing shell.",
+		BottomRight: "Real routes, real content, clean lab shell.",
 	}
 }
 

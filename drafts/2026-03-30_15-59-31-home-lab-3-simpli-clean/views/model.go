@@ -132,6 +132,22 @@ func firstNavSection(sections []NavSection) NavSection {
 	return sections[0]
 }
 
+func firstAction(actions []ActionLink) ActionLink {
+	if len(actions) == 0 {
+		return ActionLink{}
+	}
+
+	return actions[0]
+}
+
+func remainingActions(actions []ActionLink) []ActionLink {
+	if len(actions) <= 1 {
+		return nil
+	}
+
+	return actions[1:]
+}
+
 func joinClasses(classes ...string) string {
 	filtered := make([]string, 0, len(classes))
 

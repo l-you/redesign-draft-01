@@ -7,10 +7,7 @@ templ PageDocument(model PageModel) {
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       <title>{ model.DocumentTitle }</title>
-      <meta
-        name="description"
-        content={ model.DocumentDescription }
-      />
+      <meta name="description" content={ model.DocumentDescription } />
       <link rel="stylesheet" href="/static/style.css" />
       <script src="/static/app.js" defer></script>
     </head>
@@ -19,15 +16,19 @@ templ PageDocument(model PageModel) {
       @MobileBar(model)
       <div class="shell">
         <aside class="rail">
-          @RailBrand(model)
-          @RailNav(model)
-          @RailStatus(model)
+          <div class="rail-sticky">
+            @RailBrand(model)
+            @RailNav(model)
+            @RailStatus(model)
+          </div>
         </aside>
         <main class="content">
           @HeroSection(model.Hero)
-          for _, board := range model.Boards {
-            @BoardSection(board)
-          }
+          <div class="board-stack">
+            for _, board := range model.Boards {
+              @BoardSection(board)
+            }
+          </div>
           @FooterSection(model.Footer)
         </main>
       </div>
@@ -49,7 +50,13 @@ templ MobileBar(model PageModel) {
   <div class="mobile-bar">
     <div class="mobile-bar-inner">
       <div class="mobile-bar-top">
-        <span class="mobile-brand">{ model.RailBrandTitle }</span>
+        <div class="mobile-brand-block">
+          <span class="mobile-brand-orb"></span>
+          <div>
+            <span class="mobile-brand">{ model.RailBrandTitle }</span>
+            <span class="mobile-caption">Clean Lab Index</span>
+          </div>
+        </div>
         <div class="mobile-current">
           <small class="mono" id="mobile-section-index">{ firstNavSection(model.NavSections).Index }</small>
           <strong id="mobile-section-title">{ sectionTitle(firstNavSection(model.NavSections)) }</strong>
@@ -73,6 +80,9 @@ templ MobileNavLink(section NavSection, active bool) {
 
 templ RailBrand(model PageModel) {
   <div class="brand reveal">
+    <div class="brand-mark" aria-hidden="true">
+      <span class="brand-eye"></span>
+    </div>
     <small class="mono">{ model.RailBrandEyebrow }</small>
     <strong>{ model.RailBrandTitle }</strong>
     <p>{ model.RailBrandDescription }</p>
@@ -90,7 +100,7 @@ templ RailNav(model PageModel) {
 templ RailNavLink(section NavSection, active bool) {
   <a class={ joinClasses("rail-link", boolClass(active, "active")) } href={ sectionHref(section.ID) } data-link={ section.ID }>
     <span class="node"></span>
-    <span>
+    <span class="rail-link-copy">
       <span class="index">{ sectionNumber(section) }</span>
       <span class="label">{ section.Label }</span>
     </span>
@@ -99,8 +109,13 @@ templ RailNavLink(section NavSection, active bool) {
 
 templ RailStatus(model PageModel) {
   <div class="rail-status reveal delay-2">
-    <span class="mono">{ model.RailStatusLabel }</span>
-    <p id="status-text">{ model.RailStatusText }</p>
+    <div class="status-indicator" aria-hidden="true">
+      <span class="status-eye"></span>
+    </div>
+    <div class="rail-status-copy">
+      <span class="mono">{ model.RailStatusLabel }</span>
+      <p id="status-text">{ model.RailStatusText }</p>
+    </div>
   </div>
 }
 
@@ -113,19 +128,24 @@ templ HeroSection(hero HeroModel) {
     data-section-title={ sectionTitle(hero.Section) }
     data-section-status={ hero.Section.Status }
   >
-    <article class="hero-panel hero-main reveal">
-      <div class="hero-copy">
+    <article class="hero-main reveal">
+      <div class="hero-brow">
+        <span class="section-tag">{ hero.Section.Index }</span>
         <span class="eyebrow">{ hero.Eyebrow }</span>
-        <h1>{ hero.Title }</h1>
-        <p>{ hero.Description }</p>
-        <p class="hero-note">{ hero.Note }</p>
-        @ActionLinksContainer("action-row", hero.Actions)
-        @ChipList("chips", hero.Chips)
       </div>
+      <h1>{ hero.Title }</h1>
+      <p class="hero-lede">{ hero.Description }</p>
+      <div class="hero-note-panel">
+        <p class="hero-note">{ hero.Note }</p>
+      </div>
+      @ActionLinksContainer("action-row", hero.Actions)
+      @ChipList("chips", hero.Chips)
     </article>
 
-    <aside class="hero-panel hero-side reveal delay-1">
-      <div class="optic" aria-hidden="true"></div>
+    <aside class="hero-side reveal delay-1">
+      <div class="hero-lens" aria-hidden="true">
+        <span class="hero-lens-core"></span>
+      </div>
       <div class="side-grid">
         for _, stat := range hero.Stats {
           @StatPanelView(stat)
@@ -152,19 +172,23 @@ templ BoardSection(board BoardSectionModel) {
     data-section-title={ sectionTitle(board.Section) }
     data-section-status={ board.Section.Status }
   >
-    <div class="board-head">
-      <span class="section-tag">{ board.Section.Index }</span>
-      <div class="board-copy">
-        <span class="eyebrow">{ board.Eyebrow }</span>
-        <h2>{ board.Title }</h2>
-        <p>{ board.Description }</p>
+    <div class="board-shell">
+      <div class="board-head">
+        <div class="board-brow">
+          <span class="section-tag">{ board.Section.Index }</span>
+          <span class="eyebrow">{ board.Eyebrow }</span>
+        </div>
+        <div class="board-copy">
+          <h2>{ board.Title }</h2>
+          <p>{ board.Description }</p>
+        </div>
         @ActionLinksContainer("board-actions", board.Actions)
       </div>
-    </div>
-    <div class="cards cards-rail">
-      for _, card := range board.Cards {
-        @Card(card)
-      }
+      <div class="cards cards-rail">
+        for _, card := range board.Cards {
+          @Card(card)
+        }
+      </div>
     </div>
   </section>
 }
@@ -265,7 +289,7 @@ templ ChipList(className string, chips []string) {
 
 templ FooterSection(footer FooterModel) {
   <section
-    class="reveal"
+    class="footer-zone reveal"
     id={ footer.Section.ID }
     data-section
     data-section-index={ footer.Section.Index }
@@ -274,10 +298,15 @@ templ FooterSection(footer FooterModel) {
   >
     <div class="exit-panel">
       <div class="exit-main">
-        <span class="eyebrow">{ footer.Eyebrow }</span>
+        <div class="board-brow">
+          <span class="section-tag">{ footer.Section.Index }</span>
+          <span class="eyebrow">{ footer.Eyebrow }</span>
+        </div>
         <h2>{ footer.Title }</h2>
         <p>{ footer.Description }</p>
-        @ActionLinksContainer("footer-actions", footer.Actions)
+        if len(remainingActions(footer.Actions)) > 0 {
+          @ActionLinksContainer("footer-actions", remainingActions(footer.Actions))
+        }
         <div class="footer-summary">
           <strong>{ footer.Summary.Title }</strong>
           <p>{ footer.Summary.TextBefore }<a href={ footer.Summary.LinkURL }>{ footer.Summary.LinkLabel }</a>{ footer.Summary.TextAfter }</p>
@@ -285,9 +314,14 @@ templ FooterSection(footer FooterModel) {
       </div>
 
       <div class="footer-side">
-        for _, list := range footer.Lists {
-          @FooterListView(list)
+        if len(footer.Actions) > 0 {
+          @FooterCommandCard(firstAction(footer.Actions))
         }
+        <div class="footer-grid">
+          for _, list := range footer.Lists {
+            @FooterListView(list)
+          }
+        </div>
       </div>
     </div>
 
@@ -296,6 +330,14 @@ templ FooterSection(footer FooterModel) {
       <span>{ footer.BottomRight }</span>
     </div>
   </section>
+}
+
+templ FooterCommandCard(action ActionLink) {
+  <a class="footer-command" href={ action.URL }>
+    <span class="footer-kicker">Navigation Map</span>
+    <strong>{ action.Label }</strong>
+    <p>See how the live RevoTale structure connects across services, notes, languages, and public routes.</p>
+  </a>
 }
 
 templ FooterListView(list FooterList) {
