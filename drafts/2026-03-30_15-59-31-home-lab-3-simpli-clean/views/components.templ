@@ -1,0 +1,310 @@
+package views
+
+templ PageDocument(model PageModel) {
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+      <title>{ model.DocumentTitle }</title>
+      <meta
+        name="description"
+        content={ model.DocumentDescription }
+      />
+      <link rel="stylesheet" href="/static/style.css" />
+      <script src="/static/app.js" defer></script>
+    </head>
+    <body>
+      @SignalLines()
+      @MobileBar(model)
+      <div class="shell">
+        <aside class="rail">
+          @RailBrand(model)
+          @RailNav(model)
+          @RailStatus(model)
+        </aside>
+        <main class="content">
+          @HeroSection(model.Hero)
+          for _, board := range model.Boards {
+            @BoardSection(board)
+          }
+          @FooterSection(model.Footer)
+        </main>
+      </div>
+    </body>
+  </html>
+}
+
+templ SignalLines() {
+  <div class="signal-lines" aria-hidden="true">
+    <span class="s1"></span>
+    <span class="s2"></span>
+    <span class="s3"></span>
+    <span class="s4"></span>
+    <span class="s5"></span>
+  </div>
+}
+
+templ MobileBar(model PageModel) {
+  <div class="mobile-bar">
+    <div class="mobile-bar-inner">
+      <div class="mobile-bar-top">
+        <span class="mobile-brand">{ model.RailBrandTitle }</span>
+        <div class="mobile-current">
+          <small class="mono" id="mobile-section-index">{ firstNavSection(model.NavSections).Index }</small>
+          <strong id="mobile-section-title">{ sectionTitle(firstNavSection(model.NavSections)) }</strong>
+        </div>
+      </div>
+      <nav class="mobile-switch" aria-label="Mobile section navigation">
+        for _, section := range model.NavSections {
+          @MobileNavLink(section, section.ID == model.ActiveSectionID)
+        }
+      </nav>
+    </div>
+  </div>
+}
+
+templ MobileNavLink(section NavSection, active bool) {
+  <a class={ joinClasses("mobile-link", boolClass(active, "active")) } href={ sectionHref(section.ID) } data-link={ section.ID } data-mobile-link>
+    <span class="mobile-link-node"></span>
+    <span>{ section.Label }</span>
+  </a>
+}
+
+templ RailBrand(model PageModel) {
+  <div class="brand reveal">
+    <small class="mono">{ model.RailBrandEyebrow }</small>
+    <strong>{ model.RailBrandTitle }</strong>
+    <p>{ model.RailBrandDescription }</p>
+  </div>
+}
+
+templ RailNav(model PageModel) {
+  <nav class="rail-nav reveal delay-1" aria-label="Section navigation">
+    for _, section := range model.NavSections {
+      @RailNavLink(section, section.ID == model.ActiveSectionID)
+    }
+  </nav>
+}
+
+templ RailNavLink(section NavSection, active bool) {
+  <a class={ joinClasses("rail-link", boolClass(active, "active")) } href={ sectionHref(section.ID) } data-link={ section.ID }>
+    <span class="node"></span>
+    <span>
+      <span class="index">{ sectionNumber(section) }</span>
+      <span class="label">{ section.Label }</span>
+    </span>
+  </a>
+}
+
+templ RailStatus(model PageModel) {
+  <div class="rail-status reveal delay-2">
+    <span class="mono">{ model.RailStatusLabel }</span>
+    <p id="status-text">{ model.RailStatusText }</p>
+  </div>
+}
+
+templ HeroSection(hero HeroModel) {
+  <section
+    class="hero"
+    id={ hero.Section.ID }
+    data-section
+    data-section-index={ hero.Section.Index }
+    data-section-title={ sectionTitle(hero.Section) }
+    data-section-status={ hero.Section.Status }
+  >
+    <article class="hero-panel hero-main reveal">
+      <div class="hero-copy">
+        <span class="eyebrow">{ hero.Eyebrow }</span>
+        <h1>{ hero.Title }</h1>
+        <p>{ hero.Description }</p>
+        <p class="hero-note">{ hero.Note }</p>
+        @ActionLinksContainer("action-row", hero.Actions)
+        @ChipList("chips", hero.Chips)
+      </div>
+    </article>
+
+    <aside class="hero-panel hero-side reveal delay-1">
+      <div class="optic" aria-hidden="true"></div>
+      <div class="side-grid">
+        for _, stat := range hero.Stats {
+          @StatPanelView(stat)
+        }
+      </div>
+    </aside>
+  </section>
+}
+
+templ StatPanelView(stat StatPanel) {
+  <div class="mini-panel">
+    <span class="status-label">{ stat.Label }</span>
+    <strong>{ stat.Value }</strong>
+    <span>{ stat.Description }</span>
+  </div>
+}
+
+templ BoardSection(board BoardSectionModel) {
+  <section
+    class={ boardSectionClasses(board) }
+    id={ board.Section.ID }
+    data-section
+    data-section-index={ board.Section.Index }
+    data-section-title={ sectionTitle(board.Section) }
+    data-section-status={ board.Section.Status }
+  >
+    <div class="board-head">
+      <span class="section-tag">{ board.Section.Index }</span>
+      <div class="board-copy">
+        <span class="eyebrow">{ board.Eyebrow }</span>
+        <h2>{ board.Title }</h2>
+        <p>{ board.Description }</p>
+        @ActionLinksContainer("board-actions", board.Actions)
+      </div>
+    </div>
+    <div class="cards cards-rail">
+      for _, card := range board.Cards {
+        @Card(card)
+      }
+    </div>
+  </section>
+}
+
+templ Card(card CardModel) {
+  <article class={ cardClasses(card) }>
+    <header class="card-head">
+      <span class="card-kicker">{ card.Kicker }</span>
+    </header>
+    @CardMediaView(card)
+    <div class="card-copy">
+      for _, row := range card.MetaRows {
+        @MetaRowView(row)
+      }
+      <h3><a href={ card.PrimaryURL }>{ card.Title }</a></h3>
+      if card.DescriptionClass != "" {
+        <p class={ card.DescriptionClass }>{ card.Description }</p>
+      } else {
+        <p>{ card.Description }</p>
+      }
+    </div>
+    <div class="card-meta">
+      @ActionLinksContainer("card-links", card.Links)
+      <div class="card-footer">
+        for _, chip := range card.Chips {
+          <span class="chip">{ chip }</span>
+        }
+      </div>
+    </div>
+  </article>
+}
+
+templ CardMediaView(card CardModel) {
+  if card.Media != nil {
+    if card.Media.PlaceholderText != "" {
+      <div class={ cardMediaClasses(card.Media) }>
+        <span class="placeholder-mark">{ card.Media.PlaceholderText }</span>
+      </div>
+    } else if cardHasMediaLink(card) {
+      if card.Media.Title != "" {
+        <a class={ cardMediaClasses(card.Media) } href={ cardMediaHref(card) } title={ card.Media.Title }>
+          <img src={ card.Media.ImageURL } alt={ card.Media.ImageAlt } />
+        </a>
+      } else {
+        <a class={ cardMediaClasses(card.Media) } href={ cardMediaHref(card) }>
+          <img src={ card.Media.ImageURL } alt={ card.Media.ImageAlt } />
+        </a>
+      }
+    } else {
+      <div class={ cardMediaClasses(card.Media) }>
+        <img src={ card.Media.ImageURL } alt={ card.Media.ImageAlt } />
+      </div>
+    }
+  }
+}
+
+templ MetaRowView(row MetaRow) {
+  <div class={ row.Class }>
+    for _, item := range row.Items {
+      @MetaItemView(item)
+    }
+  </div>
+}
+
+templ MetaItemView(item MetaItem) {
+  if item.URL != "" {
+    if item.Class != "" {
+      <a class={ item.Class } href={ item.URL }>{ item.Text }</a>
+    } else {
+      <a href={ item.URL }>{ item.Text }</a>
+    }
+  } else if item.Class != "" {
+    <span class={ item.Class }>{ item.Text }</span>
+  } else {
+    <span>{ item.Text }</span>
+  }
+}
+
+templ ActionLinksContainer(className string, links []ActionLink) {
+  <div class={ className }>
+    for _, link := range links {
+      @ActionLinkView(link)
+    }
+  </div>
+}
+
+templ ActionLinkView(link ActionLink) {
+  <a class={ link.Class } href={ link.URL }>{ link.Label }</a>
+}
+
+templ ChipList(className string, chips []string) {
+  <div class={ className }>
+    for _, chip := range chips {
+      <span class="chip">{ chip }</span>
+    }
+  </div>
+}
+
+templ FooterSection(footer FooterModel) {
+  <section
+    class="reveal"
+    id={ footer.Section.ID }
+    data-section
+    data-section-index={ footer.Section.Index }
+    data-section-title={ sectionTitle(footer.Section) }
+    data-section-status={ footer.Section.Status }
+  >
+    <div class="exit-panel">
+      <div class="exit-main">
+        <span class="eyebrow">{ footer.Eyebrow }</span>
+        <h2>{ footer.Title }</h2>
+        <p>{ footer.Description }</p>
+        @ActionLinksContainer("footer-actions", footer.Actions)
+        <div class="footer-summary">
+          <strong>{ footer.Summary.Title }</strong>
+          <p>{ footer.Summary.TextBefore }<a href={ footer.Summary.LinkURL }>{ footer.Summary.LinkLabel }</a>{ footer.Summary.TextAfter }</p>
+        </div>
+      </div>
+
+      <div class="footer-side">
+        for _, list := range footer.Lists {
+          @FooterListView(list)
+        }
+      </div>
+    </div>
+
+    <div class="bottom-strip">
+      <span>{ footer.BottomLeft }</span>
+      <span>{ footer.BottomRight }</span>
+    </div>
+  </section>
+}
+
+templ FooterListView(list FooterList) {
+  <div class={ list.Class }>
+    <span class="footer-kicker">{ list.Kicker }</span>
+    <ul>
+      for _, link := range list.Links {
+        <li><a href={ link.URL }>{ link.Label }</a></li>
+      }
+    </ul>
+  </div>
+}

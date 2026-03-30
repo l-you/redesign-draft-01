@@ -1,127 +1,102 @@
 const links = document.querySelectorAll("[data-link]");
-      const sections = document.querySelectorAll("[data-section]");
-      const status = document.getElementById("status-text");
-      const mobileSectionIndex = document.getElementById("mobile-section-index");
-      const mobileSectionTitle = document.getElementById("mobile-section-title");
-      let activeSectionId = "dock";
+const sections = Array.from(document.querySelectorAll("[data-section]"));
+const status = document.getElementById("status-text");
+const mobileSectionIndex = document.getElementById("mobile-section-index");
+const mobileSectionTitle = document.getElementById("mobile-section-title");
+const initialSectionId = sections[0]?.getAttribute("id") ?? "dock";
 
-      const sectionMeta = {
-        dock: {
-          index: "00 / Section",
-          title: "Dock",
-          status: "Dock online. Real RevoTale homepage structure loaded.",
-        },
-        games: {
-          index: "01 / Section",
-          title: "Games",
-          status: "Browser Games active. Battleship by Link occupies the primary chamber.",
-        },
-        blog: {
-          index: "02 / Section",
-          title: "Blog",
-          status: "Blog active. Notes, micro tales, and post routes are in view.",
-        },
-        source: {
-          index: "03 / Section",
-          title: "Open Source",
-          status: "Open Source active. Public repositories and direct GitHub routes are in view.",
-        },
-        services: {
-          index: "04 / Section",
-          title: "Services",
-          status: "Self Hosted Services active. Public routes and source links are visible.",
-        },
-        utilities: {
-          index: "05 / Section",
-          title: "Utilities",
-          status: "Utilities active. Practical browser tools are in view.",
-        },
-        footer: {
-          index: "06 / Section",
-          title: "Footer",
-          status: "Footer active. Languages, social routes, navigation, and privacy note are visible.",
-        },
-      };
+let activeSectionId = initialSectionId;
 
-      const updateActiveSection = (id, { scrollMobileNav = true } = {}) => {
-        const meta = sectionMeta[id];
+const sectionMeta = new Map(
+  sections.map(section => [
+    section.getAttribute("id"),
+    {
+      index: section.getAttribute("data-section-index") ?? "",
+      title: section.getAttribute("data-section-title") ?? "",
+      status: section.getAttribute("data-section-status") ?? "",
+    },
+  ]),
+);
 
-        if (!meta || id === activeSectionId) return;
+const updateActiveSection = (id, { scrollMobileNav = true } = {}) => {
+  const meta = sectionMeta.get(id);
 
-        activeSectionId = id;
+  if (!meta || id === activeSectionId) return;
 
-        links.forEach(link => {
-          link.classList.toggle("active", link.getAttribute("data-link") === id);
-        });
+  activeSectionId = id;
 
-        if (status) {
-          status.textContent = meta.status;
-        }
+  links.forEach(link => {
+    link.classList.toggle("active", link.getAttribute("data-link") === id);
+  });
 
-        if (mobileSectionIndex) {
-          mobileSectionIndex.textContent = meta.index;
-        }
+  if (status) {
+    status.textContent = meta.status;
+  }
 
-        if (mobileSectionTitle) {
-          mobileSectionTitle.textContent = meta.title;
-        }
+  if (mobileSectionIndex) {
+    mobileSectionIndex.textContent = meta.index;
+  }
 
-        if (!scrollMobileNav) return;
+  if (mobileSectionTitle) {
+    mobileSectionTitle.textContent = meta.title;
+  }
 
-        const activeMobileLink = document.querySelector(
-          `.mobile-link[data-link="${id}"]`,
-        );
+  if (!scrollMobileNav) return;
 
-        activeMobileLink?.scrollIntoView({
-          block: "nearest",
-          inline: "center",
-          behavior: "smooth",
-        });
-      };
+  const activeMobileLink = document.querySelector(
+    `.mobile-link[data-link="${id}"]`,
+  );
 
-      const getScrollOffset = () =>
-        window.matchMedia("(max-width: 780px)").matches ? 132 : 112;
+  activeMobileLink?.scrollIntoView({
+    block: "nearest",
+    inline: "center",
+    behavior: "smooth",
+  });
+};
 
-      const getCurrentSectionId = () => {
-        const offset = getScrollOffset();
-        let currentId = sections[0]?.getAttribute("id") ?? "dock";
+const getScrollOffset = () =>
+  window.matchMedia("(max-width: 780px)").matches ? 132 : 112;
 
-        sections.forEach(section => {
-          const top = section.getBoundingClientRect().top;
+const getCurrentSectionId = () => {
+  const offset = getScrollOffset();
+  let currentId = sections[0]?.getAttribute("id") ?? initialSectionId;
 
-          if (top - offset <= 0) {
-            currentId = section.getAttribute("id");
-          }
-        });
+  sections.forEach(section => {
+    const top = section.getBoundingClientRect().top;
 
-        return currentId;
-      };
+    if (top - offset <= 0) {
+      currentId = section.getAttribute("id");
+    }
+  });
 
-      let ticking = false;
+  return currentId;
+};
 
-      const syncSectionState = () => {
-        ticking = false;
-        updateActiveSection(getCurrentSectionId());
-      };
+let ticking = false;
 
-      const requestSyncSectionState = () => {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(syncSectionState);
-      };
+const syncSectionState = () => {
+  ticking = false;
+  updateActiveSection(getCurrentSectionId());
+};
 
-      links.forEach(link => {
-        link.addEventListener("click", () => {
-          const id = link.getAttribute("data-link");
-          if (!id) return;
-          updateActiveSection(id, { scrollMobileNav: false });
-        });
-      });
+const requestSyncSectionState = () => {
+  if (ticking) return;
+  ticking = true;
+  window.requestAnimationFrame(syncSectionState);
+};
 
-      window.addEventListener("scroll", requestSyncSectionState, {
-        passive: true,
-      });
-      window.addEventListener("resize", requestSyncSectionState);
-      window.addEventListener("load", requestSyncSectionState);
+links.forEach(link => {
+  link.addEventListener("click", () => {
+    const id = link.getAttribute("data-link");
+    if (!id) return;
+    updateActiveSection(id, { scrollMobileNav: false });
+  });
+});
 
-      requestSyncSectionState();
+window.addEventListener("scroll", requestSyncSectionState, {
+  passive: true,
+});
+window.addEventListener("resize", requestSyncSectionState);
+window.addEventListener("load", requestSyncSectionState);
+
+requestSyncSectionState();
