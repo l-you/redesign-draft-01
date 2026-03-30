@@ -8,6 +8,9 @@ const initialSectionId = sections[0]?.getAttribute("id") ?? "dock";
 
 let activeSectionId = initialSectionId;
 
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const lerp = (start, end, progress) => start + (end - start) * progress;
+
 const sectionMeta = new Map(
   sections.map(section => [
     section.getAttribute("id"),
@@ -63,15 +66,54 @@ const getScrollOffset = () => {
   return 112;
 };
 
+const getDocumentProgress = () => {
+  const maxScroll =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  if (maxScroll <= 0) {
+    return 0;
+  }
+
+  return clamp(window.scrollY / maxScroll, 0, 1);
+};
+
+const getDetectionLineY = () => {
+  const viewportHeight =
+    window.innerHeight || document.documentElement.clientHeight || 0;
+  const headerOffset = getScrollOffset();
+  const topLine = clamp(
+    Math.max(headerOffset + 24, viewportHeight * 0.18),
+    0,
+    viewportHeight * 0.45,
+  );
+  const middleLine = viewportHeight * 0.5;
+  const bottomLine = viewportHeight * 0.82;
+  const progress = getDocumentProgress();
+
+  if (progress <= 0.5) {
+    return lerp(topLine, middleLine, progress / 0.5);
+  }
+
+  return lerp(middleLine, bottomLine, (progress - 0.5) / 0.5);
+};
+
 const getCurrentSectionId = () => {
-  const offset = getScrollOffset();
+  const lineY = getDetectionLineY();
   let currentId = sections[0]?.getAttribute("id") ?? initialSectionId;
 
   sections.forEach(section => {
-    const top = section.getBoundingClientRect().top;
+    const rect = section.getBoundingClientRect();
+    const id = section.getAttribute("id");
 
-    if (top - offset <= 0) {
-      currentId = section.getAttribute("id");
+    if (!id) return;
+
+    if (rect.top <= lineY && rect.bottom > lineY) {
+      currentId = id;
+      return;
+    }
+
+    if (rect.top <= lineY) {
+      currentId = id;
     }
   });
 
