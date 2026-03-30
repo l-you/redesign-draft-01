@@ -1,0 +1,9 @@
+.DS_Store
+
+# Root Go/Templ draft workspace
+drafts/**/*_templ.go
+drafts/**/coverage.out
+drafts/**/coverage.html
+drafts/**/.cache/
+drafts/**/.templ/
+drafts/**/tmp/

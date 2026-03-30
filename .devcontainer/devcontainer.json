@@ -1,0 +1,23 @@
+{
+  "name": "redesign-draft-01",
+  "image": "mcr.microsoft.com/devcontainers/go",
+  "workspaceFolder": "/workspaces/redesign-draft-01",
+  "forwardPorts": [
+    3000
+  ],
+  "mounts": [
+    "source=${localEnv:HOME}/.codex,target=/home/vscode/.codex,type=bind,consistency=cached",
+    "source=${localEnv:HOME}/.claude,target=/home/vscode/.claude,type=bind,consistency=cached",
+    "source=${localEnv:HOME}/.cursor,target=/home/vscode/.cursor,type=bind,consistency=cached",
+    "source=${localEnv:HOME}/.continue,target=/home/vscode/.continue,type=bind,consistency=cached"
+  ],
+  "portsAttributes": {
+    "3000": {
+      "label": "Draft Preview"
+    }
+  },
+  "postCreateCommand": "go install github.com/a-h/templ/cmd/templ@latest",
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/go/bin"
+  }
+}
