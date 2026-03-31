@@ -160,9 +160,16 @@ const scrollRailToActive = id => {
     return;
   }
 
-  activeRailLink.scrollIntoView({
-    block: "nearest",
-    inline: "nearest",
+  let targetTop = railNav.scrollTop;
+
+  if (linkRect.top < visibleTop) {
+    targetTop -= visibleTop - linkRect.top;
+  } else if (linkRect.bottom > visibleBottom) {
+    targetTop += linkRect.bottom - visibleBottom;
+  }
+
+  railNav.scrollTo({
+    top: clamp(targetTop, 0, Math.max(0, maxTop)),
     behavior: reduceMotionQuery.matches ? "auto" : "smooth",
   });
 };

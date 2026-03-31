@@ -46,6 +46,13 @@ The rail itself stays sticky while the page scrolls. The brand block and status 
 
 When the active section changes, `scrollRailToActive()` keeps the matching `.rail-link` visible inside `.rail-nav`.
 
+On low-height desktop screens, the rail switches into a compact mode in CSS:
+
+- the brand block shrinks first
+- link rows tighten slightly
+- the status block compresses
+- on very short heights, long descriptive copy in the brand and status blocks is removed before the section list is sacrificed
+
 The rule is intentionally simple:
 
 - if the first section is active, the rail scrolls to the top
