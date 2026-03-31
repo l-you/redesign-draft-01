@@ -8,7 +8,7 @@ const mobileSwitch = document.querySelector(".mobile-switch");
 const initialSectionId = sections[0]?.getAttribute("id") ?? "dock";
 const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-let activeSectionId = initialSectionId;
+let activeSectionId = "";
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const lerp = (start, end, progress) => start + (end - start) * progress;
@@ -83,7 +83,11 @@ const initCardCarousels = () => {
       };
     }
 
-    new Swiper(carousel, options);
+    try {
+      new Swiper(carousel, options);
+    } catch (error) {
+      console.error("Failed to initialize carousel", error);
+    }
   });
 };
 
@@ -218,8 +222,6 @@ links.forEach(link => {
   });
 });
 
-initCardCarousels();
-
 window.addEventListener("scroll", requestSyncSectionState, {
   passive: true,
 });
@@ -227,3 +229,5 @@ window.addEventListener("resize", requestSyncSectionState);
 window.addEventListener("load", requestSyncSectionState);
 
 requestSyncSectionState();
+
+initCardCarousels();

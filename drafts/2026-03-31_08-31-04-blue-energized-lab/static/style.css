@@ -56,7 +56,6 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: clip;
 }
 
 body {
@@ -73,7 +72,6 @@ body {
   letter-spacing: 0.004em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
 }
 
 body::before {
@@ -201,17 +199,14 @@ img {
 }
 
 .rail {
+  position: sticky;
+  top: var(--sticky-gap);
   align-self: start;
 }
 
 .rail-sticky {
-  position: sticky;
-  top: var(--sticky-gap);
   display: grid;
   gap: 1rem;
-  max-height: calc(100vh - (var(--sticky-gap) * 2));
-  overflow-y: auto;
-  scrollbar-width: thin;
 }
 
 [data-section] {
@@ -443,7 +438,6 @@ img {
 .board-stack {
   display: grid;
   gap: 1.5rem;
-  overflow-x: clip;
 }
 
 .hero {
