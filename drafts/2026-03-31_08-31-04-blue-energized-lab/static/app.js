@@ -4,7 +4,9 @@ const status = document.getElementById("status-text");
 const mobileSectionIndex = document.getElementById("mobile-section-index");
 const mobileSectionTitle = document.getElementById("mobile-section-title");
 const mobileBar = document.querySelector(".mobile-bar");
+const mobileSwitch = document.querySelector(".mobile-switch");
 const initialSectionId = sections[0]?.getAttribute("id") ?? "dock";
+const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let activeSectionId = initialSectionId;
 
@@ -21,6 +23,89 @@ const sectionMeta = new Map(
     },
   ]),
 );
+
+const initCardCarousels = () => {
+  if (typeof Swiper === "undefined") return;
+
+  const carousels = Array.from(document.querySelectorAll("[data-cards-carousel]"));
+
+  carousels.forEach(carousel => {
+    const nextEl = carousel.querySelector("[data-carousel-next]");
+    const prevEl = carousel.querySelector("[data-carousel-prev]");
+    const scrollbarEl = carousel.querySelector("[data-carousel-scrollbar]");
+    const label = carousel.getAttribute("data-carousel-label") ?? "section";
+
+    const options = {
+      slidesPerView: 1,
+      slidesPerGroup: 1,
+      spaceBetween: 16,
+      speed: reduceMotionQuery.matches ? 0 : 450,
+      watchOverflow: true,
+      roundLengths: true,
+      grabCursor: true,
+      threshold: 6,
+      observer: true,
+      observeParents: true,
+      resizeObserver: true,
+      keyboard: {
+        enabled: true,
+        onlyInViewport: true,
+      },
+      a11y: {
+        enabled: true,
+        prevSlideMessage: `Previous ${label} items`,
+        nextSlideMessage: `Next ${label} items`,
+      },
+      breakpoints: {
+        720: {
+          slidesPerView: 2,
+          spaceBetween: 18,
+        },
+        1280: {
+          slidesPerView: 3,
+          spaceBetween: 20,
+        },
+      },
+    };
+
+    if (nextEl && prevEl) {
+      options.navigation = {
+        nextEl,
+        prevEl,
+      };
+    }
+
+    if (scrollbarEl) {
+      options.scrollbar = {
+        el: scrollbarEl,
+        draggable: true,
+      };
+    }
+
+    new Swiper(carousel, options);
+  });
+};
+
+const scrollMobileNavToActive = id => {
+  if (!mobileSwitch || !window.matchMedia("(max-width: 1120px)").matches) {
+    return;
+  }
+
+  const activeMobileLink = mobileSwitch.querySelector(
+    `.mobile-link[data-link="${id}"]`,
+  );
+
+  if (!activeMobileLink) return;
+
+  const targetLeft =
+    activeMobileLink.offsetLeft -
+    (mobileSwitch.clientWidth - activeMobileLink.clientWidth) / 2;
+
+  mobileSwitch.scrollTo({
+    left: Math.max(0, targetLeft),
+    behavior: reduceMotionQuery.matches ? "auto" : "smooth",
+  });
+};
 
 const updateActiveSection = (id, { scrollMobileNav = true } = {}) => {
   const meta = sectionMeta.get(id);
@@ -46,16 +131,7 @@ const updateActiveSection = (id, { scrollMobileNav = true } = {}) => {
   }
 
   if (!scrollMobileNav) return;
-
-  const activeMobileLink = document.querySelector(
-    `.mobile-link[data-link="${id}"]`,
-  );
-
-  activeMobileLink?.scrollIntoView({
-    block: "nearest",
-    inline: "center",
-    behavior: "smooth",
-  });
+  scrollMobileNavToActive(id);
 };
 
 const getScrollOffset = () => {
@@ -140,6 +216,8 @@ links.forEach(link => {
     updateActiveSection(id, { scrollMobileNav: false });
   });
 });
+
+initCardCarousels();
 
 window.addEventListener("scroll", requestSyncSectionState, {
   passive: true,

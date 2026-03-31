@@ -36,8 +36,19 @@ func TestPageRenderSmoke(t *testing.T) {
 		`id="status-text"`,
 		`id="mobile-section-index"`,
 		`id="mobile-section-title"`,
+		`href="/static/swiper-bundle.min.css"`,
+		`src="/static/swiper-bundle.min.js" defer`,
 		`class="rail-link active" href="#dock" data-link="dock"`,
 		`class="mobile-link active" href="#dock" data-link="dock" data-mobile-link`,
+		`data-cards-carousel`,
+		`class="swiper-wrapper"`,
+		`class="swiper-slide card-slide"`,
+		`class="swiper-scrollbar carousel-scrollbar"`,
+		`class="swiper-button-prev carousel-nav carousel-nav-prev"`,
+		`class="swiper-button-next carousel-nav carousel-nav-next"`,
+		`data-carousel-prev`,
+		`data-carousel-next`,
+		`data-carousel-scrollbar`,
 		`data-section-index="03 / Section"`,
 		`data-section-title="Open Source"`,
 		`data-section-status="Utilities active. Practical browser tools are in view."`,
@@ -68,6 +79,10 @@ func TestPageRenderSmoke(t *testing.T) {
 
 	if count := strings.Count(html, `href="#footer" data-link="footer"`); count != 2 {
 		t.Fatalf("expected footer nav link in both mobile and rail nav, got %d", count)
+	}
+
+	if count := strings.Count(html, `data-cards-carousel`); count != 5 {
+		t.Fatalf("expected 5 board carousels, got %d", count)
 	}
 }
 

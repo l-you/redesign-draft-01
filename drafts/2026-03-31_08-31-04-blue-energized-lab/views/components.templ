@@ -8,7 +8,9 @@ templ PageDocument(model PageModel) {
       <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       <title>{ model.DocumentTitle }</title>
       <meta name="description" content={ model.DocumentDescription } />
+      <link rel="stylesheet" href="/static/swiper-bundle.min.css" />
       <link rel="stylesheet" href="/static/style.css" />
+      <script src="/static/swiper-bundle.min.js" defer></script>
       <script src="/static/app.js" defer></script>
     </head>
     <body>
@@ -186,9 +188,18 @@ templ BoardSection(board BoardSectionModel) {
         </div>
         @ActionLinksContainer("board-actions", board.Actions)
       </div>
-      <div class="cards cards-rail">
-        for _, card := range board.Cards {
-          @Card(card)
+      <div class="cards-carousel swiper" data-cards-carousel data-carousel-label={ board.Title }>
+        <div class="swiper-wrapper">
+          for _, card := range board.Cards {
+            <div class={ cardSlideClasses(card) }>
+              @Card(card)
+            </div>
+          }
+        </div>
+        if len(board.Cards) > 1 {
+          <div class="swiper-scrollbar carousel-scrollbar" data-carousel-scrollbar></div>
+          <button class="swiper-button-prev carousel-nav carousel-nav-prev" type="button" data-carousel-prev aria-label={ "Previous " + board.Title + " items" }></button>
+          <button class="swiper-button-next carousel-nav carousel-nav-next" type="button" data-carousel-next aria-label={ "Next " + board.Title + " items" }></button>
         }
       </div>
     </div>

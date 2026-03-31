@@ -1,1 +1,1 @@
-Blue-energized RevoTale lab homepage with a disciplined three-hue palette, sticky section navigation, live-site content structure, and light/dark lab themes.
+Blue-energized RevoTale lab homepage with sticky section navigation, Swiper-powered board carousels, live-site content structure, and light/dark lab themes.

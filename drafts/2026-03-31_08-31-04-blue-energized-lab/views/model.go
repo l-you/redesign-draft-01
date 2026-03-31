@@ -203,6 +203,16 @@ func cardClasses(card CardModel) string {
 	)
 }
 
+func cardSlideClasses(card CardModel) string {
+	return joinClasses(
+		"swiper-slide",
+		"card-slide",
+		boolClass(card.SpanAll, "span-all"),
+		boolClass(card.Wide, "wide"),
+		boolClass(card.Variant == "flagship", "is-flagship"),
+	)
+}
+
 func cardMediaClasses(media *CardMedia) string {
 	if media == nil {
 		return ""
