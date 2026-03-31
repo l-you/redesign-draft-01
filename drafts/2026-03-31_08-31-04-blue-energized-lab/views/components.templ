@@ -1,0 +1,419 @@
+package views
+
+templ PageDocument(model PageModel) {
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+      <title>{ model.DocumentTitle }</title>
+      <meta name="description" content={ model.DocumentDescription } />
+      <link rel="stylesheet" href="/static/style.css" />
+      <script src="/static/app.js" defer></script>
+    </head>
+    <body>
+      @SignalLines()
+      @MobileBar(model)
+      <div class="shell">
+        <aside class="rail">
+          <div class="rail-sticky">
+            @RailBrand(model)
+            @RailNav(model)
+            @RailStatus(model)
+          </div>
+        </aside>
+        <main class="content">
+          @HeroSection(model.Hero)
+          <div class="board-stack">
+            for _, board := range model.Boards {
+              @BoardSection(board)
+            }
+          </div>
+          @FooterSection(model.Footer)
+        </main>
+      </div>
+    </body>
+  </html>
+}
+
+templ SignalLines() {
+  <div class="signal-lines" aria-hidden="true">
+    <span class="s1"></span>
+    <span class="s2"></span>
+    <span class="s3"></span>
+    <span class="s4"></span>
+    <span class="s5"></span>
+  </div>
+}
+
+templ MobileBar(model PageModel) {
+  <div class="mobile-bar">
+    <div class="mobile-bar-inner">
+      <div class="mobile-bar-top">
+        <div class="mobile-brand-block">
+            <span class="mobile-brand-orb"></span>
+          <div>
+            <span class="mobile-brand">{ model.RailBrandTitle }</span>
+            <span class="mobile-caption">Blue Lab Index</span>
+          </div>
+        </div>
+        <div class="mobile-current">
+          <small class="mono" id="mobile-section-index">{ firstNavSection(model.NavSections).Index }</small>
+          <strong id="mobile-section-title">{ sectionTitle(firstNavSection(model.NavSections)) }</strong>
+        </div>
+      </div>
+      <nav class="mobile-switch" aria-label="Mobile section navigation">
+        for _, section := range model.NavSections {
+          @MobileNavLink(section, section.ID == model.ActiveSectionID)
+        }
+      </nav>
+    </div>
+  </div>
+}
+
+templ MobileNavLink(section NavSection, active bool) {
+  <a class={ joinClasses("mobile-link", boolClass(active, "active")) } href={ sectionHref(section.ID) } data-link={ section.ID } data-mobile-link>
+    <span class="mobile-link-node"></span>
+    <span>{ section.Label }</span>
+  </a>
+}
+
+templ RailBrand(model PageModel) {
+  <div class="brand reveal">
+    <div class="brand-mark" aria-hidden="true">
+      <span class="brand-eye"></span>
+    </div>
+    <small class="mono">{ model.RailBrandEyebrow }</small>
+    <strong>{ model.RailBrandTitle }</strong>
+    <p>{ model.RailBrandDescription }</p>
+  </div>
+}
+
+templ RailNav(model PageModel) {
+  <nav class="rail-nav reveal delay-1" aria-label="Section navigation">
+    for _, section := range model.NavSections {
+      @RailNavLink(section, section.ID == model.ActiveSectionID)
+    }
+  </nav>
+}
+
+templ RailNavLink(section NavSection, active bool) {
+  <a class={ joinClasses("rail-link", boolClass(active, "active")) } href={ sectionHref(section.ID) } data-link={ section.ID }>
+    <span class="node"></span>
+    <span class="rail-link-copy">
+      <span class="index">{ sectionNumber(section) }</span>
+      <span class="label">{ section.Label }</span>
+    </span>
+  </a>
+}
+
+templ RailStatus(model PageModel) {
+  <div class="rail-status reveal delay-2">
+    <div class="status-indicator" aria-hidden="true">
+      <span class="status-eye"></span>
+    </div>
+    <div class="rail-status-copy">
+      <span class="mono">{ model.RailStatusLabel }</span>
+      <p id="status-text">{ model.RailStatusText }</p>
+    </div>
+  </div>
+}
+
+templ HeroSection(hero HeroModel) {
+  <section
+    class="hero"
+    id={ hero.Section.ID }
+    data-section
+    data-section-index={ hero.Section.Index }
+    data-section-title={ sectionTitle(hero.Section) }
+    data-section-status={ hero.Section.Status }
+  >
+    <article class="hero-main reveal">
+      <div class="hero-brow">
+        <span class="section-tag">{ hero.Section.Index }</span>
+        <span class="eyebrow">{ hero.Eyebrow }</span>
+      </div>
+      <h1>{ hero.Title }</h1>
+      <p class="hero-lede">{ hero.Description }</p>
+      <div class="hero-note-panel">
+        <p class="hero-note">{ hero.Note }</p>
+      </div>
+      @ActionLinksContainer("action-row", hero.Actions)
+      @ChipList("chips", hero.Chips)
+    </article>
+
+    <aside class="hero-side reveal delay-1">
+      <div class="hero-lens" aria-hidden="true">
+        <span class="hero-lens-core"></span>
+      </div>
+      <div class="side-grid">
+        for _, stat := range hero.Stats {
+          @StatPanelView(stat)
+        }
+      </div>
+    </aside>
+  </section>
+}
+
+templ StatPanelView(stat StatPanel) {
+  <div class="mini-panel">
+    <span class="status-label">{ stat.Label }</span>
+    <strong>{ stat.Value }</strong>
+    <span>{ stat.Description }</span>
+  </div>
+}
+
+templ BoardSection(board BoardSectionModel) {
+  <section
+    class={ boardSectionClasses(board) }
+    id={ board.Section.ID }
+    data-section
+    data-section-index={ board.Section.Index }
+    data-section-title={ sectionTitle(board.Section) }
+    data-section-status={ board.Section.Status }
+  >
+    <div class="board-shell">
+      <div class="board-head">
+        <div class="board-intro">
+          <div class="board-brow">
+            <span class="section-tag">{ board.Section.Index }</span>
+            <span class="eyebrow">{ board.Eyebrow }</span>
+          </div>
+          <div class="board-copy">
+            <h2>{ board.Title }</h2>
+            <p>{ board.Description }</p>
+          </div>
+        </div>
+        @ActionLinksContainer("board-actions", board.Actions)
+      </div>
+      <div class="cards cards-rail">
+        for _, card := range board.Cards {
+          @Card(card)
+        }
+      </div>
+    </div>
+  </section>
+}
+
+templ Card(card CardModel) {
+  <article class={ cardClasses(card) }>
+    <header class="card-head">
+      <span class="card-kicker">{ card.Kicker }</span>
+    </header>
+    @CardMediaView(card)
+    <div class="card-copy">
+      for _, row := range card.MetaRows {
+        @MetaRowView(row)
+      }
+      <h3><a href={ card.PrimaryURL }>{ card.Title }</a></h3>
+      if card.DescriptionClass != "" {
+        <p class={ card.DescriptionClass }>{ card.Description }</p>
+      } else {
+        <p>{ card.Description }</p>
+      }
+    </div>
+    <div class="card-meta">
+      @ActionLinksContainer("card-links", card.Links)
+      <div class="card-footer">
+        for _, chip := range card.Chips {
+          <span class="chip">{ chip }</span>
+        }
+      </div>
+    </div>
+  </article>
+}
+
+templ CardMediaView(card CardModel) {
+  if card.Media != nil {
+    if card.Media.PlaceholderText != "" {
+      <div class={ cardMediaClasses(card.Media) }>
+        <span class="placeholder-mark">{ card.Media.PlaceholderText }</span>
+      </div>
+    } else if cardHasMediaLink(card) {
+      if card.Media.Title != "" {
+        <a class={ cardMediaClasses(card.Media) } href={ cardMediaHref(card) } title={ card.Media.Title }>
+          <img src={ card.Media.ImageURL } alt={ card.Media.ImageAlt } />
+        </a>
+      } else {
+        <a class={ cardMediaClasses(card.Media) } href={ cardMediaHref(card) }>
+          <img src={ card.Media.ImageURL } alt={ card.Media.ImageAlt } />
+        </a>
+      }
+    } else {
+      <div class={ cardMediaClasses(card.Media) }>
+        <img src={ card.Media.ImageURL } alt={ card.Media.ImageAlt } />
+      </div>
+    }
+  }
+}
+
+templ MetaRowView(row MetaRow) {
+  <div class={ row.Class }>
+    for _, item := range row.Items {
+      @MetaItemView(item)
+    }
+  </div>
+}
+
+templ MetaItemView(item MetaItem) {
+  if item.URL != "" {
+    if item.Class != "" {
+      <a class={ item.Class } href={ item.URL }>{ item.Text }</a>
+    } else {
+      <a href={ item.URL }>{ item.Text }</a>
+    }
+  } else if item.Class != "" {
+    <span class={ item.Class }>{ item.Text }</span>
+  } else {
+    <span>{ item.Text }</span>
+  }
+}
+
+templ ActionLinksContainer(className string, links []ActionLink) {
+  <div class={ className }>
+    for _, link := range links {
+      @ActionLinkView(link)
+    }
+  </div>
+}
+
+templ ActionLinkView(link ActionLink) {
+  <a class={ link.Class } href={ link.URL }>{ link.Label }</a>
+}
+
+templ ChipList(className string, chips []string) {
+  <div class={ className }>
+    for _, chip := range chips {
+      <span class="chip">{ chip }</span>
+    }
+  </div>
+}
+
+templ FooterSection(footer FooterModel) {
+  <section
+    class="footer-zone reveal"
+    id={ footer.Section.ID }
+    data-section
+    data-section-index={ footer.Section.Index }
+    data-section-title={ sectionTitle(footer.Section) }
+    data-section-status={ footer.Section.Status }
+  >
+    <div class="footer-layout">
+      <div class="footer-lead">
+        <div class="board-brow">
+          <span class="section-tag">{ footer.Section.Index }</span>
+          <span class="eyebrow">{ footer.Eyebrow }</span>
+        </div>
+        <div class="footer-heading">
+          <h2>{ footer.Title }</h2>
+          <p>{ footer.Description }</p>
+        </div>
+        <div class="footer-summary">
+          <strong>{ footer.Summary.Title }</strong>
+          <p>{ footer.Summary.TextBefore }<a href={ footer.Summary.LinkURL }>{ footer.Summary.LinkLabel }</a>{ footer.Summary.TextAfter }</p>
+        </div>
+      </div>
+
+      <div class="footer-directory">
+        for _, list := range footer.Lists {
+          @FooterListView(list)
+        }
+        if len(footer.Actions) > 0 {
+          @FooterMapCard(firstAction(footer.Actions))
+        }
+      </div>
+    </div>
+
+    <div class="bottom-strip">
+      <span>{ footer.BottomLeft }</span>
+      <span>{ footer.BottomRight }</span>
+    </div>
+  </section>
+}
+
+templ FooterMapCard(action ActionLink) {
+  <a class="footer-map" href={ action.URL }>
+    <span class="footer-kicker">Website Navigation Map</span>
+    <strong>{ action.Label }</strong>
+    <p>Trace how the live RevoTale routes connect across notes, services, games, locales, and utility pages.</p>
+    <span class="footer-map-arrow">Inspect structure</span>
+  </a>
+}
+
+templ FooterListView(list FooterList) {
+  if list.Class == "footer-meta footer-meta-reach" {
+    <div class={ list.Class }>
+      <div class="footer-card-head">
+        <span class="footer-kicker">{ list.Kicker }</span>
+        <h3>Social and direct contact</h3>
+        <p>Code, updates, and a direct inbox stay one step away.</p>
+      </div>
+      if len(list.Links) > 0 {
+        <div class="reach-socials">
+          for _, link := range list.Links[:len(list.Links)-1] {
+            @FooterSocialLink(link)
+          }
+        </div>
+      }
+      if len(list.Links) > 0 {
+        <a class="reach-mail" href={ list.Links[len(list.Links)-1].URL }>
+          <span class="reach-mail-label">Email</span>
+          <span>{ list.Links[len(list.Links)-1].Label }</span>
+        </a>
+      }
+    </div>
+  } else {
+    <div class={ list.Class }>
+      <div class="footer-card-head">
+        <span class="footer-kicker">{ list.Kicker }</span>
+        if list.Class == "footer-meta footer-meta-languages" {
+          <h3>Locale routes</h3>
+          <p>Use the live language paths directly from the footer.</p>
+        } else if list.Class == "footer-meta footer-meta-nav" {
+          <h3>Navigation picks</h3>
+          <p>Core exits from the homepage, including the heart route.</p>
+        }
+      </div>
+      <ul class={ joinClasses("footer-link-list", boolClass(list.Class == "footer-meta footer-meta-languages", "footer-link-list-columns"), boolClass(list.Class == "footer-meta footer-meta-nav", "footer-link-list-nav")) }>
+        for _, link := range list.Links {
+          <li>@FooterListLink(list, link)</li>
+        }
+      </ul>
+    </div>
+  }
+}
+
+templ FooterListLink(list FooterList, link FooterLink) {
+  <a href={ link.URL }>{ link.Label }</a>
+}
+
+templ FooterSocialLink(link FooterLink) {
+  <a class="reach-link" href={ link.URL } aria-label={ link.Label } title={ link.Label }>
+    if link.Label == "GitHub" {
+      @GitHubIcon("reach-link-icon")
+    } else if link.Label == "Twitter" {
+      @TwitterIcon("reach-link-icon")
+    } else {
+      <span>{ link.Label }</span>
+    }
+    <span class="reach-link-label">{ link.Label }</span>
+  </a>
+}
+
+templ GitHubIcon(className string) {
+  <svg class={ className } aria-hidden="true" height="90" viewBox="0 0 14 14" width="90">
+    <path d="M7 .175c-3.872 0-7 3.128-7 7 0 3.084 2.013 5.71 4.79 6.65.35.066.482-.153.482-.328v-1.181c-1.947.415-2.363-.941-2.363-.941-.328-.81-.787-1.028-.787-1.028-.634-.438.044-.416.044-.416.7.044 1.071.722 1.071.722.635 1.072 1.641.766 2.035.59.066-.459.24-.765.437-.94-1.553-.175-3.193-.787-3.193-3.456 0-.766.262-1.378.721-1.881-.065-.175-.306-.897.066-1.86 0 0 .59-.197 1.925.722a6.754 6.754 0 0 1 1.75-.24c.59 0 1.203.087 1.75.24 1.335-.897 1.925-.722 1.925-.722.372.963.131 1.685.066 1.86.46.48.722 1.115.722 1.88 0 2.691-1.641 3.282-3.194 3.457.24.219.481.634.481 1.29v1.926c0 .197.131.415.481.328C11.988 12.884 14 10.259 14 7.175c0-3.872-3.128-7-7-7z" fill="currentColor" fill-rule="nonzero"></path>
+  </svg>
+}
+
+templ TwitterIcon(className string) {
+  <svg class={ className } aria-hidden="true" fill="currentColor" height="16" width="16" viewBox="0 0 18 15">
+    <path d="M18 1.684l-1.687 1.684v.28c0 .307-.05.602-.123.886-.04 2.316-.777 5.387-3.816 7.81C6.404 17.115 0 12.907 0 12.907c5.063 0 5.063-1.684 5.063-1.684-1.126 0-3.376-2.243-3.376-2.243.563.56 1.689 0 1.689 0C.56 7.295.56 5.61.56 5.61c.563.561 1.689 0 1.689 0C-.563 3.368 1.124.561 1.124.561 1.687 3.368 9 4.49 9 4.49l.093-.046A6.637 6.637 0 0 1 9 3.368C9 1.353 10.636 0 12.656 0c1.112 0 2.094.506 2.765 1.286l.329-.163L17.437 0l-1.122 2.245L18 1.684z" fill-rule="nonzero"></path>
+  </svg>
+}
+
+templ HeartIcon(className string) {
+  <svg class={ className } xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path>
+  </svg>
+}
