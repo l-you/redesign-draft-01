@@ -719,7 +719,7 @@ img {
   width: 100%;
   min-width: 0;
   overflow: hidden;
-  padding-bottom: 3.35rem;
+  padding-bottom: 4.35rem;
 }
 
 .card-slide {
@@ -887,10 +887,10 @@ img {
 
 .carousel-scrollbar {
   position: relative;
-  left: 1rem;
-  right: 8rem;
-  bottom: 1rem;
-  height: 0.45rem;
+  left: 1.2rem;
+  right: 9.4rem;
+  bottom: 1.15rem;
+  height: 0.38rem;
   border-radius: 999px;
   background: rgba(var(--ink-rgb), 0.08);
   overflow: hidden;
@@ -907,52 +907,101 @@ img {
 
 .carousel-nav {
   top: auto;
-  bottom: 0.2rem;
+  bottom: 0.45rem;
   margin-top: 0;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 999px;
+  width: 3.15rem;
+  height: 3.15rem;
+  padding: 0.95rem;
+  display: grid;
+  place-items: center;
+  border-radius: 1.05rem;
   border: 1px solid rgba(var(--ink-rgb), 0.08);
-  background: rgba(var(--white-rgb), 0.84);
+  background: linear-gradient(180deg, rgba(var(--white-rgb), 0.92), rgba(var(--white-rgb), 0.82));
   color: var(--secondary);
   box-shadow:
     inset 0 1px 0 rgba(var(--white-rgb), 0.62),
-    0 10px 18px rgba(53, 76, 91, 0.08);
+    0 12px 22px rgba(53, 76, 91, 0.1);
   font: inherit;
   transition:
     transform 180ms ease,
     border-color 180ms ease,
     background-color 180ms ease,
     color 180ms ease,
-    opacity 180ms ease;
+    opacity 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.carousel-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0.24rem;
+  border-radius: 0.82rem;
+  background: linear-gradient(180deg, rgba(var(--white-rgb), 0.34), rgba(var(--primary-rgb), 0.05));
+  pointer-events: none;
 }
 
 .carousel-nav::after {
-  font-size: 1rem;
-  font-weight: 700;
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.74rem;
+  height: 0.74rem;
+  border-top: 0.13rem solid currentColor;
+  border-right: 0.13rem solid currentColor;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.carousel-nav svg {
+  display: none;
 }
 
 .carousel-nav-prev {
   left: auto;
-  right: 4.1rem;
+  right: 4.85rem;
+}
+
+.carousel-nav-prev::after {
+  transform: translate(-42%, -50%) rotate(-135deg);
 }
 
 .carousel-nav-next {
-  right: 1rem;
+  right: 1.15rem;
+}
+
+.carousel-nav-next::after {
+  transform: translate(-58%, -50%) rotate(45deg);
 }
 
 .carousel-nav:hover {
   transform: translateY(-1px);
-  border-color: rgba(var(--primary-rgb), 0.18);
-  background: rgba(var(--primary-rgb), 0.07);
+  border-color: rgba(var(--primary-rgb), 0.22);
+  background: linear-gradient(180deg, rgba(var(--white-rgb), 0.96), rgba(var(--primary-rgb), 0.08));
   color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--white-rgb), 0.7),
+    0 14px 24px rgba(var(--primary-rgb), 0.12);
+}
+
+.carousel-nav:focus-visible {
+  outline: none;
+  border-color: rgba(var(--primary-rgb), 0.28);
+  box-shadow:
+    0 0 0 4px rgba(var(--primary-rgb), 0.12),
+    inset 0 1px 0 rgba(var(--white-rgb), 0.7),
+    0 14px 24px rgba(var(--primary-rgb), 0.12);
 }
 
 .carousel-nav.swiper-button-disabled {
-  opacity: 0.42;
+  opacity: 0.38;
   cursor: default;
   transform: none;
   box-shadow: none;
+}
+
+.carousel-nav.swiper-button-disabled::before {
+  opacity: 0.45;
 }
 
 .footer-zone {
@@ -1518,9 +1567,16 @@ img {
   }
 
   .carousel-nav {
-    width: 2.5rem;
-    height: 2.5rem;
-    bottom: 0.3rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    bottom: 0.45rem;
+    padding: 0.82rem;
+  }
+
+  .carousel-scrollbar {
+    left: 1rem;
+    right: 8.45rem;
+    bottom: 1.15rem;
   }
 
   .footer-directory {
@@ -1680,9 +1736,20 @@ img {
     box-shadow: none;
   }
 
+  .carousel-nav::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(var(--primary-rgb), 0.06));
+  }
+
   .carousel-nav:hover {
     border-color: rgba(var(--primary-rgb), 0.16);
     background: rgba(var(--primary-rgb), 0.08);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.16);
+  }
+
+  .carousel-nav:focus-visible {
+    box-shadow:
+      0 0 0 4px rgba(var(--primary-rgb), 0.12),
+      0 10px 18px rgba(0, 0, 0, 0.16);
   }
 
   .card-media {
