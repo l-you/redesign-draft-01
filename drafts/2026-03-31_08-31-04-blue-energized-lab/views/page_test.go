@@ -41,6 +41,7 @@ func TestPageRenderSmoke(t *testing.T) {
 		`class="rail-link active" href="#dock" data-link="dock"`,
 		`class="mobile-link active" href="#dock" data-link="dock" data-mobile-link`,
 		`data-cards-carousel`,
+		`class="board-carousel-controls"`,
 		`class="swiper-wrapper"`,
 		`class="swiper-slide card-slide"`,
 		`class="swiper-scrollbar carousel-scrollbar"`,

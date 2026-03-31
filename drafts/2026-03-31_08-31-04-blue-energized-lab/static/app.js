@@ -30,8 +30,9 @@ const initCardCarousels = () => {
   const carousels = Array.from(document.querySelectorAll("[data-cards-carousel]"));
 
   carousels.forEach(carousel => {
-    const nextEl = carousel.querySelector("[data-carousel-next]");
-    const prevEl = carousel.querySelector("[data-carousel-prev]");
+    const section = carousel.closest("[data-section]");
+    const nextEl = section?.querySelector("[data-carousel-next]");
+    const prevEl = section?.querySelector("[data-carousel-prev]");
     const scrollbarEl = carousel.querySelector("[data-carousel-scrollbar]");
     const label = carousel.getAttribute("data-carousel-label") ?? "section";
 

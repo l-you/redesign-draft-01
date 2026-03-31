@@ -698,6 +698,19 @@ img {
   min-width: 0;
 }
 
+.board-tools {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: end;
+  align-content: start;
+}
+
+.board-carousel-controls {
+  display: flex;
+  gap: 0.28rem;
+  align-items: center;
+}
+
 .board-copy {
   max-width: 42rem;
 }
@@ -719,7 +732,7 @@ img {
   width: 100%;
   min-width: 0;
   overflow: hidden;
-  padding-bottom: 4.35rem;
+  padding-bottom: 2rem;
 }
 
 .card-slide {
@@ -886,10 +899,10 @@ img {
 }
 
 .carousel-scrollbar {
-  position: relative;
-  left: 1.2rem;
-  right: 9.4rem;
-  bottom: 1.15rem;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   height: 0.38rem;
   border-radius: 999px;
   background: rgba(var(--ink-rgb), 0.08);
@@ -906,9 +919,13 @@ img {
 }
 
 .carousel-nav {
+  position: relative;
+  inset: auto;
   top: auto;
-  bottom: 0.45rem;
-  margin-top: 0;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  margin: 0;
   width: 3.15rem;
   height: 3.15rem;
   padding: 0.95rem;
@@ -940,11 +957,11 @@ img {
   pointer-events: none;
 }
 
-.carousel-nav::after {
-  content: "";
+.carousel-nav-icon {
   position: absolute;
   top: 50%;
   left: 50%;
+  display: block;
   width: 0.74rem;
   height: 0.74rem;
   border-top: 0.13rem solid currentColor;
@@ -957,20 +974,11 @@ img {
   display: none;
 }
 
-.carousel-nav-prev {
-  left: auto;
-  right: 4.85rem;
-}
-
-.carousel-nav-prev::after {
+.carousel-nav-prev .carousel-nav-icon {
   transform: translate(-42%, -50%) rotate(-135deg);
 }
 
-.carousel-nav-next {
-  right: 1.15rem;
-}
-
-.carousel-nav-next::after {
+.carousel-nav-next .carousel-nav-icon {
   transform: translate(-58%, -50%) rotate(45deg);
 }
 
@@ -1472,12 +1480,21 @@ img {
   }
 
   .board-head {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
+  }
+
+  .board-tools {
+    justify-items: end;
   }
 
   .board-actions {
     width: 100%;
+    display: none;
+  }
+
+  .board-carousel-controls {
+    gap: 0.24rem;
   }
 
   .hero-lens {
@@ -1560,7 +1577,6 @@ img {
   }
 
   .action-row,
-  .board-actions,
   .card-links,
   .footer-actions {
     flex-direction: column;
@@ -1569,14 +1585,13 @@ img {
   .carousel-nav {
     width: 2.75rem;
     height: 2.75rem;
-    bottom: 0.45rem;
     padding: 0.82rem;
   }
 
   .carousel-scrollbar {
-    left: 1rem;
-    right: 8.45rem;
-    bottom: 1.15rem;
+    left: 0;
+    right: 0;
+    bottom: 0;
   }
 
   .footer-directory {

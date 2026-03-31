@@ -186,7 +186,19 @@ templ BoardSection(board BoardSectionModel) {
             <p>{ board.Description }</p>
           </div>
         </div>
-        @ActionLinksContainer("board-actions", board.Actions)
+        <div class="board-tools">
+          if len(board.Cards) > 1 {
+            <div class="board-carousel-controls">
+              <button class="swiper-button-prev carousel-nav carousel-nav-prev" type="button" data-carousel-prev aria-label={ "Previous " + board.Title + " items" }>
+                <span class="carousel-nav-icon" aria-hidden="true"></span>
+              </button>
+              <button class="swiper-button-next carousel-nav carousel-nav-next" type="button" data-carousel-next aria-label={ "Next " + board.Title + " items" }>
+                <span class="carousel-nav-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+          }
+          @ActionLinksContainer("board-actions", board.Actions)
+        </div>
       </div>
       <div class="cards-carousel swiper" data-cards-carousel data-carousel-label={ board.Title }>
         <div class="swiper-wrapper">
@@ -198,8 +210,6 @@ templ BoardSection(board BoardSectionModel) {
         </div>
         if len(board.Cards) > 1 {
           <div class="swiper-scrollbar carousel-scrollbar" data-carousel-scrollbar></div>
-          <button class="swiper-button-prev carousel-nav carousel-nav-prev" type="button" data-carousel-prev aria-label={ "Previous " + board.Title + " items" }></button>
-          <button class="swiper-button-next carousel-nav carousel-nav-next" type="button" data-carousel-next aria-label={ "Next " + board.Title + " items" }></button>
         }
       </div>
     </div>
