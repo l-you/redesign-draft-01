@@ -5,6 +5,7 @@ const mobileSectionIndex = document.getElementById("mobile-section-index");
 const mobileSectionTitle = document.getElementById("mobile-section-title");
 const mobileBar = document.querySelector(".mobile-bar");
 const mobileSwitch = document.querySelector(".mobile-switch");
+const railNav = document.querySelector(".rail-nav");
 const initialSectionId = sections[0]?.getAttribute("id") ?? "dock";
 const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -112,31 +113,96 @@ const scrollMobileNavToActive = id => {
   });
 };
 
-const updateActiveSection = (id, { scrollMobileNav = true } = {}) => {
-  const meta = sectionMeta.get(id);
+const scrollRailToActive = id => {
+  if (!railNav || window.matchMedia("(max-width: 1120px)").matches) {
+    return;
+  }
 
-  if (!meta || id === activeSectionId) return;
+  if (railNav.scrollHeight <= railNav.clientHeight + 1) {
+    return;
+  }
 
-  activeSectionId = id;
+  const railLinks = Array.from(railNav.querySelectorAll(".rail-link"));
+  const activeRailLink = railLinks.find(
+    link => link.getAttribute("data-link") === id,
+  );
+  const activeIndex = railLinks.indexOf(activeRailLink);
+  const maxTop = railNav.scrollHeight - railNav.clientHeight;
 
-  links.forEach(link => {
-    link.classList.toggle("active", link.getAttribute("data-link") === id);
+  if (!activeRailLink) return;
+
+  if (activeIndex === 0) {
+    railNav.scrollTo({
+      top: 0,
+      behavior: reduceMotionQuery.matches ? "auto" : "smooth",
+    });
+    return;
+  }
+
+  if (activeIndex === railLinks.length - 1) {
+    railNav.scrollTo({
+      top: Math.max(0, maxTop),
+      behavior: reduceMotionQuery.matches ? "auto" : "smooth",
+    });
+    return;
+  }
+
+  const railRect = railNav.getBoundingClientRect();
+  const linkRect = activeRailLink.getBoundingClientRect();
+  const visibilityPadding = 12;
+  const visibleTop = railRect.top + visibilityPadding;
+  const visibleBottom = railRect.bottom - visibilityPadding;
+
+  if (
+    linkRect.top >= visibleTop &&
+    linkRect.bottom <= visibleBottom
+  ) {
+    return;
+  }
+
+  activeRailLink.scrollIntoView({
+    block: "nearest",
+    inline: "nearest",
+    behavior: reduceMotionQuery.matches ? "auto" : "smooth",
   });
+};
 
-  if (status) {
-    status.textContent = meta.status;
+const updateActiveSection = (
+  id,
+  { scrollMobileNav = true, scrollRailNav = true } = {},
+) => {
+  const meta = sectionMeta.get(id);
+  const isSameSection = id === activeSectionId;
+
+  if (!meta) return;
+
+  if (!isSameSection) {
+    activeSectionId = id;
+
+    links.forEach(link => {
+      link.classList.toggle("active", link.getAttribute("data-link") === id);
+    });
+
+    if (status) {
+      status.textContent = meta.status;
+    }
+
+    if (mobileSectionIndex) {
+      mobileSectionIndex.textContent = meta.index;
+    }
+
+    if (mobileSectionTitle) {
+      mobileSectionTitle.textContent = meta.title;
+    }
   }
 
-  if (mobileSectionIndex) {
-    mobileSectionIndex.textContent = meta.index;
+  if (scrollMobileNav) {
+    scrollMobileNavToActive(id);
   }
 
-  if (mobileSectionTitle) {
-    mobileSectionTitle.textContent = meta.title;
+  if (scrollRailNav) {
+    scrollRailToActive(id);
   }
-
-  if (!scrollMobileNav) return;
-  scrollMobileNavToActive(id);
 };
 
 const getScrollOffset = () => {
@@ -218,7 +284,10 @@ links.forEach(link => {
   link.addEventListener("click", () => {
     const id = link.getAttribute("data-link");
     if (!id) return;
-    updateActiveSection(id, { scrollMobileNav: false });
+    updateActiveSection(id, {
+      scrollMobileNav: false,
+      scrollRailNav: false,
+    });
   });
 });
 

@@ -180,7 +180,7 @@ img {
   z-index: 1;
   width: min(calc(100vw - 2rem), var(--page-width));
   margin: 0 auto;
-  padding: var(--sticky-gap) 0 2.5rem;
+  padding: 0 0 2.5rem;
   display: grid;
   grid-template-columns: minmax(15rem, var(--rail-width)) minmax(0, 1fr);
   gap: 1.5rem;
@@ -200,13 +200,47 @@ img {
 
 .rail {
   position: sticky;
-  top: var(--sticky-gap);
+  top: 0;
   align-self: start;
+  height: 100vh;
+  padding: var(--sticky-gap) 0;
 }
 
 .rail-sticky {
   display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 1rem;
+  height: 100%;
+  min-height: 0;
+  padding-right: 0.3rem;
+}
+
+.rail-nav {
+  padding: 0.7rem;
+  display: grid;
+  gap: 0.5rem;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--primary-rgb), 0.2) transparent;
+}
+
+.rail-nav::-webkit-scrollbar {
+  width: 0.45rem;
+}
+
+.rail-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rail-nav::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(var(--primary-rgb), 0.2);
+}
+
+.rail-nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--primary-rgb), 0.3);
 }
 
 [data-section] {
@@ -316,12 +350,6 @@ img {
 .exit-main > p {
   margin: 0;
   color: var(--ink-soft);
-}
-
-.rail-nav {
-  padding: 0.7rem;
-  display: grid;
-  gap: 0.5rem;
 }
 
 .rail-link {
@@ -449,6 +477,10 @@ img {
 .board-stack {
   display: grid;
   gap: 1.5rem;
+}
+
+.content {
+  padding-top: var(--sticky-gap);
 }
 
 .hero {
@@ -1383,6 +1415,10 @@ img {
 
   .rail {
     display: none;
+  }
+
+  .content {
+    padding-top: 0;
   }
 
   [data-section] {
