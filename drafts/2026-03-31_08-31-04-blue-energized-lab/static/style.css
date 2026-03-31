@@ -1469,7 +1469,7 @@ img {
     --ink-rgb: 232, 239, 245;
     --primary-rgb: 99, 169, 224;
     --secondary-rgb: 28, 42, 54;
-    --cta-rgb: 117, 132, 145;
+    --cta-rgb: 93, 107, 119;
     --accent-rgb: 99, 169, 224;
     --bg: #0d1419;
     --bg-soft: #131c23;
@@ -1487,8 +1487,8 @@ img {
     --primary-soft: rgba(var(--primary-rgb), 0.14);
     --secondary: #243746;
     --secondary-soft: rgba(var(--secondary-rgb), 0.18);
-    --cta: #758491;
-    --cta-strong: #8e9daa;
+    --cta: #5d6b77;
+    --cta-strong: #6b7a87;
     --cta-text: #f5f8fb;
     --accent: #63a9e0;
     --accent-soft: rgba(var(--accent-rgb), 0.12);
