@@ -480,8 +480,6 @@ func defaultFooter(section NavSection) FooterModel {
 		Description: "The real footer on RevoTale does real work: locale switching, social/contact routes, website navigation, the navigation map, and the privacy note about Lovely Eye analytics.",
 		Actions: []ActionLink{
 			button("Open Website Navigation Map", "https://revotale.com/navigation-map"),
-			ghostButton("GitHub", "https://github.com/RevoTale"),
-			ghostButton("Twitter", "https://twitter.com/RevoTale"),
 		},
 		Summary: FooterSummary{
 			Title:      "Privacy",

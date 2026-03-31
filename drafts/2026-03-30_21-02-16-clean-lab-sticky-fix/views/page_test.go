@@ -55,6 +55,7 @@ func TestPageRenderSmoke(t *testing.T) {
 		"Watcharr",
 		"Record Randomizer",
 		"Open Website Navigation Map",
+		"For you, sweetheart",
 	}
 
 	for _, text := range representativeContent {
