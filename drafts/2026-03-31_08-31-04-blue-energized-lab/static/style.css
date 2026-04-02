@@ -1077,11 +1077,15 @@ img {
 .footer-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.88fr) minmax(24rem, 1.12fr);
+  grid-template-areas:
+    "lead directory"
+    "summary directory";
   gap: 1.4rem;
   align-items: start;
 }
 
 .footer-lead {
+  grid-area: lead;
   display: grid;
   gap: 1rem;
   align-content: start;
@@ -1103,6 +1107,7 @@ img {
 }
 
 .footer-summary {
+  grid-area: summary;
   padding: 1.1rem 1.15rem;
   border-radius: var(--radius-lg);
   background: rgba(var(--white-rgb), 0.84);
@@ -1134,6 +1139,7 @@ img {
 }
 
 .footer-directory {
+  grid-area: directory;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas:
@@ -1580,11 +1586,50 @@ img {
     margin: 0 auto;
     padding: 0.65rem 0.7rem;
     border-radius: var(--radius-lg);
-    background: rgba(var(--white-rgb), 0.9);
-    border: 1px solid rgba(var(--white-rgb), 0.84);
-    box-shadow: var(--shadow);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      linear-gradient(180deg, rgba(var(--white-rgb), 0.76), rgba(var(--white-rgb), 0.52)),
+      rgba(var(--white-rgb), 0.34);
+    border: 1px solid rgba(var(--white-rgb), 0.62);
+    box-shadow:
+      inset 0 1px 0 rgba(var(--white-rgb), 0.94),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.18),
+      0 18px 34px rgba(83, 104, 118, 0.16),
+      0 6px 14px rgba(var(--white-rgb), 0.28);
+    backdrop-filter: blur(28px) saturate(165%);
+    -webkit-backdrop-filter: blur(28px) saturate(165%);
+  }
+
+  .mobile-bar-inner::before,
+  .mobile-bar-inner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .mobile-bar-inner::before {
+    background:
+      linear-gradient(180deg, rgba(var(--white-rgb), 0.72) 0%, rgba(var(--white-rgb), 0.24) 36%, rgba(var(--white-rgb), 0) 100%),
+      radial-gradient(circle at 18% 0%, rgba(var(--white-rgb), 0.72), transparent 38%),
+      radial-gradient(circle at 100% 8%, rgba(var(--primary-rgb), 0.12), transparent 28%);
+    opacity: 0.95;
+    z-index: 0;
+  }
+
+  .mobile-bar-inner::after {
+    inset: 1px;
+    border: 1px solid rgba(var(--white-rgb), 0.24);
+    opacity: 0.85;
+    z-index: 0;
+  }
+
+  .mobile-bar-inner > * {
+    position: relative;
+    z-index: 1;
   }
 
   .mobile-bar-top {
@@ -1679,16 +1724,38 @@ img {
     font-size: 0.92rem;
     line-height: 1;
     border-radius: 999px;
-    border: 1px solid rgba(var(--ink-rgb), 0.07);
-    background: rgba(var(--white-rgb), 0.84);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(var(--white-rgb), 0.44);
+    background:
+      linear-gradient(180deg, rgba(var(--white-rgb), 0.46), rgba(var(--white-rgb), 0.26)),
+      rgba(var(--white-rgb), 0.18);
     color: var(--ink-soft);
     font-weight: 600;
+    box-shadow:
+      inset 0 1px 0 rgba(var(--white-rgb), 0.72),
+      0 8px 18px rgba(89, 108, 121, 0.08);
+    backdrop-filter: blur(16px) saturate(155%);
+    -webkit-backdrop-filter: blur(16px) saturate(155%);
+  }
+
+  .mobile-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(var(--white-rgb), 0.42), rgba(var(--white-rgb), 0) 58%);
+    opacity: 0.82;
+    pointer-events: none;
   }
 
   .mobile-link.active {
     color: var(--ink);
-    border-color: var(--line);
+    border-color: var(--line-strong);
     background: var(--panel-muted);
+    box-shadow:
+      inset 0 1px 0 rgba(var(--white-rgb), 0.82),
+      var(--shadow-soft);
   }
 
   .hero {
@@ -1732,6 +1799,10 @@ img {
 
   .footer-layout {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "lead"
+      "directory"
+      "summary";
   }
 
   .footer-directory {
@@ -1919,6 +1990,29 @@ img {
       0 12px 24px rgba(0, 0, 0, 0.22);
   }
 
+  .mobile-bar-inner {
+    background:
+      linear-gradient(180deg, rgba(28, 37, 45, 0.76), rgba(16, 23, 30, 0.56)),
+      rgba(17, 24, 31, 0.36);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+      0 16px 30px rgba(0, 0, 0, 0.28);
+  }
+
+  .mobile-bar-inner::before {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 38%, rgba(255, 255, 255, 0) 100%),
+      radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.12), transparent 36%),
+      radial-gradient(circle at 100% 10%, rgba(var(--primary-rgb), 0.16), transparent 30%);
+    opacity: 0.9;
+  }
+
+  .mobile-bar-inner::after {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
   .brand-mark,
   .status-indicator,
   .mini-panel,
@@ -1940,9 +2034,40 @@ img {
   .section-tag,
   .chip,
   .mobile-link {
-    background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(255, 255, 255, 0.1);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
+      rgba(255, 255, 255, 0.035);
+    border-color: rgba(255, 255, 255, 0.13);
     color: var(--ink);
+  }
+
+  .mobile-link {
+    background: var(--panel-muted);
+    border-color: rgba(255, 255, 255, 0.08);
+    color: var(--ink-soft);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 10px 18px rgba(0, 0, 0, 0.16);
+  }
+
+  .mobile-link::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 58%);
+    opacity: 0.36;
+  }
+
+  .mobile-link.active {
+    color: var(--ink);
+    border-color: rgba(var(--primary-rgb), 0.18);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(var(--primary-rgb), 0.08)),
+      rgba(255, 255, 255, 0.035);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 10px 18px rgba(0, 0, 0, 0.18);
+  }
+
+  .mobile-link.active::before {
+    opacity: 0.72;
   }
 
   .btn-ghost,
@@ -2040,10 +2165,11 @@ img {
   }
 
   .rail-link:hover,
-  .rail-link.active,
-  .mobile-link.active {
+  .rail-link.active {
     border-color: rgba(var(--primary-rgb), 0.16);
-    background: rgba(var(--primary-rgb), 0.08);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(var(--primary-rgb), 0.08)),
+      rgba(var(--primary-rgb), 0.08);
   }
 
   .btn-ghost:hover,

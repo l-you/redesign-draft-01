@@ -329,10 +329,6 @@ templ FooterSection(footer FooterModel) {
           <h2>{ footer.Title }</h2>
           <p>{ footer.Description }</p>
         </div>
-        <div class="footer-summary">
-          <strong>{ footer.Summary.Title }</strong>
-          <p>{ footer.Summary.TextBefore }<a href={ footer.Summary.LinkURL }>{ footer.Summary.LinkLabel }</a>{ footer.Summary.TextAfter }</p>
-        </div>
       </div>
 
       <div class="footer-directory">
@@ -342,6 +338,11 @@ templ FooterSection(footer FooterModel) {
         if len(footer.Actions) > 0 {
           @FooterMapCard(firstAction(footer.Actions))
         }
+      </div>
+
+      <div class="footer-summary">
+        <strong>{ footer.Summary.Title }</strong>
+        <p>{ footer.Summary.TextBefore }<a href={ footer.Summary.LinkURL }>{ footer.Summary.LinkLabel }</a>{ footer.Summary.TextAfter }</p>
       </div>
     </div>
 
