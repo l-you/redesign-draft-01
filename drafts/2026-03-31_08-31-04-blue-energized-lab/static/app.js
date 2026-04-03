@@ -13,6 +13,109 @@ let activeSectionId = "";
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const lerp = (start, end, progress) => start + (end - start) * progress;
+const easeOutCubic = progress => 1 - Math.pow(1 - progress, 3);
+const scrollAnimations = new WeakMap();
+const MOBILE_NAV_SCROLL_DURATION = 140;
+const RAIL_NAV_SCROLL_DURATION = 160;
+const SECTION_JUMP_SCROLL_DURATION = 260;
+
+const stopScrollAnimation = target => {
+  const frame = scrollAnimations.get(target);
+
+  if (typeof frame === "number") {
+    window.cancelAnimationFrame(frame);
+    scrollAnimations.delete(target);
+  }
+};
+
+const animateAxisScroll = (target, axis, value, duration) => {
+  if (!target) return;
+
+  stopScrollAnimation(target);
+
+  const read = axis === "left" ? () => target.scrollLeft : () => target.scrollTop;
+  const write =
+    axis === "left"
+      ? next => {
+          target.scrollLeft = next;
+        }
+      : next => {
+          target.scrollTop = next;
+        };
+  const start = read();
+  const destination = Math.round(value);
+
+  if (
+    reduceMotionQuery.matches ||
+    duration <= 0 ||
+    Math.abs(destination - start) < 1
+  ) {
+    write(destination);
+    return;
+  }
+
+  const startedAt = window.performance.now();
+
+  const tick = now => {
+    const progress = clamp((now - startedAt) / duration, 0, 1);
+    write(lerp(start, destination, easeOutCubic(progress)));
+
+    if (progress < 1) {
+      scrollAnimations.set(target, window.requestAnimationFrame(tick));
+      return;
+    }
+
+    write(destination);
+    scrollAnimations.delete(target);
+  };
+
+  scrollAnimations.set(target, window.requestAnimationFrame(tick));
+};
+
+const animateWindowScrollTo = (top, duration) => {
+  const scrollRoot = document.scrollingElement || document.documentElement;
+  const start = window.scrollY;
+  const destination = Math.max(0, Math.round(top));
+
+  stopScrollAnimation(scrollRoot);
+
+  if (
+    reduceMotionQuery.matches ||
+    duration <= 0 ||
+    Math.abs(destination - start) < 1
+  ) {
+    window.scrollTo({
+      top: destination,
+      behavior: "auto",
+    });
+    return;
+  }
+
+  const startedAt = window.performance.now();
+
+  const tick = now => {
+    const progress = clamp((now - startedAt) / duration, 0, 1);
+    const next = lerp(start, destination, easeOutCubic(progress));
+
+    window.scrollTo({
+      top: next,
+      behavior: "auto",
+    });
+
+    if (progress < 1) {
+      scrollAnimations.set(scrollRoot, window.requestAnimationFrame(tick));
+      return;
+    }
+
+    window.scrollTo({
+      top: destination,
+      behavior: "auto",
+    });
+    scrollAnimations.delete(scrollRoot);
+  };
+
+  scrollAnimations.set(scrollRoot, window.requestAnimationFrame(tick));
+};
 
 const sectionMeta = new Map(
   sections.map(section => [
@@ -107,10 +210,12 @@ const scrollMobileNavToActive = id => {
     activeMobileLink.offsetLeft -
     (mobileSwitch.clientWidth - activeMobileLink.clientWidth) / 2;
 
-  mobileSwitch.scrollTo({
-    left: Math.max(0, targetLeft),
-    behavior: reduceMotionQuery.matches ? "auto" : "smooth",
-  });
+  animateAxisScroll(
+    mobileSwitch,
+    "left",
+    Math.max(0, targetLeft),
+    MOBILE_NAV_SCROLL_DURATION,
+  );
 };
 
 const scrollRailToActive = id => {
@@ -132,18 +237,17 @@ const scrollRailToActive = id => {
   if (!activeRailLink) return;
 
   if (activeIndex === 0) {
-    railNav.scrollTo({
-      top: 0,
-      behavior: reduceMotionQuery.matches ? "auto" : "smooth",
-    });
+    animateAxisScroll(railNav, "top", 0, RAIL_NAV_SCROLL_DURATION);
     return;
   }
 
   if (activeIndex === railLinks.length - 1) {
-    railNav.scrollTo({
-      top: Math.max(0, maxTop),
-      behavior: reduceMotionQuery.matches ? "auto" : "smooth",
-    });
+    animateAxisScroll(
+      railNav,
+      "top",
+      Math.max(0, maxTop),
+      RAIL_NAV_SCROLL_DURATION,
+    );
     return;
   }
 
@@ -168,10 +272,12 @@ const scrollRailToActive = id => {
     targetTop += linkRect.bottom - visibleBottom;
   }
 
-  railNav.scrollTo({
-    top: clamp(targetTop, 0, Math.max(0, maxTop)),
-    behavior: reduceMotionQuery.matches ? "auto" : "smooth",
-  });
+  animateAxisScroll(
+    railNav,
+    "top",
+    clamp(targetTop, 0, Math.max(0, maxTop)),
+    RAIL_NAV_SCROLL_DURATION,
+  );
 };
 
 const updateActiveSection = (
@@ -218,6 +324,20 @@ const getScrollOffset = () => {
   }
 
   return 112;
+};
+
+const scrollSectionIntoView = id => {
+  const section = document.getElementById(id);
+
+  if (!section) return;
+
+  const scrollMarginTop =
+    parseFloat(window.getComputedStyle(section).scrollMarginTop) ||
+    getScrollOffset();
+  const targetTop =
+    section.getBoundingClientRect().top + window.scrollY - scrollMarginTop;
+
+  animateWindowScrollTo(targetTop, SECTION_JUMP_SCROLL_DURATION);
 };
 
 const getDocumentProgress = () => {
@@ -288,13 +408,34 @@ const requestSyncSectionState = () => {
 };
 
 links.forEach(link => {
-  link.addEventListener("click", () => {
+  link.addEventListener("click", event => {
     const id = link.getAttribute("data-link");
+    const href = link.getAttribute("href") ?? "";
+    const isPrimaryClick =
+      event.button === 0 &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey;
+
     if (!id) return;
+
     updateActiveSection(id, {
       scrollMobileNav: false,
       scrollRailNav: false,
     });
+
+    if (!isPrimaryClick || !href.startsWith("#")) {
+      return;
+    }
+
+    event.preventDefault();
+
+    if (window.location.hash !== `#${id}`) {
+      window.history.pushState(null, "", `#${id}`);
+    }
+
+    scrollSectionIntoView(id);
   });
 });
 
