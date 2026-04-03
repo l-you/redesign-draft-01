@@ -16,7 +16,7 @@
 - Make typography, color, spacing, and motion feel chosen, not default.
 - Preserve strong desktop and mobile behavior from the first pass.
 - Prefer the flexbox layout over hardcoded `max-width` if its reasonable
-- Prefer squarer shapes for non-clickable elements and rounder shapes for clickable controls, so affordance stays visually clear.
+- Prefer squarer shapes for structural and secondary elements, and rounder shapes along the user's primary action path, so affordance stays visually clear.
 - Keep copy tied to the real RevoTale structure instead of filler text.
 - Write a short plain-text `features.txt` for every new draft so the concept is easy to identify later.
 
