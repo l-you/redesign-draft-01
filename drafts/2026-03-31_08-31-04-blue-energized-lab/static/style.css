@@ -108,6 +108,24 @@ img {
   text-transform: uppercase;
 }
 
+.btn,
+.btn-ghost,
+.card-link,
+.rail-link .label,
+.mobile-link,
+.footer-link-list a,
+.reach-link-label,
+.reach-mail span:last-child {
+  font-family: var(--font-body);
+}
+
+.rail-link .index,
+.note-meta,
+.footer-map-arrow,
+.reach-mail-label {
+  font-family: var(--font-mono);
+}
+
 .signal-lines {
   position: fixed;
   inset: 0;
@@ -439,6 +457,8 @@ img {
 .rail-link .index {
   color: var(--ink-faint);
   font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .rail-link .label {
@@ -923,6 +943,7 @@ img {
   gap: 0.5rem 0.8rem;
   color: var(--ink-faint);
   font-size: 0.83rem;
+  letter-spacing: 0.04em;
 }
 
 .note-meta a:hover {
@@ -1312,7 +1333,10 @@ img {
   gap: 0.45rem;
   margin-top: auto;
   padding-top: 0.35rem;
+  font-size: 0.74rem;
   font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--ink);
 }
 
