@@ -331,9 +331,17 @@ templ FooterSection(footer FooterModel) {
         </div>
       </div>
 
+      for _, list := range footer.Lists {
+        if list.Class == "footer-meta footer-meta-reach" {
+          @FooterListView(list)
+        }
+      }
+
       <div class="footer-directory">
         for _, list := range footer.Lists {
-          @FooterListView(list)
+          if list.Class != "footer-meta footer-meta-reach" {
+            @FooterListView(list)
+          }
         }
         if len(footer.Actions) > 0 {
           @FooterMapCard(firstAction(footer.Actions))
@@ -389,8 +397,8 @@ templ FooterListView(list FooterList) {
       <div class="footer-card-head">
         <span class="footer-kicker">{ list.Kicker }</span>
         if list.Class == "footer-meta footer-meta-languages" {
-          <h3>Locale routes</h3>
-          <p>Use the live language paths directly from the footer.</p>
+          <h3>Choose your language</h3>
+          <p>Open the live RevoTale routes in the locale that feels natural and keep navigation clear.</p>
         } else if list.Class == "footer-meta footer-meta-nav" {
           <h3>Navigation picks</h3>
           <p>Core exits from the homepage, including the heart route.</p>

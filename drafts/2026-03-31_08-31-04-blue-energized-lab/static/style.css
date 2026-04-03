@@ -1076,12 +1076,17 @@ img {
 
 .footer-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(24rem, 1.12fr);
+  grid-template-columns: minmax(22rem, 0.96fr) minmax(26rem, 1.04fr);
   grid-template-areas:
     "lead directory"
+    "reach directory"
     "summary directory";
   gap: 1.4rem;
   align-items: start;
+}
+
+.footer-layout > * {
+  min-width: 0;
 }
 
 .footer-lead {
@@ -1112,7 +1117,6 @@ img {
   border-radius: var(--radius-lg);
   background: rgba(var(--white-rgb), 0.84);
   border: 1px solid rgba(var(--ink-rgb), 0.07);
-  max-width: 31rem;
   box-shadow:
     inset 0 1px 0 rgba(var(--white-rgb), 0.6),
     0 10px 22px rgba(53, 76, 91, 0.06);
@@ -1143,8 +1147,8 @@ img {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas:
-    "reach map"
-    "languages navigation";
+    "languages navigation"
+    "map map";
   gap: 1rem;
   align-items: stretch;
 }
@@ -1857,6 +1861,7 @@ img {
     grid-template-columns: 1fr;
     grid-template-areas:
       "lead"
+      "reach"
       "directory"
       "summary";
   }
@@ -1864,9 +1869,8 @@ img {
   .footer-directory {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
-      "reach reach"
-      "map map"
-      "languages navigation";
+      "languages navigation"
+      "map map";
   }
 
   .bottom-strip {
@@ -1954,10 +1958,9 @@ img {
   .footer-directory {
     grid-template-columns: 1fr;
     grid-template-areas:
-      "reach"
-      "map"
       "languages"
-      "navigation";
+      "navigation"
+      "map";
   }
 
   .footer-link-list-columns {

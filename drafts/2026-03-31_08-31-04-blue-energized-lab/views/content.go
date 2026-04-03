@@ -477,7 +477,7 @@ func defaultFooter(section NavSection) FooterModel {
 		Section:     section,
 		Eyebrow:     "Footer",
 		Title:       "Footer navigation, locales, and live contact routes.",
-		Description: "The real footer on RevoTale does real work: locale switching, social/contact routes, website navigation, the navigation map, and the privacy note about Lovely Eye analytics.",
+		Description: "Choose the language that feels natural, move through the live RevoTale routes, reach social and direct contact channels, and review the Lovely Eye privacy note without leaving the footer.",
 		Actions: []ActionLink{
 			button("Open Website Navigation Map", "https://revotale.com/navigation-map"),
 		},
