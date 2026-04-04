@@ -562,12 +562,13 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2rem;
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
+  min-height: 1.85rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 0.62rem;
   color: var(--ink-soft);
-  background: var(--panel-strong);
-  border: 1px solid var(--line);
+  background: rgba(var(--white-rgb), 0.58);
+  border: 1px solid rgba(var(--ink-rgb), 0.1);
+  box-shadow: inset 0 1px 0 rgba(var(--white-rgb), 0.36);
 }
 
 .eyebrow {
@@ -2235,10 +2236,9 @@ img {
   }
 
   .section-tag {
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
-      rgba(255, 255, 255, 0.035);
+    background: rgba(255, 255, 255, 0.045);
     border-color: rgba(255, 255, 255, 0.13);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
     color: var(--ink);
   }
 
