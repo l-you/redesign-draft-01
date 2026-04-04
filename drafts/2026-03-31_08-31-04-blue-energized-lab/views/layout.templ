@@ -1,0 +1,49 @@
+package views
+
+templ PageDocument(model PageModel) {
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+      <title>{ model.DocumentTitle }</title>
+      <meta name="description" content={ model.DocumentDescription } />
+      <link rel="stylesheet" href="/static/swiper-bundle.min.css" />
+      <link rel="stylesheet" href="/static/style.css" />
+      <script src="/static/swiper-bundle.min.js" defer></script>
+      <script src="/static/app.js" defer></script>
+    </head>
+    <body>
+      @SignalLines()
+      @MobileBar(model)
+      <div class="shell">
+        <aside class="rail">
+          <div class="rail-sticky">
+            @RailBrand(model)
+            @RailNav(model)
+            @RailStatus(model)
+          </div>
+        </aside>
+        <main class="content">
+          @HeroSection(model.Hero)
+          <div class="board-stack">
+            for _, board := range model.Boards {
+              @BoardSection(board)
+            }
+          </div>
+          @FooterSection(model.Footer)
+        </main>
+      </div>
+    </body>
+  </html>
+}
+
+templ SignalLines() {
+  <div class="signal-lines" aria-hidden="true">
+    <span class="s1"></span>
+    <span class="s2"></span>
+    <span class="s3"></span>
+    <span class="s4"></span>
+    <span class="s5"></span>
+  </div>
+}

@@ -111,6 +111,7 @@ img {
 .btn,
 .btn-ghost,
 .card-link,
+.nav-item-label,
 .rail-link .label,
 .mobile-link,
 .footer-link-list a,
@@ -119,6 +120,7 @@ img {
   font-family: var(--font-body);
 }
 
+.nav-item-index,
 .rail-link .index,
 .note-meta,
 .footer-map-arrow,
@@ -264,6 +266,7 @@ img {
   scroll-margin-top: var(--desktop-sticky-offset);
 }
 
+.surface-panel,
 .brand,
 .rail-nav,
 .rail-status,
@@ -279,6 +282,7 @@ img {
     0 14px 30px rgba(53, 76, 91, 0.1);
 }
 
+.surface-panel,
 .brand,
 .rail-nav,
 .rail-status,
@@ -448,12 +452,14 @@ img {
     0 0 20px rgba(var(--primary-rgb), 0.36);
 }
 
+.nav-item-copy,
 .rail-link-copy {
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
 }
 
+.nav-item-index,
 .rail-link .index {
   color: var(--ink-faint);
   font-size: 0.72rem;
@@ -461,6 +467,7 @@ img {
   text-transform: uppercase;
 }
 
+.nav-item-label,
 .rail-link .label {
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -508,6 +515,7 @@ img {
   gap: 1.5rem;
 }
 
+.surface-panel-shell,
 .hero-main,
 .hero-side,
 .board-shell,
@@ -519,6 +527,7 @@ img {
   isolation: isolate;
 }
 
+.surface-panel-shell::before,
 .hero-main::before,
 .board-shell::before,
 .footer-zone::before {
@@ -532,6 +541,7 @@ img {
   pointer-events: none;
 }
 
+.surface-panel-shell > *,
 .hero-main > *,
 .board-shell > *,
 .footer-zone > * {
@@ -584,6 +594,32 @@ img {
   margin: 1rem 0 0;
   font-size: clamp(1.08rem, 0.45vw + 0.96rem, 1.28rem);
   color: var(--ink-soft);
+}
+
+.section-header {
+  min-width: 0;
+}
+
+.section-header-footer {
+  display: grid;
+  gap: 1rem;
+}
+
+.surface-card {
+  border: 1px solid rgba(var(--ink-rgb), 0.07);
+  background: rgba(var(--white-rgb), 0.84);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--white-rgb), 0.6),
+    0 10px 22px rgba(53, 76, 91, 0.08);
+}
+
+.surface-inset {
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(var(--ink-rgb), 0.08);
+  background: rgba(var(--white-rgb), 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--white-rgb), 0.6),
+    inset 0 -1px 0 rgba(var(--ink-rgb), 0.03);
 }
 
 .hero-note-panel {
@@ -1184,14 +1220,14 @@ img {
 }
 
 .footer-summary a,
-.footer-meta a,
+.footer-card a,
 .bottom-strip a,
 .footer-map {
   color: var(--secondary);
 }
 
 .footer-summary a:hover,
-.footer-meta a:hover,
+.footer-card a:hover,
 .footer-map:hover {
   color: var(--primary-strong);
 }
@@ -1207,7 +1243,7 @@ img {
   align-items: stretch;
 }
 
-.footer-meta,
+.footer-card,
 .footer-map {
   min-height: 100%;
   padding: 1.25rem;
@@ -1221,20 +1257,20 @@ img {
   -webkit-backdrop-filter: blur(18px);
 }
 
-.footer-meta {
+.footer-card {
   display: grid;
   gap: 1rem;
 }
 
-.footer-meta-languages {
+.footer-card-languages {
   grid-area: languages;
 }
 
-.footer-meta-nav {
+.footer-card-navigation {
   grid-area: navigation;
 }
 
-.footer-meta-reach {
+.footer-card-reach {
   grid-area: reach;
   position: relative;
   overflow: hidden;
@@ -1243,7 +1279,7 @@ img {
   border-color: var(--line);
 }
 
-.footer-meta-reach::before,
+.footer-card-reach::before,
 .footer-map::before {
   content: "";
   position: absolute;
@@ -1620,6 +1656,7 @@ img {
 @media (max-width: 1120px) {
   .shell {
     grid-template-columns: 1fr;
+    padding-top: 0.9rem;
   }
 
   .rail {
@@ -1959,10 +1996,11 @@ img {
     padding-inline: 0.5rem;
   }
 
-  .hero-main,
-  .hero-side,
-  .board-shell,
-  .footer-zone {
+  .surface-panel-shell,
+.hero-main,
+.hero-side,
+.board-shell,
+.footer-zone {
     padding: 1.2rem;
     border-radius: 1.35rem;
   }
@@ -2089,6 +2127,7 @@ img {
     opacity: 0.12;
   }
 
+  .surface-panel,
   .brand,
   .rail-nav,
   .rail-status,
@@ -2167,21 +2206,31 @@ img {
     --mobile-link-node-active-core: var(--accent-strong);
   }
 
+  .surface-card,
   .brand-mark,
   .status-indicator,
   .mini-panel,
   .card-media.placeholder,
   .reach-link,
   .reach-mail,
-  .footer-meta,
+  .footer-card,
   .footer-summary {
     background: rgba(23, 32, 40, 0.92);
     border-color: rgba(255, 255, 255, 0.08);
   }
 
-  .hero-main::before,
-  .board-shell::before,
-  .footer-zone::before {
+  .surface-inset {
+    background: rgba(23, 32, 40, 0.82);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.03),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+  }
+
+  .surface-panel-shell::before,
+.hero-main::before,
+.board-shell::before,
+.footer-zone::before {
     background: linear-gradient(180deg, rgba(var(--white-rgb), 0.03), transparent 32%);
   }
 

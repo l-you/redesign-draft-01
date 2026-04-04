@@ -1,0 +1,116 @@
+package views
+
+templ SectionShell(shell SectionShellModel) {
+  <section
+    class={ sectionShellClasses(shell) }
+    id={ shell.Section.ID }
+    data-section
+    data-section-index={ shell.Section.Index }
+    data-section-title={ sectionTitle(shell.Section) }
+    data-section-status={ shell.Section.Status }
+  >
+    { children... }
+  </section>
+}
+
+templ SectionHeader(header SectionHeaderModel) {
+  if header.Variant == SectionHeaderVariantHero {
+    <div class="section-header section-header-hero">
+      <div class="hero-brow">
+        <span class="section-tag">{ header.Section.Index }</span>
+        <span class="eyebrow">{ header.Eyebrow }</span>
+      </div>
+      <h1>{ header.Title }</h1>
+      <p class="hero-lede">{ header.Description }</p>
+    </div>
+  } else if header.Variant == SectionHeaderVariantBoard {
+    <div class="section-header section-header-board board-intro">
+      <div class="board-brow">
+        <span class="section-tag">{ header.Section.Index }</span>
+        <span class="eyebrow">{ header.Eyebrow }</span>
+      </div>
+      <div class="board-copy">
+        <h2>{ header.Title }</h2>
+        <p>{ header.Description }</p>
+      </div>
+    </div>
+  } else if header.Variant == SectionHeaderVariantFooter {
+    <div class="section-header section-header-footer">
+      <div class="board-brow">
+        <span class="section-tag">{ header.Section.Index }</span>
+        <span class="eyebrow">{ header.Eyebrow }</span>
+      </div>
+      <div class="footer-heading">
+        <h2>{ header.Title }</h2>
+        <p>{ header.Description }</p>
+      </div>
+    </div>
+  }
+}
+
+templ HeroSection(hero HeroModel) {
+  @SectionShell(heroShell(hero)) {
+    <article class="hero-main surface-panel surface-panel-shell reveal">
+      @SectionHeader(heroHeader(hero))
+      <div class="hero-note-panel surface-inset">
+        <p class="hero-note">{ hero.Note }</p>
+      </div>
+      @ActionLinksContainer("action-row", hero.Actions)
+      @ChipList("chips", hero.Chips)
+    </article>
+
+    <aside class="hero-side surface-panel surface-panel-shell reveal delay-1">
+      <div class="hero-lens" aria-hidden="true">
+        <span class="hero-lens-core"></span>
+      </div>
+      <div class="side-grid">
+        for _, stat := range hero.Stats {
+          @StatPanelView(stat)
+        }
+      </div>
+    </aside>
+  }
+}
+
+templ StatPanelView(stat StatPanel) {
+  <div class="mini-panel surface-card">
+    <span class="status-label">{ stat.Label }</span>
+    <strong>{ stat.Value }</strong>
+    <span>{ stat.Description }</span>
+  </div>
+}
+
+templ BoardSection(board BoardSectionModel) {
+  @SectionShell(boardShell(board)) {
+    <div class="board-shell surface-panel surface-panel-shell">
+      <div class="board-head">
+        @SectionHeader(boardHeader(board))
+        <div class="board-tools">
+          if len(board.Cards) > 1 {
+            <div class="board-carousel-controls">
+              <button class="swiper-button-prev carousel-nav carousel-nav-prev" type="button" data-carousel-prev aria-label={ "Previous " + boardTitle(board) + " items" }>
+                <span class="carousel-nav-icon" aria-hidden="true"></span>
+              </button>
+              <button class="swiper-button-next carousel-nav carousel-nav-next" type="button" data-carousel-next aria-label={ "Next " + boardTitle(board) + " items" }>
+                <span class="carousel-nav-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+          }
+          @ActionLinksContainer("board-actions", board.Actions)
+        </div>
+      </div>
+      <div class="cards-carousel swiper" data-cards-carousel data-carousel-label={ boardTitle(board) }>
+        <div class="swiper-wrapper">
+          for _, card := range board.Cards {
+            <div class={ cardSlideClasses(card) }>
+              @Card(card)
+            </div>
+          }
+        </div>
+        if len(board.Cards) > 1 {
+          <div class="swiper-scrollbar carousel-scrollbar" data-carousel-scrollbar></div>
+        }
+      </div>
+    </div>
+  }
+}

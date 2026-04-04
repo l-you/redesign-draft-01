@@ -1,0 +1,95 @@
+package views
+
+templ Card(card CardModel) {
+  <article class={ cardClasses(card) }>
+    <header class="card-head">
+      <span class="card-kicker">{ card.Kicker }</span>
+    </header>
+    @CardMediaView(card)
+    <div class="card-copy">
+      for _, row := range card.MetaRows {
+        @MetaRowView(row)
+      }
+      <h3><a href={ card.PrimaryURL }>{ card.Title }</a></h3>
+      if card.DescriptionClass != "" {
+        <p class={ card.DescriptionClass }>{ card.Description }</p>
+      } else {
+        <p>{ card.Description }</p>
+      }
+    </div>
+    <div class="card-meta">
+      @ActionLinksContainer("card-links", card.Links)
+      <div class="card-footer">
+        for _, chip := range card.Chips {
+          <span class="chip">{ chip }</span>
+        }
+      </div>
+    </div>
+  </article>
+}
+
+templ CardMediaView(card CardModel) {
+  if card.Media != nil {
+    if card.Media.PlaceholderText != "" {
+      <div class={ cardMediaClasses(card.Media) }>
+        <span class="placeholder-mark">{ card.Media.PlaceholderText }</span>
+      </div>
+    } else if cardHasMediaLink(card) {
+      if card.Media.Title != "" {
+        <a class={ cardMediaClasses(card.Media) } href={ cardMediaHref(card) } title={ card.Media.Title }>
+          <img src={ card.Media.ImageURL } alt={ card.Media.ImageAlt } />
+        </a>
+      } else {
+        <a class={ cardMediaClasses(card.Media) } href={ cardMediaHref(card) }>
+          <img src={ card.Media.ImageURL } alt={ card.Media.ImageAlt } />
+        </a>
+      }
+    } else {
+      <div class={ cardMediaClasses(card.Media) }>
+        <img src={ card.Media.ImageURL } alt={ card.Media.ImageAlt } />
+      </div>
+    }
+  }
+}
+
+templ MetaRowView(row MetaRow) {
+  <div class={ row.Class }>
+    for _, item := range row.Items {
+      @MetaItemView(item)
+    }
+  </div>
+}
+
+templ MetaItemView(item MetaItem) {
+  if item.URL != "" {
+    if item.Class != "" {
+      <a class={ item.Class } href={ item.URL }>{ item.Text }</a>
+    } else {
+      <a href={ item.URL }>{ item.Text }</a>
+    }
+  } else if item.Class != "" {
+    <span class={ item.Class }>{ item.Text }</span>
+  } else {
+    <span>{ item.Text }</span>
+  }
+}
+
+templ ActionLinksContainer(className string, links []ActionLink) {
+  <div class={ className }>
+    for _, link := range links {
+      @ActionLinkView(link)
+    }
+  </div>
+}
+
+templ ActionLinkView(link ActionLink) {
+  <a class={ link.Class } href={ link.URL }>{ link.Label }</a>
+}
+
+templ ChipList(className string, chips []string) {
+  <div class={ className }>
+    for _, chip := range chips {
+      <span class="chip">{ chip }</span>
+    }
+  </div>
+}

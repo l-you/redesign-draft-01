@@ -1,0 +1,74 @@
+package views
+
+templ MobileBar(model PageModel) {
+  <div class="mobile-bar">
+    <div class="mobile-bar-inner surface-panel">
+      <div class="mobile-bar-top">
+        <div class="mobile-brand-block">
+          <span class="mobile-brand-orb"></span>
+          <div>
+            <span class="mobile-brand">{ model.RailBrandTitle }</span>
+            <span class="mobile-caption">{ model.MobileCaption }</span>
+          </div>
+        </div>
+        <div class="mobile-current">
+          <small class="mono" id="mobile-section-index">{ firstNavSection(model.NavSections).Index }</small>
+          <strong id="mobile-section-title">{ sectionTitle(firstNavSection(model.NavSections)) }</strong>
+        </div>
+      </div>
+      <nav class="mobile-switch surface-inset" aria-label="Mobile section navigation">
+        for _, item := range navItems(model.NavSections, NavItemVariantMobile) {
+          @NavItem(item, item.Section.ID == model.ActiveSectionID)
+        }
+      </nav>
+    </div>
+  </div>
+}
+
+templ NavItem(item NavItemModel, active bool) {
+  if item.Variant == NavItemVariantMobile {
+    <a class={ joinClasses("nav-item", "nav-item-mobile", "mobile-link", boolClass(active, "active")) } href={ sectionHref(item.Section.ID) } data-link={ item.Section.ID } data-mobile-link>
+      <span class="nav-item-node mobile-link-node"></span>
+      <span class="nav-item-label">{ item.Section.Label }</span>
+    </a>
+  } else if item.Variant == NavItemVariantRail {
+    <a class={ joinClasses("nav-item", "nav-item-rail", "rail-link", boolClass(active, "active")) } href={ sectionHref(item.Section.ID) } data-link={ item.Section.ID }>
+      <span class="nav-item-node node"></span>
+      <span class="nav-item-copy rail-link-copy">
+        <span class="nav-item-index index">{ sectionNumber(item.Section) }</span>
+        <span class="nav-item-label label">{ item.Section.Label }</span>
+      </span>
+    </a>
+  }
+}
+
+templ RailBrand(model PageModel) {
+  <div class="brand reveal surface-panel">
+    <div class="brand-mark" aria-hidden="true">
+      <span class="brand-eye"></span>
+    </div>
+    <small class="mono">{ model.RailBrandEyebrow }</small>
+    <strong>{ model.RailBrandTitle }</strong>
+    <p>{ model.RailBrandDescription }</p>
+  </div>
+}
+
+templ RailNav(model PageModel) {
+  <nav class="rail-nav reveal delay-1 surface-panel" aria-label="Section navigation">
+    for _, item := range navItems(model.NavSections, NavItemVariantRail) {
+      @NavItem(item, item.Section.ID == model.ActiveSectionID)
+    }
+  </nav>
+}
+
+templ RailStatus(model PageModel) {
+  <div class="rail-status reveal delay-2 surface-panel">
+    <div class="status-indicator" aria-hidden="true">
+      <span class="status-eye"></span>
+    </div>
+    <div class="rail-status-copy">
+      <span class="mono">{ model.RailStatusLabel }</span>
+      <p id="status-text">{ model.RailStatusText }</p>
+    </div>
+  </div>
+}

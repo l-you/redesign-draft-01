@@ -1,5 +1,7 @@
 package views
 
+import "fmt"
+
 func DefaultPageModel() PageModel {
 	navSections := defaultNavSections()
 
@@ -12,6 +14,7 @@ func DefaultPageModel() PageModel {
 		RailBrandDescription: "Games, notes, code, services, and browser tools routed through a blue-lit diagnostics deck.",
 		RailStatusLabel:      "Status Readout",
 		RailStatusText:       "Dock online. RevoTale content routed into the energized lab directory.",
+		MobileCaption:        "Blue Lab Index",
 		NavSections:          navSections,
 		Hero:                 defaultHero(navSections[0]),
 		Boards: []BoardSectionModel{
@@ -26,57 +29,56 @@ func DefaultPageModel() PageModel {
 }
 
 func defaultNavSections() []NavSection {
-	return []NavSection{
+	sections := []NavSection{
 		{
 			ID:     "dock",
-			Index:  "00 / Section",
 			Label:  "Dock",
 			Title:  "Dock",
 			Status: "Dock online. Real RevoTale homepage structure loaded.",
 		},
 		{
 			ID:     "games",
-			Index:  "01 / Section",
 			Label:  "Games",
 			Title:  "Games",
 			Status: "Browser Games active. Battleship by Link occupies the primary chamber.",
 		},
 		{
 			ID:     "blog",
-			Index:  "02 / Section",
 			Label:  "Blog",
 			Title:  "Blog",
 			Status: "Blog active. Notes, micro tales, and post routes are in view.",
 		},
 		{
 			ID:     "source",
-			Index:  "03 / Section",
 			Label:  "Open Source",
 			Title:  "Open Source",
 			Status: "Open Source active. Public repositories and direct GitHub routes are in view.",
 		},
 		{
 			ID:     "services",
-			Index:  "04 / Section",
 			Label:  "Services",
 			Title:  "Services",
 			Status: "Self Hosted Services active. Public routes and source links are visible.",
 		},
 		{
 			ID:     "utilities",
-			Index:  "05 / Section",
 			Label:  "Utilities",
 			Title:  "Utilities",
 			Status: "Utilities active. Practical browser tools are in view.",
 		},
 		{
 			ID:     "footer",
-			Index:  "06 / Section",
 			Label:  "Footer",
 			Title:  "Footer",
 			Status: "Footer active. Languages, social routes, navigation, and privacy note are visible.",
 		},
 	}
+
+	for index := range sections {
+		sections[index].Index = fmt.Sprintf("%02d / Section", index)
+	}
+
+	return sections
 }
 
 func defaultHero(section NavSection) HeroModel {
@@ -130,8 +132,6 @@ func defaultHero(section NavSection) HeroModel {
 func defaultGamesBoard(section NavSection) BoardSectionModel {
 	return BoardSectionModel{
 		Section:     section,
-		Eyebrow:     "Browser Games",
-		Title:       "Browser Games",
 		Description: "We develop a games for browser to play online!",
 		Actions: []ActionLink{
 			ghostButton("Open Games Page", "https://revotale.com/browser-games"),
@@ -159,8 +159,6 @@ func defaultGamesBoard(section NavSection) BoardSectionModel {
 func defaultBlogBoard(section NavSection) BoardSectionModel {
 	return BoardSectionModel{
 		Section:     section,
-		Eyebrow:     "Blog",
-		Title:       "Blog",
 		Description: "Sharing IT related stuff, news, science, experiences and thoughts.",
 		Actions: []ActionLink{
 			ghostButton("Open Blog", "https://revotale.com/blog"),
@@ -290,8 +288,6 @@ func defaultBlogBoard(section NavSection) BoardSectionModel {
 func defaultSourceBoard(section NavSection) BoardSectionModel {
 	return BoardSectionModel{
 		Section:     section,
-		Eyebrow:     "Open Source",
-		Title:       "Open Source",
 		Description: "Sharing the code with the open source community to help the world move forward faster.",
 		Actions: []ActionLink{
 			ghostButton("Open GitHub Profile", "https://github.com/RevoTale"),
@@ -305,7 +301,7 @@ func defaultSourceBoard(section NavSection) BoardSectionModel {
 				"Obsidian Folder By Tags Distributor Plugin",
 				"Automatically sort your Obsidian Vault notes between folders based on tags and keep folder structure aligned with tag structure.",
 				[]ActionLink{
-					cardLink("Open repository", "https://github.com/RevoTale/obsidian-folder-by-tags-distributor"),
+					repoLink("https://github.com/RevoTale/obsidian-folder-by-tags-distributor"),
 				},
 				"plugin",
 				"obsidian",
@@ -318,7 +314,7 @@ func defaultSourceBoard(section NavSection) BoardSectionModel {
 				"Lovely Eye",
 				"Privacy-first, open-source analytics with a simple dashboard that you can self-host.",
 				[]ActionLink{
-					cardLink("Open repository", "https://github.com/RevoTale/lovely-eye"),
+					repoLink("https://github.com/RevoTale/lovely-eye"),
 				},
 				"analytics",
 				"privacy-first",
@@ -331,7 +327,7 @@ func defaultSourceBoard(section NavSection) BoardSectionModel {
 				"Google reCAPTCHA V3 for React",
 				"Invisible Google reCAPTCHA integration into any React application without sacrificing UX or Page Speed Score.",
 				[]ActionLink{
-					cardLink("Open repository", "https://github.com/RevoTale/react-grecaptcha-v3"),
+					repoLink("https://github.com/RevoTale/react-grecaptcha-v3"),
 				},
 				"React",
 				"security",
@@ -344,7 +340,7 @@ func defaultSourceBoard(section NavSection) BoardSectionModel {
 				"Scroll restoration for Next.js",
 				"Scroll restoration for Next.js built from scratch as a production-oriented replacement for buggy native behavior.",
 				[]ActionLink{
-					cardLink("Open repository", "https://github.com/RevoTale/next-scroll-restorer"),
+					repoLink("https://github.com/RevoTale/next-scroll-restorer"),
 				},
 				"Next.js",
 				"frontend",
@@ -370,8 +366,8 @@ func defaultServicesBoard(section NavSection) BoardSectionModel {
 				"https://tv.revotale.com/",
 				"Watcharr is an open source, self-hostable watched list for movies, TV series, anime, and games with user authentication, modern UI, and very simple setup.",
 				[]ActionLink{
-					cardLink("Open service", "https://tv.revotale.com/"),
-					secondaryCardLink("Open on GitHub", "https://github.com/sbondCo/Watcharr"),
+					serviceLink("https://tv.revotale.com/"),
+					githubSourceLink("https://github.com/sbondCo/Watcharr"),
 				},
 				"watch list",
 				"self-hosted",
@@ -382,8 +378,8 @@ func defaultServicesBoard(section NavSection) BoardSectionModel {
 				"https://board.revotale.com/",
 				"Gatus is a developer-oriented status page that monitors services with HTTP, ICMP, TCP, and DNS checks and exposes a public status view.",
 				[]ActionLink{
-					cardLink("Open service", "https://board.revotale.com/"),
-					secondaryCardLink("Open on GitHub", "https://github.com/TwiN/gatus"),
+					serviceLink("https://board.revotale.com/"),
+					githubSourceLink("https://github.com/TwiN/gatus"),
 				},
 				"status board",
 				"monitoring",
@@ -394,8 +390,8 @@ func defaultServicesBoard(section NavSection) BoardSectionModel {
 				"https://notes.revotale.com/",
 				"Memos is an open-source, lightweight note-taking solution. The pain-less way to create your meaningful notes. Your Notes, Your Way.",
 				[]ActionLink{
-					cardLink("Open service", "https://notes.revotale.com/"),
-					secondaryCardLink("Open on GitHub", "https://github.com/usememos/memos"),
+					serviceLink("https://notes.revotale.com/"),
+					githubSourceLink("https://github.com/usememos/memos"),
 				},
 				"notes",
 				"lightweight",
@@ -408,8 +404,6 @@ func defaultServicesBoard(section NavSection) BoardSectionModel {
 func defaultUtilitiesBoard(section NavSection) BoardSectionModel {
 	return BoardSectionModel{
 		Section:     section,
-		Eyebrow:     "Utilities",
-		Title:       "Utilities",
 		Description: "Tools that simplify the daily life of the average person.",
 		Actions: []ActionLink{
 			ghostButton("Open Utilities Page", "https://revotale.com/utilities"),
@@ -423,7 +417,7 @@ func defaultUtilitiesBoard(section NavSection) BoardSectionModel {
 				"Record Randomizer",
 				"Enter the list of records, spin the wheel and get a randomly selected line. Perfect for giveaways, decision making, or any quick random selection.",
 				[]ActionLink{
-					cardLink("Open tool", "https://revotale.com/utilities/random-record-selector"),
+					toolLink("https://revotale.com/utilities/random-record-selector"),
 				},
 				"randomizer",
 				"browser tool",
@@ -436,7 +430,7 @@ func defaultUtilitiesBoard(section NavSection) BoardSectionModel {
 				"URL Encoder/Decoder",
 				"Simple tool to decode or encode URL entities without programming knowledge.",
 				[]ActionLink{
-					cardLink("Open tool", "https://revotale.com/utilities/url/encode-decode"),
+					toolLink("https://revotale.com/utilities/url/encode-decode"),
 				},
 				"text",
 				"encode / decode",
@@ -449,7 +443,7 @@ func defaultUtilitiesBoard(section NavSection) BoardSectionModel {
 				"Video Speed Changer",
 				"Change the speed of the video directly in the browser. No data is shared with any server because processing is done on your device through WASM.",
 				[]ActionLink{
-					cardLink("Open tool", "https://revotale.com/utilities/video-speed-up-slow-down"),
+					toolLink("https://revotale.com/utilities/video-speed-up-slow-down"),
 				},
 				"video",
 				"WASM",
@@ -462,7 +456,7 @@ func defaultUtilitiesBoard(section NavSection) BoardSectionModel {
 				"Screen Fill Gallery",
 				"Upload images and fill your entire screen equally while preserving aspect ratios. Perfect for immersive photo galleries.",
 				[]ActionLink{
-					cardLink("Open tool", "https://revotale.com/utilities/screen-fill-gallery"),
+					toolLink("https://revotale.com/utilities/screen-fill-gallery"),
 				},
 				"gallery",
 				"screen fill",
@@ -478,20 +472,24 @@ func defaultFooter(section NavSection) FooterModel {
 		Eyebrow:     "Footer",
 		Title:       "Footer navigation, locales, and live contact routes.",
 		Description: "Choose the language that feels natural, move through the live RevoTale routes, reach social and direct contact channels, and review the Lovely Eye privacy note without leaving the footer.",
-		Actions: []ActionLink{
-			button("Open Website Navigation Map", "https://revotale.com/navigation-map"),
+		Reach: FooterListModel{
+			Variant:     FooterCardVariantReach,
+			Kicker:      "Reach out to us",
+			Title:       "Social and direct contact",
+			Description: "Code, updates, and a direct inbox stay one step away.",
+			MailLabel:   "Email",
+			Links: []FooterLink{
+				{Label: "GitHub", URL: "https://github.com/RevoTale"},
+				{Label: "Twitter", URL: "https://twitter.com/RevoTale"},
+				{Label: "contact@revotale.com", URL: "mailto:contact@revotale.com"},
+			},
 		},
-		Summary: FooterSummary{
-			Title:      "Privacy",
-			TextBefore: "We care about your privacy. Analytics are powered by ",
-			LinkLabel:  "Open Source software",
-			LinkURL:    "https://github.com/RevoTale/lovely-eye",
-			TextAfter:  ".",
-		},
-		Lists: []FooterList{
+		Directory: []FooterListModel{
 			{
-				Class:  "footer-meta footer-meta-languages",
-				Kicker: "Languages",
+				Variant:     FooterCardVariantLanguages,
+				Kicker:      "Languages",
+				Title:       "Choose your language",
+				Description: "Open the live RevoTale routes in the locale that feels natural and keep navigation clear.",
 				Links: []FooterLink{
 					{Label: "English", URL: "https://revotale.com/"},
 					{Label: "Deutsch", URL: "https://revotale.com/de"},
@@ -504,17 +502,10 @@ func defaultFooter(section NavSection) FooterModel {
 				},
 			},
 			{
-				Class:  "footer-meta footer-meta-reach",
-				Kicker: "Reach out to us",
-				Links: []FooterLink{
-					{Label: "GitHub", URL: "https://github.com/RevoTale"},
-					{Label: "Twitter", URL: "https://twitter.com/RevoTale"},
-					{Label: "contact@revotale.com", URL: "mailto:contact@revotale.com"},
-				},
-			},
-			{
-				Class:  "footer-meta footer-meta-nav",
-				Kicker: "Navigation",
+				Variant:     FooterCardVariantNavigation,
+				Kicker:      "Navigation",
+				Title:       "Navigation picks",
+				Description: "Core exits from the homepage, including the heart route.",
 				Links: []FooterLink{
 					{Label: "Services", URL: "https://revotale.com/homelab"},
 					{Label: "Blog", URL: "https://revotale.com/blog"},
@@ -523,6 +514,19 @@ func defaultFooter(section NavSection) FooterModel {
 					{Label: "For you, sweetheart ❤️", URL: "https://revotale.com/love-rain"},
 				},
 			},
+		},
+		Map: FooterMapModel{
+			Kicker:      "Website Navigation Map",
+			Description: "Trace how the live RevoTale routes connect across notes, services, games, locales, and utility pages.",
+			Action:      cardLink("Open Website Navigation Map", "https://revotale.com/navigation-map"),
+			ActionLabel: "Inspect structure",
+		},
+		Summary: FooterSummary{
+			Title:      "Privacy",
+			TextBefore: "We care about your privacy. Analytics are powered by ",
+			LinkLabel:  "Open Source software",
+			LinkURL:    "https://github.com/RevoTale/lovely-eye",
+			TextAfter:  ".",
 		},
 		BottomLeft:  "© 2026 RevoTale. All rights reserved.",
 		BottomRight: "Real routes, real content, energized blue lab shell.",
@@ -559,6 +563,26 @@ func secondaryCardLink(label, url string) ActionLink {
 		URL:   url,
 		Class: "card-link secondary",
 	}
+}
+
+func noteLink(url string) ActionLink {
+	return cardLink("Open note", url)
+}
+
+func repoLink(url string) ActionLink {
+	return cardLink("Open repository", url)
+}
+
+func toolLink(url string) ActionLink {
+	return cardLink("Open tool", url)
+}
+
+func serviceLink(url string) ActionLink {
+	return cardLink("Open service", url)
+}
+
+func githubSourceLink(url string) ActionLink {
+	return secondaryCardLink("Open on GitHub", url)
 }
 
 func flagshipCard(kicker, title, url, imageURL, imageAlt, description string, links []ActionLink, chips []string) CardModel {
@@ -617,7 +641,7 @@ func noteImageCard(kicker, date, authorName, authorURL, title, url, imageURL, im
 		},
 		MetaRows: noteMeta(date, authorName, authorURL),
 		Links: []ActionLink{
-			cardLink("Open note", url),
+			noteLink(url),
 		},
 		Chips: chips,
 	}
@@ -636,7 +660,7 @@ func notePlaceholderCard(kicker, date, authorName, authorURL, title, url, excerp
 		},
 		MetaRows: noteMeta(date, authorName, authorURL),
 		Links: []ActionLink{
-			cardLink("Open note", url),
+			noteLink(url),
 		},
 		Chips: chips,
 	}

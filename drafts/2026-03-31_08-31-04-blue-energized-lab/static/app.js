@@ -201,7 +201,7 @@ const scrollMobileNavToActive = id => {
   }
 
   const activeMobileLink = mobileSwitch.querySelector(
-    `.mobile-link[data-link="${id}"]`,
+    `.nav-item-mobile[data-link="${id}"]`,
   );
 
   if (!activeMobileLink) return;
@@ -227,7 +227,7 @@ const scrollRailToActive = id => {
     return;
   }
 
-  const railLinks = Array.from(railNav.querySelectorAll(".rail-link"));
+  const railLinks = Array.from(railNav.querySelectorAll(".nav-item-rail"));
   const activeRailLink = railLinks.find(
     link => link.getAttribute("data-link") === id,
   );

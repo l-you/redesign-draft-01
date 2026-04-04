@@ -1,0 +1,96 @@
+package views
+
+templ FooterSection(footer FooterModel) {
+  @SectionShell(footerShell(footer)) {
+    <div class="footer-layout">
+      <div class="footer-lead">
+        @SectionHeader(footerHeader(footer))
+      </div>
+
+      @FooterReachCard(footer.Reach)
+
+      <div class="footer-directory">
+        for _, card := range footer.Directory {
+          @FooterListCard(card)
+        }
+        @FooterMapCard(footer.Map)
+      </div>
+
+      @FooterSummaryCard(footer.Summary)
+    </div>
+
+    <div class="bottom-strip">
+      <span>{ footer.BottomLeft }</span>
+      <span>{ footer.BottomRight }</span>
+    </div>
+  }
+}
+
+templ FooterCardHead(kicker, title, description string) {
+  <div class="footer-card-head">
+    <span class="footer-kicker">{ kicker }</span>
+    <h3>{ title }</h3>
+    <p>{ description }</p>
+  </div>
+}
+
+templ FooterListCard(card FooterListModel) {
+  <div class={ footerListCardClasses(card) }>
+    @FooterCardHead(card.Kicker, card.Title, card.Description)
+    <ul class={ footerLinkListClasses(card) }>
+      for _, link := range card.Links {
+        <li>@FooterListLink(link)</li>
+      }
+    </ul>
+  </div>
+}
+
+templ FooterReachCard(card FooterListModel) {
+  <div class={ footerListCardClasses(card) }>
+    @FooterCardHead(card.Kicker, card.Title, card.Description)
+    if len(card.Links) > 0 {
+      <div class="reach-socials">
+        for _, link := range card.Links[:len(card.Links)-1] {
+          @FooterSocialLink(link)
+        }
+      </div>
+      <a class="reach-mail surface-card" href={ card.Links[len(card.Links)-1].URL }>
+        <span class="reach-mail-label">{ card.MailLabel }</span>
+        <span>{ card.Links[len(card.Links)-1].Label }</span>
+      </a>
+    }
+  </div>
+}
+
+templ FooterSummaryCard(summary FooterSummary) {
+  <div class="footer-summary surface-card">
+    <strong>{ summary.Title }</strong>
+    <p>{ summary.TextBefore }<a href={ summary.LinkURL }>{ summary.LinkLabel }</a>{ summary.TextAfter }</p>
+  </div>
+}
+
+templ FooterMapCard(card FooterMapModel) {
+  <a class="footer-map surface-card" href={ card.Action.URL }>
+    <span class="footer-kicker">{ card.Kicker }</span>
+    <strong>{ card.Action.Label }</strong>
+    <p>{ card.Description }</p>
+    <span class="footer-map-arrow">{ card.ActionLabel }</span>
+  </a>
+}
+
+templ FooterListLink(link FooterLink) {
+  <a href={ link.URL }>{ link.Label }</a>
+}
+
+templ FooterSocialLink(link FooterLink) {
+  <a class="reach-link surface-card" href={ link.URL } aria-label={ link.Label } title={ link.Label }>
+    if link.Label == "GitHub" {
+      @GitHubIcon("reach-link-icon")
+    } else if link.Label == "Twitter" {
+      @TwitterIcon("reach-link-icon")
+    } else {
+      <span>{ link.Label }</span>
+    }
+    <span class="reach-link-label">{ link.Label }</span>
+  </a>
+}
