@@ -1233,6 +1233,19 @@ img {
   color: var(--primary-strong);
 }
 
+.footer-card .reach-link,
+.footer-card .reach-mail {
+  color: var(--ink);
+}
+
+.footer-card .reach-link:hover {
+  color: var(--accent);
+}
+
+.footer-card .reach-mail:hover {
+  color: var(--ink);
+}
+
 .footer-directory {
   grid-area: directory;
   display: grid;
