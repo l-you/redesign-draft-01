@@ -3,6 +3,12 @@ const sections = Array.from(document.querySelectorAll("[data-section]"));
 const status = document.getElementById("status-text");
 const mobileSectionIndex = document.getElementById("mobile-section-index");
 const mobileSectionTitle = document.getElementById("mobile-section-title");
+const mobileSectionInlineIndex = document.getElementById(
+  "mobile-section-inline-index",
+);
+const mobileSectionInlineTitle = document.getElementById(
+  "mobile-section-inline-title",
+);
 const mobileBar = document.querySelector(".mobile-bar");
 const mobileSwitch = document.querySelector(".mobile-switch");
 const railNav = document.querySelector(".rail-nav");
@@ -18,6 +24,7 @@ const scrollAnimations = new WeakMap();
 const MOBILE_NAV_SCROLL_DURATION = 140;
 const RAIL_NAV_SCROLL_DURATION = 160;
 const SECTION_JUMP_SCROLL_DURATION = 260;
+const MOBILE_BAR_CONDENSE_SCROLL_Y = 12;
 
 const stopScrollAnimation = target => {
   const frame = scrollAnimations.get(target);
@@ -122,11 +129,22 @@ const sectionMeta = new Map(
     section.getAttribute("id"),
     {
       index: section.getAttribute("data-section-index") ?? "",
+      number: section.getAttribute("data-section-number") ?? "",
       title: section.getAttribute("data-section-title") ?? "",
       status: section.getAttribute("data-section-status") ?? "",
     },
   ]),
 );
+
+const syncMobileBarState = () => {
+  if (!mobileBar) return;
+
+  mobileBar.classList.toggle(
+    "is-condensed",
+    window.matchMedia("(max-width: 1120px)").matches &&
+      window.scrollY > MOBILE_BAR_CONDENSE_SCROLL_Y,
+  );
+};
 
 const initCardCarousels = () => {
   if (typeof Swiper === "undefined") return;
@@ -307,6 +325,16 @@ const updateActiveSection = (
     if (mobileSectionTitle) {
       mobileSectionTitle.textContent = meta.title;
     }
+
+    if (mobileSectionInlineIndex) {
+      mobileSectionInlineIndex.textContent = meta.number
+        ? `${meta.number} /`
+        : "";
+    }
+
+    if (mobileSectionInlineTitle) {
+      mobileSectionInlineTitle.textContent = meta.title;
+    }
   }
 
   if (scrollMobileNav) {
@@ -398,6 +426,7 @@ let ticking = false;
 
 const syncSectionState = () => {
   ticking = false;
+  syncMobileBarState();
   updateActiveSection(getCurrentSectionId());
 };
 

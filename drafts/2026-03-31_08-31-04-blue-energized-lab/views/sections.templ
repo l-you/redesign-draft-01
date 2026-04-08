@@ -6,6 +6,7 @@ templ SectionShell(shell SectionShellModel) {
     id={ shell.Section.ID }
     data-section
     data-section-index={ shell.Section.Index }
+    data-section-number={ sectionNumber(shell.Section) }
     data-section-title={ sectionTitle(shell.Section) }
     data-section-status={ shell.Section.Status }
   >

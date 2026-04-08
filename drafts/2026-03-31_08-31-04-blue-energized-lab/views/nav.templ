@@ -12,8 +12,14 @@ templ MobileBar(model PageModel) {
           </div>
         </div>
         <div class="mobile-current">
-          <small class="mono" id="mobile-section-index">{ firstNavSection(model.NavSections).Index }</small>
-          <strong id="mobile-section-title">{ sectionTitle(firstNavSection(model.NavSections)) }</strong>
+          <div class="mobile-current-stack">
+            <small class="mono" id="mobile-section-index">{ firstNavSection(model.NavSections).Index }</small>
+            <strong id="mobile-section-title">{ sectionTitle(firstNavSection(model.NavSections)) }</strong>
+          </div>
+          <div class="mobile-current-inline" aria-hidden="true">
+            <small class="mono" id="mobile-section-inline-index">{ sectionNumber(firstNavSection(model.NavSections)) + " /" }</small>
+            <strong id="mobile-section-inline-title">{ sectionTitle(firstNavSection(model.NavSections)) }</strong>
+          </div>
         </div>
       </div>
       <nav class="mobile-switch surface-inset" aria-label="Mobile section navigation">

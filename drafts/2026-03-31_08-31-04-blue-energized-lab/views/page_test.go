@@ -36,6 +36,8 @@ func TestPageRenderSmoke(t *testing.T) {
 		`id="status-text"`,
 		`id="mobile-section-index"`,
 		`id="mobile-section-title"`,
+		`id="mobile-section-inline-index"`,
+		`id="mobile-section-inline-title"`,
 		`href="/static/swiper-bundle.min.css"`,
 		`src="/static/swiper-bundle.min.js" defer`,
 		`class="nav-item nav-item-rail rail-link active" href="#dock" data-link="dock"`,
@@ -51,6 +53,7 @@ func TestPageRenderSmoke(t *testing.T) {
 		`data-carousel-next`,
 		`data-carousel-scrollbar`,
 		`data-section-index="03 / Section"`,
+		`data-section-number="03"`,
 		`data-section-title="Open Source"`,
 		`data-section-status="Utilities active. Practical browser tools are in view."`,
 	}

@@ -1699,7 +1699,8 @@ img {
     top: 0;
     z-index: 4;
     display: block;
-     padding: 0.45rem 1rem 0;
+    padding: 0.45rem 1rem 0;
+    transition: padding-top 180ms ease;
     --mobile-switch-bg:
       linear-gradient(180deg, rgba(var(--ink-rgb), 0.08), rgba(var(--ink-rgb), 0.03) 48%, rgba(var(--white-rgb), 0.05) 100%),
       rgba(var(--primary-rgb), 0.012);
@@ -1738,8 +1739,8 @@ img {
     --mobile-link-node-active-core: var(--accent);
   }
 
-.mobile-bar-inner {
-    width: min(calc(100vw - 2rem), var(--page-width));
+  .mobile-bar-inner {
+    width: 100%;
     margin: 0 auto;
     padding: 0.68rem 0.82rem;
     border-radius: var(--radius-lg);
@@ -1757,6 +1758,11 @@ img {
       0 4px 10px rgba(var(--white-rgb), 0.22);
     backdrop-filter: blur(24px) saturate(150%);
     -webkit-backdrop-filter: blur(24px) saturate(150%);
+    transition:
+      padding 180ms ease,
+      border-radius 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
   }
 
   .mobile-bar-inner::before,
@@ -1793,12 +1799,16 @@ img {
     align-items: center;
     justify-content: space-between;
     gap: 0.7rem;
+    min-width: 0;
   }
 
   .mobile-brand-block {
     display: flex;
+    flex: 1 1 auto;
     align-items: center;
     gap: 0.55rem;
+    min-width: 0;
+    transition: gap 180ms ease;
   }
 
   .mobile-brand-orb {
@@ -1853,17 +1863,36 @@ img {
     font-family: var(--font-display);
     font-size: 1.15rem;
     line-height: 1;
+    transition: font-size 180ms ease;
   }
 
   .mobile-caption {
     display: block;
+    max-height: 1.4rem;
     margin-top: 0.12rem;
     line-height: 1.1;
     color: var(--ink-faint);
+    overflow: hidden;
+    transition:
+      margin-top 180ms ease,
+      max-height 180ms ease,
+      opacity 180ms ease;
   }
 
   .mobile-current {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.08rem;
+    min-width: 0;
     text-align: right;
+  }
+
+  .mobile-current-stack {
+    display: grid;
+    gap: 0.08rem;
+    justify-items: end;
   }
 
   .mobile-current .mono {
@@ -1878,11 +1907,33 @@ img {
     line-height: 1;
   }
 
+  .mobile-current-inline {
+    display: none;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.42rem;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .mobile-current-inline .mono {
+    line-height: 1;
+  }
+
+  .mobile-current-inline strong {
+    max-width: min(42vw, 10rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.98rem;
+  }
+
   .mobile-switch {
     display: flex;
     gap: 0.42rem;
     overflow-x: auto;
+    overflow-y: hidden;
     margin-top: 0.56rem;
+    max-height: 4rem;
     padding: 0.22rem 0.34rem 0.24rem;
     border-radius: 1.05rem;
     background: var(--mobile-switch-bg);
@@ -1890,10 +1941,82 @@ img {
     box-shadow: var(--mobile-switch-shadow);
     scroll-padding-inline: 0.34rem;
     scrollbar-width: none;
+    transition:
+      margin-top 180ms ease,
+      max-height 180ms ease,
+      opacity 180ms ease,
+      padding 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
   }
 
   .mobile-switch::-webkit-scrollbar {
     display: none;
+  }
+
+  .mobile-bar.is-condensed {
+    padding-top: 0;
+  }
+
+  .mobile-bar.is-condensed .mobile-bar-inner {
+    padding: 0.52rem 0.82rem 0.44rem;
+    border-top-color: transparent;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  .mobile-bar.is-condensed .mobile-bar-inner::after {
+    border-top-color: transparent;
+  }
+
+  .mobile-bar.is-condensed .mobile-brand-block {
+    gap: 0.42rem;
+  }
+
+  .mobile-bar.is-condensed .mobile-brand-orb {
+    width: 0.62rem;
+    height: 0.62rem;
+  }
+
+  .mobile-bar.is-condensed .mobile-brand {
+    font-size: 1.02rem;
+  }
+
+  .mobile-bar.is-condensed .mobile-caption {
+    margin-top: 0;
+    max-height: 0;
+    opacity: 0;
+  }
+
+  .mobile-bar.is-condensed .mobile-current-stack {
+    display: none;
+  }
+
+  .mobile-bar.is-condensed .mobile-current-inline {
+    display: inline-flex;
+  }
+
+  .mobile-bar.is-condensed .mobile-switch {
+    gap: 0.28rem;
+    margin-top: 0.28rem;
+    max-height: 3rem;
+    opacity: 1;
+    padding: 0.12rem 0.2rem 0.14rem;
+    border-radius: 0.88rem;
+    scroll-padding-inline: 0.2rem;
+  }
+
+  .mobile-bar.is-condensed .mobile-link {
+    gap: 0.42rem;
+    min-height: 1.9rem;
+    padding: 0.34rem 0.68rem 0.34rem 0.62rem;
+    font-size: 0.83rem;
+    border-radius: 0.74rem;
+  }
+
+  .mobile-bar.is-condensed .mobile-link-node {
+    width: 0.68rem;
+    height: 0.38rem;
   }
 
   .mobile-link {
