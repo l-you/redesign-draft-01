@@ -2442,6 +2442,28 @@ img {
       0 6px 14px rgba(0, 0, 0, 0.14);
   }
 
+  .footer-summary a,
+  .footer-card a,
+  .bottom-strip a,
+  .footer-map {
+    color: var(--ink);
+  }
+
+  .card-copy h3 a:hover,
+  .card-copy h3 a:focus-visible,
+  .note-meta a:hover,
+  .note-meta a:focus-visible,
+  .footer-summary a:hover,
+  .footer-summary a:focus-visible,
+  .footer-card a:hover,
+  .footer-card a:focus-visible,
+  .bottom-strip a:hover,
+  .bottom-strip a:focus-visible,
+  .footer-map:hover,
+  .footer-map:focus-visible {
+    color: var(--accent-strong);
+  }
+
   .mobile-link.active::before {
     opacity: 0.72;
   }
