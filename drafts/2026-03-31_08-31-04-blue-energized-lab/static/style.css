@@ -2274,47 +2274,50 @@ img {
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --ink-rgb: 232, 239, 245;
-    --primary-rgb: 99, 169, 224;
-    --secondary-rgb: 28, 42, 54;
-    --cta-rgb: 93, 107, 119;
-    --accent-rgb: 99, 169, 224;
-    --bg: #0d1419;
-    --bg-soft: #131c23;
-    --panel: rgba(17, 24, 31, 0.9);
-    --panel-strong: rgba(20, 28, 35, 0.94);
-    --panel-muted: rgba(24, 34, 43, 0.92);
+    --ink-rgb: 241, 246, 251;
+    --primary-rgb: 10, 132, 255;
+    --secondary-rgb: 28, 33, 40;
+    --cta-rgb: 92, 103, 118;
+    --accent-rgb: 100, 210, 255;
+    --bg: #030507;
+    --bg-soft: #0a0d12;
+    --panel: rgba(18, 21, 26, 0.82);
+    --panel-strong: rgba(14, 17, 22, 0.9);
+    --panel-muted: rgba(24, 28, 34, 0.84);
     --panel-edge: rgba(255, 255, 255, 0.08);
-    --ink: #ebf4fc;
-    --ink-soft: #acbcc8;
-    --ink-faint: #8193a0;
-    --line: rgba(255, 255, 255, 0.08);
+    --ink: #f1f6fb;
+    --ink-soft: #b3becb;
+    --ink-faint: #8793a1;
+    --line: rgba(255, 255, 255, 0.09);
     --line-strong: rgba(var(--primary-rgb), 0.22);
-    --primary: #63a9e0;
-    --primary-strong: #88c1ee;
-    --primary-soft: rgba(var(--primary-rgb), 0.14);
-    --secondary: #243746;
-    --secondary-soft: rgba(var(--secondary-rgb), 0.18);
-    --cta: #5d6b77;
-    --cta-strong: #6b7a87;
-    --cta-text: #f5f8fb;
-    --accent: #63a9e0;
+    --primary: #0a84ff;
+    --primary-strong: #6eb8ff;
+    --primary-soft: rgba(var(--primary-rgb), 0.16);
+    --secondary: #1c2128;
+    --secondary-soft: rgba(var(--secondary-rgb), 0.24);
+    --cta: #505c6c;
+    --cta-strong: #697687;
+    --cta-text: #f7fafd;
+    --accent: #64d2ff;
     --accent-soft: rgba(var(--accent-rgb), 0.12);
-    --accent-strong: #88c1ee;
-    --info: #6fbaec;
-    --success: #41a96e;
-    --warning: #d2a041;
-    --error: #d86a75;
-    --shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
-    --shadow-soft: 0 12px 24px rgba(0, 0, 0, 0.2);
+    --accent-strong: #c3f0ff;
+    --info: #64d2ff;
+    --success: #54ad7d;
+    --warning: #d7a44d;
+    --error: #db727f;
+    --shadow: 0 30px 64px rgba(0, 0, 0, 0.48);
+    --shadow-soft: 0 18px 36px rgba(0, 0, 0, 0.34);
   }
 
   body {
-    background: linear-gradient(180deg, #0b1116 0%, var(--bg) 48%, var(--bg-soft) 100%);
+    background:
+      radial-gradient(circle at 18% -4%, rgba(var(--primary-rgb), 0.08), transparent 20rem),
+      radial-gradient(circle at 82% 8%, rgba(var(--accent-rgb), 0.05), transparent 18rem),
+      linear-gradient(180deg, #010203 0%, var(--bg) 48%, var(--bg-soft) 100%);
   }
 
   body::before {
-    opacity: 0.12;
+    opacity: 0.04;
   }
 
   .surface-panel,
@@ -2326,29 +2329,32 @@ img {
   .board-shell,
   .footer-zone,
   .mobile-bar-inner {
-    background: rgba(17, 24, 31, 0.9);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(var(--primary-rgb), 0.012)),
+      rgba(18, 21, 26, 0.82);
     border-color: rgba(255, 255, 255, 0.08);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.03),
-      0 12px 24px rgba(0, 0, 0, 0.22);
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.26),
+      0 18px 34px rgba(0, 0, 0, 0.28);
   }
 
   .mobile-bar-inner {
     background:
-      linear-gradient(180deg, rgba(25, 34, 41, 0.72), rgba(16, 23, 30, 0.62)),
-      rgba(17, 24, 31, 0.3);
-    border-color: rgba(255, 255, 255, 0.1);
+      linear-gradient(180deg, rgba(33, 39, 47, 0.92), rgba(15, 19, 25, 0.9)),
+      rgba(12, 15, 19, 0.8);
+    border-color: rgba(255, 255, 255, 0.09);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.02),
-      0 14px 26px rgba(0, 0, 0, 0.26);
+      inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+      0 18px 34px rgba(0, 0, 0, 0.34);
   }
 
   .mobile-bar-inner::before {
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 42%, rgba(255, 255, 255, 0) 100%),
-      radial-gradient(circle at 100% 10%, rgba(var(--primary-rgb), 0.12), transparent 30%);
-    opacity: 0.8;
+      linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0) 100%),
+      radial-gradient(circle at 100% 8%, rgba(var(--primary-rgb), 0.1), transparent 32%);
+    opacity: 0.72;
   }
 
   .mobile-bar-inner::after {
@@ -2357,40 +2363,40 @@ img {
 
   .mobile-bar {
     --mobile-switch-bg:
-      linear-gradient(180deg, rgba(4, 8, 11, 0.5), rgba(7, 11, 15, 0.26) 54%, rgba(255, 255, 255, 0.012) 100%),
-      rgba(var(--primary-rgb), 0.01);
-    --mobile-switch-border: rgba(255, 255, 255, 0.045);
+      linear-gradient(180deg, rgba(7, 9, 12, 0.9), rgba(18, 22, 28, 0.72)),
+      rgba(255, 255, 255, 0.01);
+    --mobile-switch-border: rgba(255, 255, 255, 0.06);
     --mobile-switch-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.02),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.26),
-      inset 0 0.5rem 0.7rem rgba(0, 0, 0, 0.14);
-    --mobile-link-bg:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.016)),
-      rgba(20, 29, 36, 0.6);
-    --mobile-link-border: rgba(255, 255, 255, 0.075);
-    --mobile-link-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.04),
-      0 6px 14px rgba(0, 0, 0, 0.13);
-    --mobile-link-gloss-opacity: 0.08;
-    --mobile-link-active-bg:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(var(--primary-rgb), 0.045)),
-      rgba(25, 37, 46, 0.82);
-    --mobile-link-active-border: rgba(var(--primary-rgb), 0.24);
-    --mobile-link-active-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.055),
-      0 8px 16px rgba(0, 0, 0, 0.18);
-    --mobile-link-node-bg: rgba(255, 255, 255, 0.045);
-    --mobile-link-node-border: rgba(255, 255, 255, 0.085);
-    --mobile-link-node-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.03),
-      inset 0 0 0 1px rgba(var(--primary-rgb), 0.05);
-    --mobile-link-node-core: rgba(255, 255, 255, 0.26);
-    --mobile-link-node-active-bg: rgba(255, 255, 255, 0.08);
-    --mobile-link-node-active-border: rgba(var(--primary-rgb), 0.4);
+      inset 0 -1px 0 rgba(0, 0, 0, 0.32),
+      inset 0 0.45rem 0.7rem rgba(0, 0, 0, 0.14);
+    --mobile-link-bg:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.038), rgba(255, 255, 255, 0.014)),
+      rgba(24, 28, 35, 0.72);
+    --mobile-link-border: rgba(255, 255, 255, 0.06);
+    --mobile-link-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.032),
+      0 6px 14px rgba(0, 0, 0, 0.16);
+    --mobile-link-gloss-opacity: 0.05;
+    --mobile-link-active-bg:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(var(--primary-rgb), 0.04)),
+      rgba(28, 34, 42, 0.84);
+    --mobile-link-active-border: rgba(var(--primary-rgb), 0.26);
+    --mobile-link-active-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 8px 16px rgba(0, 0, 0, 0.18);
+    --mobile-link-node-bg: rgba(255, 255, 255, 0.03);
+    --mobile-link-node-border: rgba(255, 255, 255, 0.06);
+    --mobile-link-node-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.022),
+      inset 0 0 0 1px rgba(var(--primary-rgb), 0.035);
+    --mobile-link-node-core: rgba(255, 255, 255, 0.24);
+    --mobile-link-node-active-bg: rgba(255, 255, 255, 0.07);
+    --mobile-link-node-active-border: rgba(var(--primary-rgb), 0.32);
     --mobile-link-node-active-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.05),
-      0 0 0 3px rgba(var(--primary-rgb), 0.1),
-      0 0 14px rgba(var(--primary-rgb), 0.2);
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 0 0 3px rgba(var(--primary-rgb), 0.08),
+      0 0 14px rgba(var(--primary-rgb), 0.15);
     --mobile-link-node-active-core: var(--accent-strong);
   }
 
@@ -2405,69 +2411,63 @@ img {
   .footer-card,
   .footer-summary,
   .footer-map {
-    background: rgba(23, 32, 40, 0.92);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(var(--primary-rgb), 0.008)),
+      rgba(24, 28, 34, 0.84);
     border-color: rgba(255, 255, 255, 0.08);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.025),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.18),
-      0 10px 18px rgba(0, 0, 0, 0.16);
+      inset 0 1px 0 rgba(255, 255, 255, 0.032),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+      0 14px 28px rgba(0, 0, 0, 0.2);
   }
 
   .surface-inset {
-    background: rgba(23, 32, 40, 0.82);
-    border-color: rgba(255, 255, 255, 0.08);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(var(--primary-rgb), 0.008)),
+      rgba(14, 17, 22, 0.86);
+    border-color: rgba(255, 255, 255, 0.07);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.03),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+      inset 0 1px 0 rgba(255, 255, 255, 0.02),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.28);
   }
 
   .surface-panel-shell::before,
-.hero-main::before,
-.board-shell::before,
-.footer-zone::before {
-    background: linear-gradient(180deg, rgba(var(--white-rgb), 0.03), transparent 32%);
+  .hero-main::before,
+  .board-shell::before,
+  .footer-zone::before {
+    background:
+      linear-gradient(180deg, rgba(var(--white-rgb), 0.03), transparent 34%),
+      radial-gradient(circle at 100% 0, rgba(var(--primary-rgb), 0.035), transparent 42%);
   }
 
   .section-tag {
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(var(--primary-rgb), 0.04)),
-      rgba(var(--primary-rgb), 0.025);
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(var(--primary-rgb), 0.018)),
+      rgba(255, 255, 255, 0.018);
     border-color: transparent;
     box-shadow:
-      inset 0 0 0 1px rgba(var(--primary-rgb), 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.035);
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.03);
     color: var(--ink);
   }
 
   .chip {
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(var(--primary-rgb), 0.03)),
-      rgba(255, 255, 255, 0.03);
+      linear-gradient(180deg, rgba(255, 255, 255, 0.022), rgba(var(--primary-rgb), 0.018)),
+      rgba(255, 255, 255, 0.016);
     border-color: transparent;
     box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-      inset 0 1px 0 rgba(255, 255, 255, 0.025);
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.018);
     color: var(--ink-faint);
   }
 
-  .card-link.secondary {
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.018)),
-      rgba(255, 255, 255, 0.02);
-    border-color: transparent;
-    color: var(--ink);
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.1),
-      inset 0 1px 0 rgba(255, 255, 255, 0.03),
-      0 6px 14px rgba(0, 0, 0, 0.12);
-  }
-
   .footer-link-flag-wrap {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.08);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.05),
-      0 6px 14px rgba(0, 0, 0, 0.14);
+      inset 0 1px 0 rgba(255, 255, 255, 0.045),
+      0 6px 14px rgba(0, 0, 0, 0.16);
   }
 
   .footer-summary a,
@@ -2493,91 +2493,100 @@ img {
   }
 
   .mobile-link.active::before {
-    opacity: 0.72;
+    opacity: 0.68;
   }
 
   .btn-ghost,
   .card-link.secondary {
-    background: rgba(255, 255, 255, 0.03);
-    border-color: rgba(255, 255, 255, 0.1);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.032), rgba(255, 255, 255, 0.012)),
+      rgba(25, 29, 36, 0.78);
+    border-color: transparent;
     color: var(--ink);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.035),
-      0 6px 14px rgba(0, 0, 0, 0.12);
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.024),
+      0 8px 16px rgba(0, 0, 0, 0.14);
   }
 
   .btn {
-    background: var(--cta);
+    background: linear-gradient(180deg, rgba(99, 111, 126, 0.94), rgba(71, 80, 92, 0.98));
     color: var(--cta-text);
-    border-color: rgba(var(--cta-rgb), 0.2);
+    border-color: rgba(255, 255, 255, 0.08);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 10px 20px rgba(0, 0, 0, 0.18);
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 12px 22px rgba(0, 0, 0, 0.22);
   }
 
   .hero-note-panel {
     border-color: transparent;
     background:
-      linear-gradient(180deg, rgba(var(--white-rgb), 0.025), rgba(var(--primary-rgb), 0.045)),
-      rgba(24, 32, 40, 0.72);
+      linear-gradient(180deg, rgba(var(--white-rgb), 0.028), rgba(var(--primary-rgb), 0.018)),
+      rgba(17, 21, 26, 0.82);
     box-shadow:
-      inset 0 0 0 1px rgba(var(--ink-rgb), 0.12),
-      inset 0 1px 0 rgba(var(--white-rgb), 0.035),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      inset 0 1px 0 rgba(var(--white-rgb), 0.03),
       inset 0 -1px 0 rgba(0, 0, 0, 0.18);
   }
 
   .card-link:not(.secondary) {
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(var(--primary-rgb), 0.08)),
-      rgba(var(--primary-rgb), 0.08);
+      linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(var(--primary-rgb), 0.05)),
+      rgba(28, 34, 42, 0.88);
     border-color: transparent;
     color: var(--ink);
     box-shadow:
-      inset 0 0 0 1px rgba(var(--primary-rgb), 0.22),
-      inset 0 1px 0 rgba(255, 255, 255, 0.045),
-      0 6px 14px rgba(0, 0, 0, 0.13);
+      inset 0 0 0 1px rgba(var(--primary-rgb), 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 10px 18px rgba(0, 0, 0, 0.16);
   }
 
   .card-link:not(.secondary):hover {
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(var(--primary-rgb), 0.1)),
-      rgba(var(--primary-rgb), 0.1);
+      linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(var(--primary-rgb), 0.06)),
+      rgba(32, 38, 46, 0.9);
     border-color: transparent;
     box-shadow:
-      inset 0 0 0 1px rgba(var(--primary-rgb), 0.26),
-      inset 0 1px 0 rgba(255, 255, 255, 0.055),
-      0 10px 18px rgba(0, 0, 0, 0.14);
+      inset 0 0 0 1px rgba(var(--primary-rgb), 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.045),
+      0 12px 20px rgba(0, 0, 0, 0.18);
   }
 
   .carousel-scrollbar {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.05);
   }
 
   .carousel-scrollbar .swiper-scrollbar-drag {
-    background: linear-gradient(90deg, rgba(var(--primary-rgb), 0.58), rgba(var(--primary-rgb), 0.28));
+    background: linear-gradient(90deg, rgba(var(--primary-rgb), 0.62), rgba(var(--accent-rgb), 0.28));
   }
 
   .carousel-nav {
-    background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(255, 255, 255, 0.1);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(var(--primary-rgb), 0.018)),
+      rgba(24, 28, 35, 0.8);
+    border-color: rgba(255, 255, 255, 0.08);
     color: var(--ink);
-    box-shadow: none;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.03),
+      0 12px 20px rgba(0, 0, 0, 0.18);
   }
 
   .carousel-nav::before {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(var(--primary-rgb), 0.06));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.032), rgba(var(--primary-rgb), 0.03));
   }
 
   .carousel-nav:hover {
     border-color: rgba(var(--primary-rgb), 0.16);
-    background: rgba(var(--primary-rgb), 0.08);
-    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.16);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(var(--primary-rgb), 0.035)),
+      rgba(28, 34, 42, 0.84);
+    box-shadow: 0 14px 22px rgba(0, 0, 0, 0.2);
   }
 
   .carousel-nav:focus-visible {
     box-shadow:
       0 0 0 4px rgba(var(--primary-rgb), 0.12),
-      0 10px 18px rgba(0, 0, 0, 0.16);
+      0 12px 20px rgba(0, 0, 0, 0.18);
   }
 
   .card-media {
@@ -2586,56 +2595,57 @@ img {
 
   .hero-lens {
     background:
-      radial-gradient(circle at center, rgba(var(--primary-rgb), 0.1) 0 10%, rgba(255, 255, 255, 0.02) 11% 34%, transparent 35%),
-      rgba(22, 31, 39, 0.94);
-    border-color: rgba(255, 255, 255, 0.08);
+      radial-gradient(circle at center, rgba(var(--primary-rgb), 0.11) 0 10%, rgba(255, 255, 255, 0.016) 11% 34%, transparent 35%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.015), rgba(var(--primary-rgb), 0.015)),
+      rgba(12, 16, 21, 0.94);
+    border-color: rgba(255, 255, 255, 0.07);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.03),
-      0 12px 22px rgba(0, 0, 0, 0.18);
+      inset 0 1px 0 rgba(255, 255, 255, 0.026),
+      0 16px 26px rgba(0, 0, 0, 0.22);
   }
 
   .brand-eye,
   .status-eye,
   .hero-lens-core {
     box-shadow:
-      0 0 0 0.25rem rgba(var(--primary-rgb), 0.1),
-      0 0 12px rgba(var(--primary-rgb), 0.14);
+      0 0 0 0.25rem rgba(var(--primary-rgb), 0.08),
+      0 0 12px rgba(var(--primary-rgb), 0.18);
   }
 
   .rail-link:hover,
   .rail-link.active {
     border-color: rgba(var(--primary-rgb), 0.16);
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(var(--primary-rgb), 0.08)),
-      rgba(var(--primary-rgb), 0.08);
+      linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(var(--primary-rgb), 0.04)),
+      rgba(28, 34, 41, 0.84);
   }
 
   .btn-ghost:hover,
   .card-link.secondary:hover {
     border-color: transparent;
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.03)),
-      rgba(255, 255, 255, 0.03);
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(var(--primary-rgb), 0.022)),
+      rgba(29, 35, 42, 0.8);
     box-shadow:
-      inset 0 0 0 1px rgba(var(--primary-rgb), 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.04),
-      0 10px 18px rgba(0, 0, 0, 0.14);
+      inset 0 0 0 1px rgba(var(--primary-rgb), 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.03),
+      0 10px 18px rgba(0, 0, 0, 0.16);
   }
 
   .mobile-brand-orb,
   .node {
-    border-color: rgba(var(--primary-rgb), 0.2);
-    background: rgba(255, 255, 255, 0.05);
-    box-shadow: inset 0 0 0 0.2rem rgba(var(--primary-rgb), 0.12);
+    border-color: rgba(var(--primary-rgb), 0.18);
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow: inset 0 0 0 0.2rem rgba(var(--primary-rgb), 0.08);
   }
 
   .s1,
   .s2 {
-    background: radial-gradient(circle, rgba(var(--primary-rgb), 0.08), transparent 64%);
+    background: radial-gradient(circle, rgba(var(--primary-rgb), 0.06), transparent 64%);
   }
 
   .s5 {
-    box-shadow: 0 0 0 0.5rem rgba(var(--primary-rgb), 0.04);
+    box-shadow: 0 0 0 0.45rem rgba(var(--primary-rgb), 0.035);
   }
 }
 
