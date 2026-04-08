@@ -53,11 +53,11 @@ templ FooterReachCard(card FooterListModel) {
         for _, link := range card.Links[:len(card.Links)-1] {
           @FooterSocialLink(link)
         }
+        <a class="reach-mail surface-card" href={ card.Links[len(card.Links)-1].URL }>
+          <span class="reach-mail-label">{ card.MailLabel }</span>
+          <span>{ card.Links[len(card.Links)-1].Label }</span>
+        </a>
       </div>
-      <a class="reach-mail surface-card" href={ card.Links[len(card.Links)-1].URL }>
-        <span class="reach-mail-label">{ card.MailLabel }</span>
-        <span>{ card.Links[len(card.Links)-1].Label }</span>
-      </a>
     }
   </div>
 }

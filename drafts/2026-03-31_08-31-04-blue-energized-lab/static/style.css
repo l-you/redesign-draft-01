@@ -1475,9 +1475,11 @@ img {
 .reach-mail {
   display: inline-grid;
   gap: 0.25rem;
-  align-content: start;
+  align-content: center;
   justify-items: start;
+  max-width: 100%;
   width: fit-content;
+  min-height: 3.55rem;
   padding: 0.95rem 1rem;
   border-radius: 1rem;
   border: 1px solid rgba(var(--ink-rgb), 0.07);
