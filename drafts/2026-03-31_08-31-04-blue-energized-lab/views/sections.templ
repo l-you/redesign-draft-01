@@ -54,6 +54,7 @@ templ HeroSection(hero HeroModel) {
     <article class="hero-main surface-panel surface-panel-shell reveal">
       @SectionHeader(heroHeader(hero))
       <div class="hero-note-panel surface-inset">
+        <span class="hero-note-label">Structure note</span>
         <p class="hero-note">{ hero.Note }</p>
       </div>
       @ActionLinksContainer("action-row", hero.Actions)
