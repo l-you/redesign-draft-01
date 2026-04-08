@@ -174,8 +174,9 @@ type FooterMapModel struct {
 }
 
 type FooterLink struct {
-	Label string
-	URL   string
+	Label    string
+	URL      string
+	FlagCode string
 }
 
 func firstNavSection(sections []NavSection) NavSection {
@@ -320,6 +321,10 @@ func footerLinkListClasses(card FooterListModel) string {
 		boolClass(card.Variant == FooterCardVariantLanguages, "footer-link-list-columns"),
 		boolClass(card.Variant == FooterCardVariantNavigation, "footer-link-list-nav"),
 	)
+}
+
+func footerFlagIconURL(code string) string {
+	return "/static/flags/4x3/" + strings.ToLower(code) + ".svg"
 }
 
 func cardClasses(card CardModel) string {

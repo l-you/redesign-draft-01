@@ -1,3 +1,3 @@
-Blue-energized RevoTale lab homepage with sticky section navigation, Swiper-powered board carousels, live-site content structure, and light/dark lab themes.
+Blue-energized RevoTale lab homepage with sticky section navigation, a mobile top bar that docks flush on scroll, drops its top border, hides the extra caption, and compacts the current section into an inline `00 / Dock` readout, visible footer locale flags sourced from lipis/flag-icons, Swiper-powered board carousels, live-site content structure, and light/dark lab themes.
 
 Design rule: structural and secondary elements should stay squarer, while elements in the user's primary action path should stay rounder to keep affordance clear.

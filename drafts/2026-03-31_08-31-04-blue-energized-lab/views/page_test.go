@@ -38,6 +38,8 @@ func TestPageRenderSmoke(t *testing.T) {
 		`id="mobile-section-title"`,
 		`id="mobile-section-inline-index"`,
 		`id="mobile-section-inline-title"`,
+		`/static/flags/4x3/gb.svg`,
+		`/static/flags/4x3/jp.svg`,
 		`href="/static/swiper-bundle.min.css"`,
 		`src="/static/swiper-bundle.min.js" defer`,
 		`class="nav-item nav-item-rail rail-link active" href="#dock" data-link="dock"`,

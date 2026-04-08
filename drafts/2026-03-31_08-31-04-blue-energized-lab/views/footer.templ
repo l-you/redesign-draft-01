@@ -79,7 +79,14 @@ templ FooterMapCard(card FooterMapModel) {
 }
 
 templ FooterListLink(link FooterLink) {
-  <a href={ link.URL }>{ link.Label }</a>
+  <a class={ joinClasses("footer-list-link", boolClass(link.FlagCode != "", "footer-list-link-language")) } href={ link.URL }>
+    if link.FlagCode != "" {
+      <span class="footer-link-flag-wrap" aria-hidden="true">
+        <img class="footer-link-flag" src={ footerFlagIconURL(link.FlagCode) } alt="" loading="lazy" decoding="async" />
+      </span>
+    }
+    <span class="footer-link-text">{ link.Label }</span>
+  </a>
 }
 
 templ FooterSocialLink(link FooterLink) {
