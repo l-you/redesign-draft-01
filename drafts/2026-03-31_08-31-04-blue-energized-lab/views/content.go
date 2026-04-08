@@ -138,7 +138,7 @@ func defaultGamesBoard(section NavSection) BoardSectionModel {
 			button("Play Battleship by Link", "https://sea-battle.revotale.com"),
 		},
 		Cards: []CardModel{
-			flagshipCard(
+			imageCard(
 				"Current game",
 				"Battleship by Link",
 				"https://sea-battle.revotale.com",
@@ -149,7 +149,9 @@ func defaultGamesBoard(section NavSection) BoardSectionModel {
 					cardLink("Open game", "https://sea-battle.revotale.com"),
 					secondaryCardLink("Browser games page", "https://revotale.com/browser-games"),
 				},
-				[]string{"invite by link", "no app download", "browser multiplayer"},
+				"invite by link",
+				"no app download",
+				"browser multiplayer",
 			),
 		},
 		RevealClass: "reveal",
@@ -583,21 +585,6 @@ func serviceLink(url string) ActionLink {
 
 func githubSourceLink(url string) ActionLink {
 	return secondaryCardLink("Open on GitHub", url)
-}
-
-func flagshipCard(kicker, title, url, imageURL, imageAlt, description string, links []ActionLink, chips []string) CardModel {
-	return CardModel{
-		Variant:          "flagship",
-		SpanAll:          true,
-		Kicker:           kicker,
-		Title:            title,
-		PrimaryURL:       url,
-		Description:      description,
-		Media:            &CardMedia{Class: "is-prominent", Title: title, ImageURL: imageURL, ImageAlt: imageAlt},
-		Links:            links,
-		Chips:            chips,
-		DescriptionClass: "",
-	}
 }
 
 func imageCard(kicker, title, url, imageURL, imageAlt, description string, links []ActionLink, chips ...string) CardModel {

@@ -88,9 +88,6 @@ type BoardSectionModel struct {
 }
 
 type CardModel struct {
-	Variant          string
-	SpanAll          bool
-	Wide             bool
 	Kicker           string
 	Title            string
 	PrimaryURL       string
@@ -328,23 +325,11 @@ func footerFlagIconURL(code string) string {
 }
 
 func cardClasses(card CardModel) string {
-	return joinClasses(
-		"card",
-		"surface-card",
-		boolClass(card.SpanAll, "span-all"),
-		boolClass(card.Wide, "wide"),
-		boolClass(card.Variant == "flagship", "is-flagship"),
-	)
+	return joinClasses("card", "surface-card")
 }
 
 func cardSlideClasses(card CardModel) string {
-	return joinClasses(
-		"swiper-slide",
-		"card-slide",
-		boolClass(card.SpanAll, "span-all"),
-		boolClass(card.Wide, "wide"),
-		boolClass(card.Variant == "flagship", "is-flagship"),
-	)
+	return joinClasses("swiper-slide", "card-slide")
 }
 
 func cardMediaClasses(media *CardMedia) string {
