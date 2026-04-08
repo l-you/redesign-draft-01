@@ -43,6 +43,7 @@
   --page-width: 92rem;
   --rail-width: 18rem;
   --sticky-gap: 1.5rem;
+  --desktop-column-top-gap: var(--sticky-gap);
   --desktop-sticky-offset: 6rem;
   --mobile-sticky-offset: 8.5rem;
   --font-body: "Aptos", "Segoe UI", "Trebuchet MS", sans-serif;
@@ -222,7 +223,7 @@ img {
   top: 0;
   align-self: start;
   height: 100vh;
-  padding: var(--sticky-gap) 0;
+  padding: var(--desktop-column-top-gap) 0;
 }
 
 .rail-sticky {
@@ -506,7 +507,7 @@ img {
 }
 
 .content {
-  padding-top: var(--sticky-gap);
+  padding-top: var(--desktop-column-top-gap);
 }
 
 .hero {
@@ -1526,6 +1527,10 @@ img {
 }
 
 @media (max-height: 920px) and (min-width: 1121px) {
+  :root {
+    --desktop-column-top-gap: 1rem;
+  }
+
   .rail {
     padding: 1rem 0;
   }
@@ -1594,6 +1599,10 @@ img {
 }
 
 @media (max-height: 760px) and (min-width: 1121px) {
+  :root {
+    --desktop-column-top-gap: 0.75rem;
+  }
+
   .rail {
     padding: 0.75rem 0;
   }
