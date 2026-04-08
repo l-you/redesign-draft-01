@@ -71,9 +71,7 @@ templ FooterSummaryCard(summary FooterSummary) {
 
 templ FooterMapCard(card FooterMapModel) {
   <a class="footer-map surface-card" href={ card.Action.URL }>
-    <span class="footer-kicker">{ card.Kicker }</span>
-    <strong>{ card.Action.Label }</strong>
-    <p>{ card.Description }</p>
+    @FooterCardHead(card.Kicker, card.Action.Label, card.Description)
     <span class="footer-map-arrow">{ card.ActionLabel }</span>
   </a>
 }
