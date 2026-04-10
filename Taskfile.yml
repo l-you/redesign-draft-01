@@ -11,7 +11,7 @@ tasks:
     cmds:
       - task: image
       - >-
-        docker run --rm --init
+        {{.DOCKER | default "docker"}} run --rm --init
         --user "$(id -u):$(id -g)"
         -e HOME=/tmp
         -e GOCACHE=/tmp/go-build
@@ -26,4 +26,4 @@ tasks:
   image:
     desc: Build the draft preview Docker image
     cmds:
-      - docker build -t {{.IMAGE}} .
+      - '{{.DOCKER | default "docker"}} build -t {{.IMAGE}} .'
