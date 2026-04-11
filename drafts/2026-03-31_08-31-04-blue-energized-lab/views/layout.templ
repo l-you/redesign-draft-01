@@ -9,9 +9,20 @@ templ PageDocument(model PageModel) {
       <title>{ model.DocumentTitle }</title>
       <meta name="description" content={ model.DocumentDescription } />
       <link rel="stylesheet" href="/static/swiper-bundle.min.css" />
-      <link rel="stylesheet" href="/static/style.css" />
+      <link rel="stylesheet" href="/static/css/00-base.css" />
+      <link rel="stylesheet" href="/static/css/10-layout-nav.css" />
+      <link rel="stylesheet" href="/static/css/20-hero.css" />
+      <link rel="stylesheet" href="/static/css/30-boards.css" />
+      <link rel="stylesheet" href="/static/css/40-footer.css" />
+      <link rel="stylesheet" href="/static/css/50-effects.css" />
+      <link rel="stylesheet" href="/static/css/60-responsive.css" />
+      <link rel="stylesheet" href="/static/css/70-theme-dark.css" />
+      <link rel="stylesheet" href="/static/css/80-motion.css" />
       <script src="/static/swiper-bundle.min.js" defer></script>
-      <script src="/static/app.js" defer></script>
+      <script src="/static/js/00-runtime.js" defer></script>
+      <script src="/static/js/10-carousels.js" defer></script>
+      <script src="/static/js/20-hero-lens.js" defer></script>
+      <script src="/static/js/30-navigation.js" defer></script>
     </head>
     <body>
       @SignalLines()

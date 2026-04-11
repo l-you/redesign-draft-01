@@ -104,6 +104,68 @@ func defaultHero(section NavSection) HeroModel {
 			"self hosting",
 			"utilities",
 		},
+		Lens: HeroLensModel{
+			Kicker:   "Live route topology",
+			HubLabel: "RevoTale",
+			HubMeta:  "software organization",
+			Readout:  "5 public lanes • hover or focus to expand",
+			Branches: []HeroLensBranch{
+				{
+					ID:        "blog",
+					SectionID: "blog",
+					Label:     "Blog",
+					Detail:    "Notes / Articles / Micro Tales",
+					Children: []HeroLensChild{
+						{Label: "Notes", URL: "https://revotale.com/blog/notes"},
+						{Label: "Articles", URL: "https://revotale.com/blog/articles"},
+						{Label: "Micro Tales", URL: "https://revotale.com/blog/micro"},
+					},
+				},
+				{
+					ID:        "games",
+					SectionID: "games",
+					Label:     "Games",
+					Detail:    "Browser Games / Battleship",
+					Children: []HeroLensChild{
+						{Label: "Browser Games", URL: "https://revotale.com/browser-games"},
+						{Label: "Battleship by Link", URL: "https://sea-battle.revotale.com"},
+					},
+				},
+				{
+					ID:        "source",
+					SectionID: "source",
+					Label:     "Open Source",
+					Detail:    "Lovely Eye / nav utils / scroll restore",
+					Children: []HeroLensChild{
+						{Label: "Lovely Eye", URL: "https://github.com/RevoTale/lovely-eye"},
+						{Label: "next-navigation-utils", URL: "https://github.com/RevoTale/next-navigation-utils"},
+						{Label: "next-scroll-restorer", URL: "https://github.com/RevoTale/next-scroll-restorer"},
+					},
+				},
+				{
+					ID:        "services",
+					SectionID: "services",
+					Label:     "Services",
+					Detail:    "Watcharr / Gatus / Memos",
+					Children: []HeroLensChild{
+						{Label: "Watcharr", URL: "https://github.com/sbondCo/Watcharr"},
+						{Label: "Gatus", URL: "https://github.com/TwiN/gatus"},
+						{Label: "Memos", URL: "https://github.com/usememos/memos"},
+					},
+				},
+				{
+					ID:        "utilities",
+					SectionID: "utilities",
+					Label:     "Utilities",
+					Detail:    "Randomizer / URL / Video",
+					Children: []HeroLensChild{
+						{Label: "Random Record Selector", URL: "https://revotale.com/utilities/random-record-selector"},
+						{Label: "URL Encode/Decode", URL: "https://revotale.com/utilities/url/encode-decode"},
+						{Label: "Video Speed Changer", URL: "https://revotale.com/utilities/video-speed-up-slow-down"},
+					},
+				},
+			},
+		},
 		Stats: []StatPanel{
 			{
 				Label:       "Boards",

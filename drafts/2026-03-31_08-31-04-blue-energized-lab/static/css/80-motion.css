@@ -1,0 +1,26 @@
+/* Reduced-motion overrides for users who request less animation. */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .delay-1,
+  .delay-2,
+  .delay-3,
+  .delay-4 {
+    animation: none;
+  }
+
+  .btn,
+  .btn-ghost,
+  .card-link,
+  .footer-map,
+  .rail-link,
+  .mobile-link,
+  .card,
+  .carousel-nav {
+    transition: none;
+  }
+}

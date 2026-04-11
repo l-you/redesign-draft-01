@@ -62,9 +62,7 @@ templ HeroSection(hero HeroModel) {
     </article>
 
     <aside class="hero-side surface-panel surface-panel-shell reveal delay-1">
-      <div class="hero-lens" aria-hidden="true">
-        <span class="hero-lens-core"></span>
-      </div>
+      @HeroLensView(hero.Lens)
       <div class="side-grid">
         for _, stat := range hero.Stats {
           @StatPanelView(stat)
@@ -72,6 +70,74 @@ templ HeroSection(hero HeroModel) {
       </div>
     </aside>
   }
+}
+
+templ HeroLensView(lens HeroLensModel) {
+  <div class="hero-lens" data-hero-lens data-mode="overview">
+    <div class="hero-lens-heading">
+      <span class="hero-lens-kicker">{ lens.Kicker }</span>
+      <span class="hero-lens-readout">{ lens.Readout }</span>
+    </div>
+    <div class="hero-lens-graph" data-hero-lens-graph>
+      <svg class="hero-lens-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        for _, branch := range lens.Branches {
+          <line class="hero-lens-edge hero-lens-edge-branch" data-hero-lens-branch-edge data-branch-id={ branch.ID }></line>
+          for childIndex := range branch.Children {
+            <line class="hero-lens-edge hero-lens-edge-child" data-hero-lens-child-edge data-branch-id={ branch.ID } data-child-id={ heroLensChildID(branch, childIndex) }></line>
+            <circle class="hero-lens-edge-node hero-lens-edge-node-child" data-hero-lens-child-node data-branch-id={ branch.ID } data-child-id={ heroLensChildID(branch, childIndex) } r="1.24"></circle>
+          }
+          <circle class="hero-lens-edge-node hero-lens-edge-node-branch" data-hero-lens-branch-node data-branch-id={ branch.ID } r="1.46"></circle>
+        }
+      </svg>
+      <div class="hero-lens-hub" data-hero-lens-hub>
+        <span class="hero-lens-hub-kicker">Hub</span>
+        <strong>{ lens.HubLabel }</strong>
+        <span class="hero-lens-hub-meta">{ lens.HubMeta }</span>
+      </div>
+      <ul class="hero-lens-branches">
+        for _, branch := range lens.Branches {
+          <li>
+            <button
+              class="hero-lens-branch"
+              type="button"
+              data-hero-lens-branch
+              data-branch-id={ branch.ID }
+              data-section-id={ branch.SectionID }
+              data-branch-label={ branch.Label }
+              data-branch-detail={ branch.Detail }
+              data-child-count={ heroLensChildCount(branch) }
+              aria-controls="hero-lens-detail-panel"
+              aria-expanded="false"
+            >
+              <span class="hero-lens-branch-label">{ branch.Label }</span>
+              <span class="hero-lens-branch-detail">{ branch.Detail }</span>
+            </button>
+          </li>
+        }
+      </ul>
+      <ul class="hero-lens-children" aria-label="Route samples">
+        for _, branch := range lens.Branches {
+          for childIndex, child := range branch.Children {
+            <li>
+              <a
+                class="hero-lens-child"
+                href={ child.URL }
+                data-hero-lens-child
+                data-branch-id={ branch.ID }
+                data-child-id={ heroLensChildID(branch, childIndex) }
+              >
+                { child.Label }
+              </a>
+            </li>
+          }
+        }
+      </ul>
+    </div>
+    <div class="hero-lens-detail-panel" id="hero-lens-detail-panel" data-hero-lens-detail-panel aria-hidden="true">
+      <button class="hero-lens-back" type="button" data-hero-lens-back tabindex="-1">Back to topology</button>
+      <a class="hero-lens-detail-link" href="#" data-hero-lens-detail-link tabindex="-1">Open section board</a>
+    </div>
+  </div>
 }
 
 templ StatPanelView(stat StatPanel) {

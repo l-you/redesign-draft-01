@@ -1,6 +1,9 @@
 package views
 
-import "strings"
+import (
+	"strconv"
+	"strings"
+)
 
 type PageModel struct {
 	DocumentTitle        string
@@ -68,7 +71,29 @@ type HeroModel struct {
 	Note        string
 	Actions     []ActionLink
 	Chips       []string
+	Lens        HeroLensModel
 	Stats       []StatPanel
+}
+
+type HeroLensModel struct {
+	Kicker   string
+	HubLabel string
+	HubMeta  string
+	Readout  string
+	Branches []HeroLensBranch
+}
+
+type HeroLensBranch struct {
+	ID        string
+	SectionID string
+	Label     string
+	Detail    string
+	Children  []HeroLensChild
+}
+
+type HeroLensChild struct {
+	Label string
+	URL   string
 }
 
 type StatPanel struct {
@@ -256,6 +281,14 @@ func heroShell(hero HeroModel) SectionShellModel {
 		Section:   hero.Section,
 		RootClass: "hero",
 	}
+}
+
+func heroLensChildID(branch HeroLensBranch, index int) string {
+	return branch.ID + "-child-" + strconv.Itoa(index)
+}
+
+func heroLensChildCount(branch HeroLensBranch) string {
+	return strconv.Itoa(len(branch.Children))
 }
 
 func boardShell(board BoardSectionModel) SectionShellModel {

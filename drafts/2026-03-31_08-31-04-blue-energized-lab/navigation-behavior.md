@@ -11,7 +11,7 @@ The goal is to keep section state readable while scrolling, without using a naiv
 
 ## Active Section Detection
 
-The active section is resolved in `static/app.js`.
+The active section is resolved in `static/js/30-navigation.js`.
 
 Key functions:
 
@@ -78,7 +78,7 @@ This uses horizontal `scrollTo()` on the nav container rather than `scrollIntoVi
 
 Sections use `scroll-margin-top` so anchor navigation lands below the sticky UI.
 
-CSS tokens in `static/style.css`:
+CSS tokens in `static/css/00-base.css`:
 
 - `--desktop-sticky-offset`
 - `--mobile-sticky-offset`
@@ -95,7 +95,7 @@ If the sticky UI height changes, update both:
 
 Board carousels use Swiper, but the active-section system is intentionally independent from carousel state.
 
-`initCardCarousels()` runs separately from section detection, and carousel initialization is wrapped so a Swiper error does not prevent the section-tracking logic from running.
+`initCardCarousels()` lives in `static/js/10-carousels.js` and runs separately from section detection, so a Swiper error does not prevent the section-tracking logic from running.
 
 That separation is important because the rail, mobile bar, and status text should still work even if a carousel breaks.
 

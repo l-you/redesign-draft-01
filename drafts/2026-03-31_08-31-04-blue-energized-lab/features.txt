@@ -1,3 +1,5 @@
 Blue-energized RevoTale lab homepage with sticky section navigation, a mobile top bar that docks flush on scroll, drops its top border, hides the extra caption, and compacts the current section into an inline `00 / Dock` readout, visible footer locale flags sourced from lipis/flag-icons, Swiper-powered board carousels, live-site content structure, and light/dark lab themes.
 
+Hero lens behavior: the hero card renders a left-to-right RevoTale route web, previews primary lanes in overview mode, drills into each lane as its own subservice web on click, keeps only leaf nodes as outgoing links, and runs the same interactive tree on desktop and mobile. CSS and JavaScript are split into independently linked modules by concern under `static/css` and `static/js`.
+
 Design rule: structural and secondary elements should stay squarer, while elements in the user's primary action path should stay rounder to keep affordance clear.
