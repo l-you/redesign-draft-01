@@ -1,5 +1,21 @@
-Blue-energized RevoTale lab homepage with sticky section navigation, a mobile top bar that docks flush on scroll, drops its top border, hides the extra caption, and compacts the current section into an inline `00 / Dock` readout, visible footer locale flags sourced from lipis/flag-icons, Swiper-powered board carousels, live-site content structure, and light/dark lab themes.
+Blue-energized RevoTale lab homepage for a Software Organization, not a software company. The light theme reads like clean lab walls; the dark theme reads like the same lab with the lights off and small backlights. Keep the real RevoTale structure and keep `For you, sweetheart ❤️`.
 
-Hero lens behavior: the hero card renders a left-to-right RevoTale route web, previews primary lanes in overview mode, drills into each lane as its own subservice web on click, keeps only leaf nodes as outgoing links, and runs the same interactive tree on desktop and mobile. CSS and JavaScript are split into independently linked modules by concern under `static/css` and `static/js`.
+Current features
+- Real RevoTale structure from the live site: Dock, Browser Games, Blog, Open Source, Self Hosted Services, Utilities, and the footer.
+- Shared active-section system across the desktop rail, mobile bar, rail status text, and hero lens.
+- Desktop rail and main content aligned to the same top paper-border line.
+- Mobile top bar starts roomy, then condenses on scroll: it sticks flush to the viewport top, removes the top border/radius, hides extra captions, and compresses the current section into an inline `00 / Dock` readout while keeping the section switch visible.
+- Hero note restyled as a labeled structure note with a calmer lab-paper surface, left accent rail, and inset ring.
+- Hero lens restyled as a left-to-right RevoTale route web rendered with DOM nodes plus inline SVG edges.
+- Hero lens behavior: overview mode previews the primary lanes, clicking a lane drills into its own subservice web, only leaf nodes open outgoing links, and the same interactive tree runs on desktop and mobile.
+- Hero lens uses broadly supported web primitives instead of canvas or a free-running graph simulation. CSS handles presentation; JavaScript handles deterministic layout and state.
+- Swiper-powered board carousels for the five main content boards.
+- Battleship now uses the shared image-card layout; the old flagship-only card variant is removed.
+- Card footer chips and actions are retuned as tighter lab controls instead of generic pills.
+- Section tags are retuned into cleaner blue-white index plates rather than dusty grey chips.
+- Footer language links use visible locale flags from lipis/flag-icons, responsive columns, wrapping labels, and cleaner dark-theme link/focus states.
+- Footer navigation map card reuses the same card-heading structure as the other footer cards.
+- CSS and JavaScript are split into independently linked modules by concern under `static/css` and `static/js`, with short README descriptions for each module set.
+- `navigation-behavior.md` documents the section-tracking logic, sticky offsets, and carousel isolation.
 
 Design rule: structural and secondary elements should stay squarer, while elements in the user's primary action path should stay rounder to keep affordance clear.
