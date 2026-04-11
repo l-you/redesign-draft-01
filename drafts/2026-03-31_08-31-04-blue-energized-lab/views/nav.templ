@@ -5,7 +5,7 @@ templ MobileBar(model PageModel) {
     <div class="mobile-bar-inner surface-panel">
       <div class="mobile-bar-top">
         <div class="mobile-brand-block">
-          <span class="mobile-brand-orb"></span>
+          @LabOrb("mobile-brand-orb lab-orb-signal")
           <div>
             <span class="mobile-brand">{ model.RailBrandTitle }</span>
             <span class="mobile-caption">{ model.MobileCaption }</span>
@@ -39,7 +39,7 @@ templ NavItem(item NavItemModel, active bool) {
     </a>
   } else if item.Variant == NavItemVariantRail {
     <a class={ joinClasses("nav-item", "nav-item-rail", "rail-link", boolClass(active, "active")) } href={ sectionHref(item.Section.ID) } data-link={ item.Section.ID }>
-      <span class="nav-item-node node"></span>
+      @LabOrb("nav-item-node node")
       <span class="nav-item-copy rail-link-copy">
         <span class="nav-item-index index">{ sectionNumber(item.Section) }</span>
         <span class="nav-item-label label">{ item.Section.Label }</span>
@@ -51,7 +51,7 @@ templ NavItem(item NavItemModel, active bool) {
 templ RailBrand(model PageModel) {
   <div class="brand reveal surface-panel">
     <div class="brand-mark" aria-hidden="true">
-      <span class="brand-eye"></span>
+      @LabOrb("brand-eye")
     </div>
     <small class="mono">{ model.RailBrandEyebrow }</small>
     <strong>{ model.RailBrandTitle }</strong>
@@ -70,7 +70,7 @@ templ RailNav(model PageModel) {
 templ RailStatus(model PageModel) {
   <div class="rail-status reveal delay-2 surface-panel">
     <div class="status-indicator" aria-hidden="true">
-      <span class="status-eye"></span>
+      @LabOrb("status-eye")
     </div>
     <div class="rail-status-copy">
       <span class="mono">{ model.RailStatusLabel }</span>

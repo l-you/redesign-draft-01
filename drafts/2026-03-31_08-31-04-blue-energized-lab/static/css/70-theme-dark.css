@@ -478,40 +478,45 @@
       0 10px 18px rgba(0, 0, 0, 0.16);
   }
 
-  .mobile-brand-orb,
-  .node {
+  .node:not(.lab-orb-signal) {
     border-color: rgba(255, 255, 255, 0.1);
     background:
-      linear-gradient(180deg, rgba(90, 96, 104, 0.26), rgba(18, 22, 27, 0.92));
+      radial-gradient(circle at 42% 34%, rgba(var(--white-rgb), 0.18) 0 12%, rgba(114, 126, 139, 0.18) 13% 48%, rgba(18, 22, 27, 0.96) 100%);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.04),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+      inset 0 -8px 12px rgba(0, 0, 0, 0.26),
+      inset 0 5px 8px rgba(var(--white-rgb), 0.05),
+      0 6px 14px rgba(0, 0, 0, 0.18);
   }
 
-  .node::after {
-    background: rgba(255, 255, 255, 0.34);
-    box-shadow: none;
-    opacity: 0.26;
-  }
-
-  .rail-link:hover .node::after,
-  .rail-link.active .node::after {
-    opacity: 0.72;
-  }
-
-  .rail-link.active .node {
+  .node:not(.lab-orb-signal)::after {
     background:
-      radial-gradient(circle at 50% 50%, rgba(var(--primary-rgb), 0.2), rgba(18, 22, 27, 0.96) 74%);
-    border-color: rgba(var(--primary-rgb), 0.22);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.04),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.28),
-      0 0 0 2px rgba(var(--primary-rgb), 0.08);
+      radial-gradient(circle, rgba(var(--white-rgb), 0.64) 0 22%, rgba(var(--primary-rgb), 0.22) 23% 100%);
+    box-shadow: 0 0 8px rgba(var(--primary-rgb), 0.08);
+    opacity: 0.18;
   }
 
-  .rail-link.active .node::after {
-    background: var(--primary-strong);
-    box-shadow: 0 0 8px rgba(var(--primary-rgb), 0.14);
+  .rail-link:hover .node:not(.lab-orb-signal)::after,
+  .rail-link.active .node:not(.lab-orb-signal)::after {
+    opacity: 0.82;
+  }
+
+  .lab-orb-signal,
+  .rail-nav .rail-link.active .node {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 42% 34%, rgba(var(--white-rgb), 0.32) 0%, rgba(var(--primary-rgb), 0.24) 44%, rgba(var(--primary-rgb), 0.76) 100%);
+    border-color: rgba(var(--primary-rgb), 0.28);
+    box-shadow:
+      inset 0 -8px 12px rgba(0, 0, 0, 0.24),
+      inset 0 5px 10px rgba(var(--white-rgb), 0.08),
+      0 0 0 2px rgba(var(--primary-rgb), 0.08),
+      0 8px 18px rgba(var(--primary-rgb), 0.14);
+  }
+
+  .lab-orb-signal::after,
+  .rail-nav .rail-link.active .node::after {
+    content: none;
   }
 
   .s1,

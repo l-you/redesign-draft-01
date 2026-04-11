@@ -149,11 +149,17 @@
 .status-eye {
   width: 1.1rem;
   height: 1.1rem;
-  border-radius: 50%;
   background: radial-gradient(circle, rgba(var(--white-rgb), 0.96) 0 16%, var(--primary) 17% 58%, var(--secondary) 59% 100%);
   box-shadow:
     0 0 0 0.35rem rgba(var(--primary-rgb), 0.12),
     0 0 20px rgba(var(--primary-rgb), 0.24);
+}
+
+.lab-orb {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  border-radius: 50%;
 }
 
 .brand .mono {
@@ -206,11 +212,8 @@
 }
 
 .node {
-  position: relative;
-  flex: 0 0 auto;
   width: 0.9rem;
   height: 0.9rem;
-  border-radius: 50%;
   border: 1px solid var(--line);
   background:
     radial-gradient(circle at 42% 34%, rgba(var(--white-rgb), 0.95) 0%, rgba(210, 221, 229, 0.75) 58%, rgba(174, 191, 202, 0.45) 100%);
@@ -235,12 +238,13 @@
   transition: 180ms ease;
 }
 
-.rail-link:hover .node::after,
-.rail-link.active .node::after {
+.rail-link:hover .node:not(.lab-orb-signal)::after,
+.rail-link.active .node:not(.lab-orb-signal)::after {
   opacity: 1;
 }
 
-.rail-link.active .node {
+.lab-orb-signal,
+.rail-nav .rail-link.active .node {
   background:
     radial-gradient(circle at 42% 34%, rgba(var(--white-rgb), 0.96) 0%, rgba(var(--primary-rgb), 0.28) 44%, rgba(var(--primary-rgb), 0.72) 100%);
   border-color: rgba(var(--primary-rgb), 0.34);
@@ -252,13 +256,9 @@
   transform: scale(1.04);
 }
 
-.rail-link.active .node::after {
-  inset: 0.34rem;
-  background:
-    radial-gradient(circle, rgba(var(--white-rgb), 0.98) 0 22%, var(--accent) 23% 72%, rgba(var(--primary-rgb), 0.42) 100%);
-  box-shadow:
-    0 0 0 1px rgba(var(--white-rgb), 0.18),
-    0 0 20px rgba(var(--primary-rgb), 0.36);
+.lab-orb-signal::after,
+.rail-nav .rail-link.active .node::after {
+  content: none;
 }
 
 .nav-item-copy,

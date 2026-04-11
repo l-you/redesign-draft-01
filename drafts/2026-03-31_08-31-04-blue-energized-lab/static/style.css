@@ -1235,7 +1235,7 @@ img {
 }
 
 .board-copy {
-  max-width: 42rem;
+  max-width: none;
 }
 
 .board h2,

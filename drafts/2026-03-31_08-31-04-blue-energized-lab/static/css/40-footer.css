@@ -121,7 +121,7 @@
   transform: translateX(2px);
 }
 
-.node {
+.node:not(.lab-orb-signal) {
   position: relative;
   flex: 0 0 auto;
   width: 0.9rem;
@@ -140,7 +140,7 @@
     transform 180ms ease;
 }
 
-.node::after {
+.node:not(.lab-orb-signal)::after {
   content: "";
   position: absolute;
   inset: 0.48rem;
@@ -151,12 +151,13 @@
   transition: 180ms ease;
 }
 
-.rail-link:hover .node::after,
-.rail-link.active .node::after {
+.rail-link:hover .node:not(.lab-orb-signal)::after,
+.rail-link.active .node:not(.lab-orb-signal)::after {
   opacity: 1;
 }
 
-.rail-link.active .node {
+.lab-orb-signal,
+.rail-nav .rail-link.active .node {
   background:
     radial-gradient(circle at 42% 34%, rgba(var(--white-rgb), 0.96) 0%, rgba(var(--primary-rgb), 0.28) 44%, rgba(var(--primary-rgb), 0.72) 100%);
   border-color: rgba(var(--primary-rgb), 0.34);
@@ -168,13 +169,9 @@
   transform: scale(1.04);
 }
 
-.rail-link.active .node::after {
-  inset: 0.34rem;
-  background:
-    radial-gradient(circle, rgba(var(--white-rgb), 0.98) 0 22%, var(--accent) 23% 72%, rgba(var(--primary-rgb), 0.42) 100%);
-  box-shadow:
-    0 0 0 1px rgba(var(--white-rgb), 0.18),
-    0 0 20px rgba(var(--primary-rgb), 0.36);
+.lab-orb-signal::after,
+.rail-nav .rail-link.active .node::after {
+  content: none;
 }
 
 .nav-item-copy,
@@ -960,7 +957,7 @@
 }
 
 .board-copy {
-  max-width: 42rem;
+  max-width: none;
 }
 
 .board h2,
