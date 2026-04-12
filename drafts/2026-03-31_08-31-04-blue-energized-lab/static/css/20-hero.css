@@ -18,26 +18,51 @@
 
 .hero-lens {
   min-height: 15rem;
-  padding: 0.8rem 0.78rem 0.72rem;
+  padding: 0.86rem 0.84rem 0.78rem;
   border-radius: calc(var(--radius-xl) - 0.45rem);
-  background:
-    radial-gradient(circle at 50% 48%, rgba(var(--primary-rgb), 0.08), transparent 34%),
-    linear-gradient(145deg, rgba(var(--white-rgb), 0.97), rgba(241, 246, 250, 0.98));
+  --hero-lens-base-bg:
+    radial-gradient(circle at 50% 44%, rgba(var(--primary-rgb), 0.045), transparent 36%),
+    linear-gradient(145deg, rgba(var(--white-rgb), 0.985), rgba(243, 247, 250, 0.99));
+  --hero-lens-surface-strong:
+    linear-gradient(180deg, rgba(var(--white-rgb), 0.92), rgba(248, 250, 252, 0.86));
+  --hero-lens-surface:
+    linear-gradient(180deg, rgba(var(--white-rgb), 0.84), rgba(246, 249, 251, 0.78));
+  --hero-lens-surface-subtle:
+    linear-gradient(180deg, rgba(var(--white-rgb), 0.8), rgba(245, 248, 250, 0.74));
+  --hero-lens-surface-border: rgba(var(--ink-rgb), 0.08);
+  --hero-lens-surface-border-strong: rgba(var(--ink-rgb), 0.12);
+  --hero-lens-surface-shadow:
+    inset 0 1px 0 rgba(var(--white-rgb), 0.82),
+    0 10px 20px rgba(53, 76, 91, 0.07);
+  --hero-lens-surface-shadow-strong:
+    inset 0 1px 0 rgba(var(--white-rgb), 0.88),
+    0 12px 24px rgba(53, 76, 91, 0.08);
+  --hero-lens-text-primary: var(--ink);
+  --hero-lens-text-secondary: var(--ink-soft);
+  --hero-lens-text-tertiary: var(--ink-faint);
+  --hero-lens-accent-text: var(--primary);
+  --hero-lens-accent-border: rgba(var(--primary-rgb), 0.18);
+  --hero-lens-accent-border-strong: rgba(var(--primary-rgb), 0.26);
+  --hero-lens-edge-base: rgba(var(--ink-rgb), 0.14);
+  --hero-lens-edge-active: rgba(var(--primary-rgb), 0.3);
+  --hero-lens-node-base: rgba(var(--ink-rgb), 0.22);
+  --hero-lens-node-active: rgba(var(--primary-rgb), 0.38);
+  background: var(--hero-lens-base-bg);
   border: 1px solid var(--line);
   box-shadow:
     inset 0 1px 0 rgba(var(--white-rgb), 0.9),
     0 18px 36px rgba(var(--ink-rgb), 0.08);
   display: grid;
   align-content: start;
-  gap: 0.58rem;
+  gap: 0.68rem;
 }
 
 .hero-lens-heading {
   display: flex;
   justify-content: space-between;
-  gap: 0.7rem;
+  gap: 0.86rem;
   align-items: baseline;
-  padding-top: 0.08rem;
+  padding-top: 0.12rem;
 }
 
 .hero-lens-kicker,
@@ -48,14 +73,16 @@
 .hero-lens-back,
 .hero-lens-detail-link {
   font-family: var(--font-mono);
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .hero-lens-kicker,
 .hero-lens-readout {
-  font-size: 0.7rem;
-  color: var(--ink-faint);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  color: var(--hero-lens-text-tertiary);
 }
 
 .hero-lens-kicker {
@@ -69,7 +96,7 @@
 
 .hero-lens-graph {
   display: grid;
-  gap: 0.5rem;
+  gap: 0.62rem;
 }
 
 .hero-lens-svg {
@@ -97,38 +124,37 @@
   justify-self: center;
   width: min(100%, 12rem);
   min-height: 5.05rem;
-  padding: 0.58rem 0.48rem 0.48rem;
-  border-radius: 1.08rem;
+  padding: 0.66rem 0.54rem 0.54rem;
+  border-radius: 1.12rem;
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: 0.22rem;
+  gap: 0.3rem;
   text-align: center;
-  background:
-    linear-gradient(180deg, rgba(var(--white-rgb), 0.82), rgba(var(--white-rgb), 0.66)),
-    rgba(var(--primary-rgb), 0.03);
-  border: 1px solid rgba(var(--primary-rgb), 0.12);
-  box-shadow:
-    inset 0 1px 0 rgba(var(--white-rgb), 0.78),
-    0 10px 20px rgba(var(--ink-rgb), 0.08);
+  background: var(--hero-lens-surface-strong);
+  border: 1px solid var(--hero-lens-surface-border-strong);
+  box-shadow: var(--hero-lens-surface-shadow-strong);
 }
 
 .hero-lens-hub-kicker {
-  font-size: 0.58rem;
-  color: var(--ink-faint);
+  font-size: 0.62rem;
+  line-height: 1.16;
+  color: var(--hero-lens-text-tertiary);
 }
 
 .hero-lens-hub strong {
   font-family: var(--font-display);
-  font-size: 1.24rem;
-  line-height: 0.92;
-  letter-spacing: 0.01em;
+  font-size: 1.18rem;
+  line-height: 0.98;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: var(--hero-lens-text-primary);
 }
 
 .hero-lens-hub-meta {
-  font-size: 0.74rem;
-  line-height: 1.2;
-  color: var(--ink-soft);
+  font-size: 0.79rem;
+  line-height: 1.32;
+  color: var(--hero-lens-text-secondary);
 }
 
 .hero-lens-branches,
@@ -140,25 +166,23 @@
 
 .hero-lens-branches {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9.8rem, 1fr));
-  gap: 0.55rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.62rem;
 }
 
 .hero-lens-branch {
   position: relative;
   display: grid;
   width: 100%;
-  gap: 0.14rem;
-  padding: 0.46rem 0.58rem 0.5rem;
-  border-radius: 0.88rem;
-  border: 1px solid rgba(var(--ink-rgb), 0.08);
-  background: rgba(var(--white-rgb), 0.76);
-  box-shadow:
-    inset 0 1px 0 rgba(var(--white-rgb), 0.74),
-    0 8px 16px rgba(53, 76, 91, 0.06);
+  gap: 0.22rem;
+  padding: 0.58rem 0.7rem 0.62rem;
+  border-radius: 0.94rem;
+  border: 1px solid var(--hero-lens-surface-border);
+  background: var(--hero-lens-surface);
+  box-shadow: var(--hero-lens-surface-shadow);
   text-decoration: none;
   text-align: left;
-  color: var(--ink);
+  color: var(--hero-lens-text-primary);
   cursor: pointer;
   appearance: none;
   font: inherit;
@@ -167,25 +191,28 @@
 .hero-lens-branch:hover,
 .hero-lens-branch:focus-visible,
 .hero-lens-branch.is-active {
-  border-color: rgba(var(--primary-rgb), 0.18);
-  background:
-    linear-gradient(180deg, rgba(var(--white-rgb), 0.82), rgba(var(--white-rgb), 0.72)),
-    rgba(var(--primary-rgb), 0.045);
-  box-shadow:
-    inset 0 1px 0 rgba(var(--white-rgb), 0.82),
-    0 10px 20px rgba(53, 76, 91, 0.08);
+  border-color: var(--hero-lens-accent-border);
+  background: var(--hero-lens-surface-strong);
+  box-shadow: var(--hero-lens-surface-shadow-strong);
 }
 
 .hero-lens-branch-label {
-  font-size: 0.6rem;
-  line-height: 1.14;
-  color: var(--primary);
+  font-size: 0.64rem;
+  line-height: 1.18;
+  color: var(--hero-lens-text-tertiary);
+}
+
+.hero-lens-branch:hover .hero-lens-branch-label,
+.hero-lens-branch:focus-visible .hero-lens-branch-label,
+.hero-lens-branch.is-active .hero-lens-branch-label {
+  color: var(--hero-lens-accent-text);
 }
 
 .hero-lens-branch-detail {
-  font-size: 0.78rem;
-  line-height: 1.2;
-  color: var(--ink);
+  font-size: 0.84rem;
+  line-height: 1.28;
+  color: var(--hero-lens-text-primary);
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
 
@@ -207,15 +234,15 @@
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 0.36rem 0.52rem 0.38rem;
-  border-radius: 0.76rem;
-  border: 1px solid rgba(var(--primary-rgb), 0.12);
-  background: rgba(var(--white-rgb), 0.72);
+  padding: 0.42rem 0.62rem 0.44rem;
+  border-radius: 0.82rem;
+  border: 1px solid var(--hero-lens-surface-border);
+  background: var(--hero-lens-surface-subtle);
   text-decoration: none;
   text-align: center;
-  font-size: 0.6rem;
-  line-height: 1.1;
-  color: var(--primary);
+  font-size: 0.64rem;
+  line-height: 1.18;
+  color: var(--hero-lens-text-secondary);
   overflow-wrap: anywhere;
   box-shadow: inset 0 1px 0 rgba(var(--white-rgb), 0.74);
 }
@@ -226,8 +253,20 @@
 
 .hero-lens-child:hover,
 .hero-lens-child:focus-visible {
-  border-color: rgba(var(--primary-rgb), 0.2);
-  background: rgba(var(--white-rgb), 0.84);
+  border-color: var(--hero-lens-accent-border);
+  background: var(--hero-lens-surface);
+  color: var(--hero-lens-accent-text);
+}
+
+.hero-lens-detail-slot {
+  display: none;
+}
+
+.hero-lens[data-hero-lens-enhanced="true"] .hero-lens-detail-slot {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  transition: height 140ms ease;
 }
 
 .hero-lens-detail-panel {
@@ -235,16 +274,16 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.58rem;
+  min-height: 0;
   opacity: 0;
-  visibility: hidden;
   pointer-events: none;
-  transform: translateY(0.35rem);
+  transform: translateY(0.22rem);
+  transition: opacity 140ms ease, transform 140ms ease;
 }
 
 .hero-lens[data-mode="detail"] .hero-lens-detail-panel {
   opacity: 1;
-  visibility: visible;
   pointer-events: auto;
   transform: none;
 }
@@ -253,15 +292,15 @@
 .hero-lens-detail-link {
   display: inline-flex;
   align-items: center;
-  min-height: 1.86rem;
-  padding: 0.26rem 0.42rem 0.28rem;
-  border-radius: 0.78rem;
-  border: 1px solid rgba(var(--ink-rgb), 0.08);
-  background: rgba(var(--white-rgb), 0.72);
-  color: var(--ink-soft);
+  min-height: 1.96rem;
+  padding: 0.32rem 0.5rem 0.34rem;
+  border-radius: 0.82rem;
+  border: 1px solid var(--hero-lens-surface-border);
+  background: var(--hero-lens-surface-subtle);
+  color: var(--hero-lens-text-secondary);
   text-decoration: none;
-  font-size: 0.6rem;
-  line-height: 1;
+  font-size: 0.64rem;
+  line-height: 1.12;
   box-shadow: inset 0 1px 0 rgba(var(--white-rgb), 0.72);
 }
 
@@ -271,15 +310,15 @@
 }
 
 .hero-lens-detail-link {
-  color: var(--primary);
+  color: var(--hero-lens-accent-text);
 }
 
 .hero-lens-back:hover,
 .hero-lens-back:focus-visible,
 .hero-lens-detail-link:hover,
 .hero-lens-detail-link:focus-visible {
-  border-color: rgba(var(--primary-rgb), 0.18);
-  background: rgba(var(--white-rgb), 0.84);
+  border-color: var(--hero-lens-accent-border);
+  background: var(--hero-lens-surface);
 }
 
 .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-graph {
@@ -287,6 +326,7 @@
   min-height: var(--hero-lens-graph-height, 15.8rem);
   display: block;
   overflow: hidden;
+  transition: min-height 220ms ease;
 }
 
 .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-svg {
@@ -296,6 +336,13 @@
   width: 100%;
   height: 100%;
   overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.hero-lens[data-hero-lens-enhanced="true"][data-hero-lens-routes-ready="true"] .hero-lens-svg {
+  opacity: 1;
 }
 
 .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-edge {
@@ -305,38 +352,49 @@
 }
 
 .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-edge-branch {
-  stroke: rgba(var(--primary-rgb), 0.18);
+  stroke: var(--hero-lens-edge-base);
   stroke-width: 1.2;
-  opacity: 0.6;
+  opacity: 0.72;
 }
 
 .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-edge-branch.is-active {
   opacity: 1;
-  stroke: rgba(var(--primary-rgb), 0.28);
+  stroke: var(--hero-lens-edge-active);
 }
 
 .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-edge-branch.is-hidden {
   opacity: 0;
 }
 
-.hero-lens[data-hero-lens-enhanced="true"] .hero-lens-edge-child,
-.hero-lens[data-hero-lens-enhanced="true"] .hero-lens-edge-node-child {
+.hero-lens[data-hero-lens-enhanced="true"] .hero-lens-edge-child {
+  stroke: var(--hero-lens-edge-base);
+  stroke-width: 1.06;
   opacity: 0;
 }
 
-.hero-lens[data-hero-lens-enhanced="true"] .hero-lens-edge-child.is-active,
+.hero-lens[data-hero-lens-enhanced="true"] .hero-lens-edge-child.is-active {
+  opacity: 1;
+  stroke: var(--hero-lens-edge-active);
+}
+
+.hero-lens[data-hero-lens-enhanced="true"] .hero-lens-edge-node-child {
+  fill: var(--hero-lens-node-base);
+  opacity: 0;
+}
+
 .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-edge-node-child.is-active {
   opacity: 1;
+  fill: var(--hero-lens-node-active);
 }
 
 .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-edge-node-branch {
-  opacity: 0.78;
-  fill: rgba(var(--primary-rgb), 0.26);
+  opacity: 0.82;
+  fill: var(--hero-lens-node-base);
 }
 
 .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-edge-node-branch.is-active {
   opacity: 1;
-  fill: rgba(var(--primary-rgb), 0.36);
+  fill: var(--hero-lens-node-active);
 }
 
 .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-edge-node-branch.is-hidden {
@@ -360,21 +418,21 @@
 }
 
 .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-hub {
-  width: 6rem;
-  min-height: 5.08rem;
-  padding: 0.52rem 0.36rem 0.42rem;
+  width: 6.2rem;
+  min-height: 5.18rem;
+  padding: 0.58rem 0.42rem 0.48rem;
   z-index: 3;
 }
 
 .hero-lens[data-hero-lens-enhanced="true"][data-mode="detail"] .hero-lens-hub {
-  width: 6.45rem;
-  min-height: 5.15rem;
+  width: 6.6rem;
+  min-height: 5.26rem;
   transform: translate(-50%, -50%) scale(1.03);
 }
 
 .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-branch {
-  width: min(8.9rem, 43%);
-  padding: 0.46rem 0.58rem 0.5rem;
+  width: min(9.1rem, 43%);
+  padding: 0.54rem 0.68rem 0.58rem;
   z-index: 2;
 }
 
@@ -392,7 +450,7 @@
 
 .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-child {
   display: inline-flex;
-  width: min(6.8rem, 29%);
+  width: min(7rem, 30%);
   justify-content: flex-start;
   text-align: left;
   z-index: 2;

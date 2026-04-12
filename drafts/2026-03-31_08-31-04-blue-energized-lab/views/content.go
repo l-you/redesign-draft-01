@@ -108,7 +108,7 @@ func defaultHero(section NavSection) HeroModel {
 			Kicker:   "Live route topology",
 			HubLabel: "RevoTale",
 			HubMeta:  "software organization",
-			Readout:  "5 public lanes • hover or focus to expand",
+			Readout:  "5 public lanes • click to inspect routes",
 			Branches: []HeroLensBranch{
 				{
 					ID:        "blog",

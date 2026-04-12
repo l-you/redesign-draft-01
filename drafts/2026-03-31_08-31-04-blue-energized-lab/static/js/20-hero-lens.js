@@ -14,6 +14,8 @@
   const heroLensHubTitle = heroLensHub?.querySelector("strong") ?? null;
   const heroLensHubMeta = heroLensHub?.querySelector(".hero-lens-hub-meta") ?? null;
   const heroLensReadout = heroLens?.querySelector(".hero-lens-readout") ?? null;
+  const heroLensDetailSlot =
+    heroLens?.querySelector("[data-hero-lens-detail-slot]") ?? null;
   const heroLensDetailPanel =
     heroLens?.querySelector("[data-hero-lens-detail-panel]") ?? null;
   const heroLensBack = heroLens?.querySelector("[data-hero-lens-back]") ?? null;
@@ -46,6 +48,9 @@
       }
     : null;
   let initialized = false;
+  let heroLensDetailSlotFrame = 0;
+  let heroLensLayoutFrame = 0;
+  let heroLensRelayoutObserver = null;
 
   const isHeroLensMobileLayout = () =>
     window.matchMedia("(max-width: 720px)").matches;
@@ -115,10 +120,16 @@
     circle.setAttribute("cy", `${point.y}`);
   };
 
-  const getHeroLensGraphMetrics = () => ({
-    width: heroLensGraph?.clientWidth ?? 0,
-    height: heroLensGraph?.clientHeight ?? 0,
-  });
+  const getHeroLensGraphMetrics = () => {
+    const rect = heroLensGraph?.getBoundingClientRect();
+
+    return {
+      width: rect?.width ?? 0,
+      height: rect?.height ?? 0,
+      left: rect?.left ?? 0,
+      top: rect?.top ?? 0,
+    };
+  };
 
   const getHeroLensColumnLayout = () => {
     const mobileLayout = isHeroLensMobileLayout();
@@ -140,7 +151,7 @@
 
   const getHeroLensNodeHeightEstimate = (elements, fallback) => {
     const heights = elements
-      .map(element => element.offsetHeight)
+      .map(element => element.getBoundingClientRect().height || element.offsetHeight)
       .filter(height => height > 0);
 
     return heights.length > 0 ? Math.max(fallback, ...heights) : fallback;
@@ -192,11 +203,18 @@
     return Array.from({ length: count }, (_, index) => start + step * index);
   };
 
-  const getHeroLensHalfWidthPercent = (element, metrics) =>
-    metrics.width > 0 ? (element.offsetWidth / metrics.width) * 50 : 0;
+  const getHeroLensHalfWidthPercent = (element, metrics) => {
+    const width = element?.getBoundingClientRect().width ?? element?.offsetWidth ?? 0;
 
-  const getHeroLensHalfHeightPercent = (element, metrics) =>
-    metrics.height > 0 ? (element.offsetHeight / metrics.height) * 50 : 0;
+    return metrics.width > 0 ? (width / metrics.width) * 50 : 0;
+  };
+
+  const getHeroLensHalfHeightPercent = (element, metrics) => {
+    const height =
+      element?.getBoundingClientRect().height ?? element?.offsetHeight ?? 0;
+
+    return metrics.height > 0 ? (height / metrics.height) * 50 : 0;
+  };
 
   const getHeroLensDistributedValues = (count, start, end) => {
     if (count <= 0) {
@@ -215,6 +233,27 @@
   const getHeroLensAnchorPoint = (element, metrics, side) => {
     const centerX = Number.parseFloat(element?.dataset.nodeX ?? "50") || 50;
     const centerY = Number.parseFloat(element?.dataset.nodeY ?? "50") || 50;
+    const rect = element?.getBoundingClientRect();
+
+    if (
+      rect &&
+      rect.width > 0 &&
+      rect.height > 0 &&
+      metrics.width > 0 &&
+      metrics.height > 0
+    ) {
+      const insetPx = Math.max(1.5, Math.min(8, rect.width * 0.035));
+      const anchorX =
+        side === "right" ? rect.right - insetPx : rect.left + insetPx;
+
+      return {
+        x: clampLensPercent(((anchorX - metrics.left) / metrics.width) * 100),
+        y: clampLensPercent(
+          ((rect.top + rect.height * 0.5 - metrics.top) / metrics.height) * 100,
+        ),
+      };
+    }
+
     const halfWidth = getHeroLensHalfWidthPercent(element, metrics);
 
     return {
@@ -232,26 +271,56 @@
     y: Number.parseFloat(heroLensHub?.dataset.nodeY ?? "50") || 50,
   });
 
-  const getHeroLensBranchRouteMap = metrics => {
-    const routes = heroLensBranchEdges
-      .map((edge, index) => {
-        const branchId = edge.getAttribute("data-branch-id") ?? "";
-        const branch = getHeroLensBranchElement(branchId);
+  const hasHeroLensStableMetrics = (metrics, activeBranchId) => {
+    const hasSizedHub = (heroLensHub?.getBoundingClientRect().width ?? 0) > 0;
+    const visibleBranches = heroLensBranches.filter(branch => {
+      const branchId = branch.getAttribute("data-branch-id") ?? "";
 
-        if (!branch) {
-          return null;
-        }
+      return state.heroLensMode !== "detail" || branchId === activeBranchId;
+    });
+    const activeChildren = activeBranchId
+      ? getHeroLensChildElements(activeBranchId)
+      : [];
+    const detailMode = state.heroLensMode === "detail" && activeBranchId;
+    const hasSizedBranches = visibleBranches.every(
+      branch => (branch.getBoundingClientRect().width ?? 0) > 0,
+    );
+    const hasSizedChildren = !detailMode || activeChildren.every(
+      child => (child.getBoundingClientRect().width ?? 0) > 0,
+    );
 
-        return {
-          branchId,
-          branchAnchor: getHeroLensAnchorPoint(branch, metrics, "left"),
-          index,
-        };
-      })
-      .filter(Boolean)
+    return (
+      metrics.width > 0 &&
+      metrics.height > 0 &&
+      hasSizedHub &&
+      hasSizedBranches &&
+      hasSizedChildren
+    );
+  };
+
+  const scheduleLayoutHeroLens = () => {
+    if (!heroLens || heroLensLayoutFrame) {
+      return;
+    }
+
+    heroLensLayoutFrame = window.requestAnimationFrame(() => {
+      heroLensLayoutFrame = 0;
+      layoutHeroLens();
+    });
+  };
+
+  const setHeroLensRoutesReady = ready => {
+    if (!heroLens) return;
+
+    heroLens.dataset.heroLensRoutesReady = ready ? "true" : "false";
+  };
+
+  const getHeroLensMonotoneRouteMap = (targets, metrics) => {
+    const routes = targets
+      .filter(target => target?.id && target?.targetAnchor)
       .sort(
         (left, right) =>
-          left.branchAnchor.y - right.branchAnchor.y || left.index - right.index,
+          left.targetAnchor.y - right.targetAnchor.y || left.index - right.index,
       );
 
     if (routes.length === 0) {
@@ -263,7 +332,9 @@
     const hubHalfHeight = getHeroLensHalfHeightPercent(heroLensHub, metrics);
     const hubAnchorX = clampLensPercent(hubCenter.x + hubHalfWidth - 0.9);
     const portInset = Math.max(1.3, Math.min(2.1, hubHalfHeight * 0.28));
-    const portTop = clampLensPercent(hubCenter.y - Math.max(0, hubHalfHeight - portInset));
+    const portTop = clampLensPercent(
+      hubCenter.y - Math.max(0, hubHalfHeight - portInset),
+    );
     const portBottom = clampLensPercent(
       hubCenter.y + Math.max(0, hubHalfHeight - portInset),
     );
@@ -272,29 +343,50 @@
       portTop,
       portBottom,
     );
-    const minBranchX = Math.min(...routes.map(route => route.branchAnchor.x));
-    const branchSpan = Math.max(0, minBranchX - hubAnchorX);
-    const approachGap = Math.max(2.4, Math.min(4.8, branchSpan * 0.22));
+    const minTargetX = Math.min(...routes.map(route => route.targetAnchor.x));
+    const targetSpan = Math.max(0, minTargetX - hubAnchorX);
+    const approachGap = Math.max(2.4, Math.min(4.8, targetSpan * 0.22));
     const approachX = clampLensPercent(
-      branchSpan > approachGap + 1.2
-        ? minBranchX - approachGap
-        : hubAnchorX + Math.max(1.8, branchSpan * 0.72),
+      targetSpan > approachGap + 1.2
+        ? minTargetX - approachGap
+        : hubAnchorX + Math.max(1.8, targetSpan * 0.72),
     );
 
     return new Map(
       routes.map((route, index) => [
-        route.branchId,
+        route.id,
         {
           hubAnchor: {
             x: hubAnchorX,
             y: clampLensPercent(hubAnchorYs[index] ?? hubCenter.y),
           },
-          branchAnchor: route.branchAnchor,
+          targetAnchor: route.targetAnchor,
           approachX,
         },
       ]),
     );
   };
+
+  const getHeroLensBranchRouteMap = metrics =>
+    getHeroLensMonotoneRouteMap(
+      heroLensBranchEdges
+        .map((edge, index) => {
+          const branchId = edge.getAttribute("data-branch-id") ?? "";
+          const branch = getHeroLensBranchElement(branchId);
+
+          if (!branch) {
+            return null;
+          }
+
+          return {
+            id: branchId,
+            targetAnchor: getHeroLensAnchorPoint(branch, metrics, "left"),
+            index,
+          };
+        })
+        .filter(Boolean),
+      metrics,
+    );
 
   const getHeroLensRoundedBranchPath = (start, end, approachX) => {
     if (!start || !end) {
@@ -335,7 +427,7 @@
     });
 
     heroLensChildEdges.forEach(edge => {
-      setHeroLensLinePoints(edge, hubPoint, hubPoint);
+      setHeroLensPathData(edge, `M ${hubPoint.x} ${hubPoint.y}`);
     });
 
     heroLensChildNodes.forEach(node => {
@@ -395,12 +487,44 @@
     }
   };
 
+  const cancelHeroLensDetailSlotFrame = () => {
+    if (!heroLensDetailSlotFrame) {
+      return;
+    }
+
+    window.cancelAnimationFrame(heroLensDetailSlotFrame);
+    heroLensDetailSlotFrame = 0;
+  };
+
+  const syncHeroLensDetailSlot = branchId => {
+    if (!heroLensDetailSlot || !heroLensDetailPanel) return;
+
+    const isDetail = state.heroLensMode === "detail" && branchId;
+    const currentHeight =
+      heroLensDetailSlot.style.height === "auto"
+        ? heroLensDetailPanel.scrollHeight
+        : heroLensDetailSlot.getBoundingClientRect().height;
+    const targetHeight = isDetail ? heroLensDetailPanel.scrollHeight : 0;
+
+    cancelHeroLensDetailSlotFrame();
+    heroLensDetailSlot.style.height = `${Math.max(0, currentHeight)}px`;
+
+    heroLensDetailSlotFrame = window.requestAnimationFrame(() => {
+      heroLensDetailSlot.style.height = `${Math.max(0, targetHeight)}px`;
+      heroLensDetailSlotFrame = 0;
+    });
+  };
+
   const syncHeroLensDetailPanel = branchId => {
     if (!heroLens) return;
 
     const isDetail = state.heroLensMode === "detail" && branchId;
 
     heroLens.dataset.mode = isDetail ? "detail" : "overview";
+
+    if (heroLensDetailSlot) {
+      heroLensDetailSlot.setAttribute("aria-hidden", isDetail ? "false" : "true");
+    }
 
     if (heroLensDetailPanel) {
       heroLensDetailPanel.setAttribute("aria-hidden", isDetail ? "false" : "true");
@@ -425,10 +549,12 @@
 
     if (isDetail) {
       updateHeroLensDetailCopy(branchId);
+      syncHeroLensDetailSlot(branchId);
       return;
     }
 
     restoreHeroLensOverviewCopy();
+    syncHeroLensDetailSlot("");
   };
 
   const syncHeroLensChildrenState = activeBranchId => {
@@ -491,20 +617,34 @@
       activeChildren.map(child => [child.getAttribute("data-child-id") ?? "", child]),
     );
 
+    const activeChildRouteMap = getHeroLensMonotoneRouteMap(
+      activeChildren.map((child, index) => ({
+        id: child.getAttribute("data-child-id") ?? "",
+        targetAnchor: getHeroLensAnchorPoint(child, metrics, "left"),
+        index,
+      })),
+      metrics,
+    );
+
     heroLensChildEdges.forEach(edge => {
       if (edge.getAttribute("data-branch-id") !== activeBranchId) {
-        setHeroLensLinePoints(edge, hubAnchor, hubAnchor);
+        setHeroLensPathData(edge, `M ${hubAnchor.x} ${hubAnchor.y}`);
         return;
       }
 
-      const child = activeChildrenById.get(
+      const route = activeChildRouteMap.get(
         edge.getAttribute("data-child-id") ?? "",
       );
 
-      setHeroLensLinePoints(
+      setHeroLensPathData(
         edge,
-        hubAnchor,
-        child ? getHeroLensAnchorPoint(child, metrics, "left") : hubAnchor,
+        !route
+          ? `M ${hubAnchor.x} ${hubAnchor.y}`
+          : getHeroLensRoundedBranchPath(
+              route.hubAnchor,
+              route.targetAnchor,
+              route.approachX,
+            ),
       );
     });
 
@@ -592,6 +732,13 @@
     });
 
     const metrics = getHeroLensGraphMetrics();
+
+    if (!hasHeroLensStableMetrics(metrics, detailMode ? activeBranchId : "")) {
+      setHeroLensRoutesReady(false);
+      scheduleLayoutHeroLens();
+      return;
+    }
+
     const branchRouteMap = detailMode
       ? new Map()
       : getHeroLensBranchRouteMap(metrics);
@@ -607,7 +754,7 @@
           ? `M ${fallbackHubAnchor.x} ${fallbackHubAnchor.y}`
           : getHeroLensRoundedBranchPath(
               route.hubAnchor,
-              route.branchAnchor,
+              route.targetAnchor,
               route.approachX,
             ),
       );
@@ -628,6 +775,7 @@
     });
 
     layoutHeroLensChildren(detailMode ? state.heroLensSelectedBranchId : activeBranchId);
+    setHeroLensRoutesReady(true);
   };
 
   const openHeroLensBranch = (branchId, trigger = null) => {
@@ -639,6 +787,7 @@
     state.heroLensLastTrigger = trigger;
 
     layoutHeroLens();
+    scheduleLayoutHeroLens();
 
     if (heroLensBack) {
       window.requestAnimationFrame(() => {
@@ -655,6 +804,7 @@
     state.heroLensPreviewBranchId = "";
 
     layoutHeroLens();
+    scheduleLayoutHeroLens();
 
     if (
       restoreFocus &&
@@ -682,6 +832,7 @@
     if (!heroLens || heroLensBranches.length === 0 || initialized) return;
 
     initialized = true;
+    setHeroLensRoutesReady(false);
 
     heroLensBranches.forEach(branch => {
       branch.addEventListener("mouseenter", () => {
@@ -693,11 +844,18 @@
         applyHeroLensState();
       });
 
-      branch.addEventListener("click", () => {
+      branch.addEventListener("click", event => {
         const branchId = branch.getAttribute("data-branch-id") ?? "";
+        const isPrimaryClick =
+          event.button === 0 &&
+          !event.metaKey &&
+          !event.ctrlKey &&
+          !event.shiftKey &&
+          !event.altKey;
 
-        if (!branchId) return;
+        if (!branchId || !isPrimaryClick) return;
 
+        event.preventDefault();
         openHeroLensBranch(branchId, branch);
       });
     });
@@ -751,6 +909,33 @@
       closeHeroLensBranch();
     });
 
+    heroLensDetailSlot?.addEventListener("transitionend", event => {
+      if (
+        event.target !== heroLensDetailSlot ||
+        event.propertyName !== "height"
+      ) {
+        return;
+      }
+
+      if (state.heroLensMode === "detail" && state.heroLensSelectedBranchId) {
+        heroLensDetailSlot.style.height = "auto";
+        return;
+      }
+
+      heroLensDetailSlot.style.height = "0px";
+    });
+
+    heroLensGraph?.addEventListener("transitionend", event => {
+      if (
+        event.target !== heroLensGraph ||
+        event.propertyName !== "min-height"
+      ) {
+        return;
+      }
+
+      scheduleLayoutHeroLens();
+    });
+
     heroLensBack?.addEventListener("click", () => {
       closeHeroLensBranch();
     });
@@ -787,9 +972,34 @@
       Draft.navigation?.scrollSectionIntoView?.(sectionId);
     });
 
-    window.addEventListener("resize", layoutHeroLens);
+    if (typeof ResizeObserver === "function") {
+      heroLensRelayoutObserver = new ResizeObserver(() => {
+        scheduleLayoutHeroLens();
+      });
+
+      [heroLensGraph, heroLensHub, ...heroLensBranches, ...heroLensChildren]
+        .filter(Boolean)
+        .forEach(element => {
+          heroLensRelayoutObserver.observe(element);
+        });
+    }
+
+    if (document.readyState === "complete") {
+      scheduleLayoutHeroLens();
+    } else {
+      window.addEventListener("load", scheduleLayoutHeroLens, { once: true });
+    }
+
+    document.fonts?.ready
+      ?.then(() => {
+        scheduleLayoutHeroLens();
+      })
+      .catch(() => {});
+
+    window.addEventListener("resize", scheduleLayoutHeroLens);
 
     layoutHeroLens();
+    scheduleLayoutHeroLens();
   };
 
   Draft.heroLens = {

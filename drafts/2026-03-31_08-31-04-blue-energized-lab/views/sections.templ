@@ -95,7 +95,7 @@ templ HeroLensView(lens HeroLensModel) {
         for _, branch := range lens.Branches {
           <path class="hero-lens-edge hero-lens-edge-branch" data-hero-lens-branch-edge data-branch-id={ branch.ID } d="M 0 0"></path>
           for childIndex := range branch.Children {
-            <line class="hero-lens-edge hero-lens-edge-child" data-hero-lens-child-edge data-branch-id={ branch.ID } data-child-id={ heroLensChildID(branch, childIndex) }></line>
+            <path class="hero-lens-edge hero-lens-edge-child" data-hero-lens-child-edge data-branch-id={ branch.ID } data-child-id={ heroLensChildID(branch, childIndex) } d="M 0 0"></path>
             <circle class="hero-lens-edge-node hero-lens-edge-node-child" data-hero-lens-child-node data-branch-id={ branch.ID } data-child-id={ heroLensChildID(branch, childIndex) } r="1.24"></circle>
           }
           <circle class="hero-lens-edge-node hero-lens-edge-node-branch" data-hero-lens-branch-node data-branch-id={ branch.ID } r="1.46"></circle>
@@ -109,9 +109,9 @@ templ HeroLensView(lens HeroLensModel) {
       <ul class="hero-lens-branches">
         for _, branch := range lens.Branches {
           <li>
-            <button
+            <a
               class="hero-lens-branch"
-              type="button"
+              href={ "#" + branch.SectionID }
               data-hero-lens-branch
               data-branch-id={ branch.ID }
               data-section-id={ branch.SectionID }
@@ -123,7 +123,7 @@ templ HeroLensView(lens HeroLensModel) {
             >
               <span class="hero-lens-branch-label">{ branch.Label }</span>
               <span class="hero-lens-branch-detail">{ branch.Detail }</span>
-            </button>
+            </a>
           </li>
         }
       </ul>
@@ -145,9 +145,11 @@ templ HeroLensView(lens HeroLensModel) {
         }
       </ul>
     </div>
-    <div class="hero-lens-detail-panel" id="hero-lens-detail-panel" data-hero-lens-detail-panel aria-hidden="true">
-      <button class="hero-lens-back" type="button" data-hero-lens-back tabindex="-1">Back to topology</button>
-      <a class="hero-lens-detail-link" href="#" data-hero-lens-detail-link tabindex="-1">Open section board</a>
+    <div class="hero-lens-detail-slot" id="hero-lens-detail-panel" data-hero-lens-detail-slot aria-hidden="true">
+      <div class="hero-lens-detail-panel" data-hero-lens-detail-panel aria-hidden="true">
+        <button class="hero-lens-back" type="button" data-hero-lens-back tabindex="-1">Back to topology</button>
+        <a class="hero-lens-detail-link" href="#" data-hero-lens-detail-link tabindex="-1">Open section board</a>
+      </div>
     </div>
   </div>
 }
