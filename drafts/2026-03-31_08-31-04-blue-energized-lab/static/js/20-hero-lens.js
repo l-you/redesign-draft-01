@@ -39,6 +39,33 @@
   const heroLensChildNodes = heroLens
     ? Array.from(heroLens.querySelectorAll("[data-hero-lens-child-node]"))
     : [];
+  const heroLensBranchById = new Map(
+    heroLensBranches
+      .map(branch => [branch.getAttribute("data-branch-id") ?? "", branch])
+      .filter(([branchId]) => branchId),
+  );
+  const heroLensBranchBySectionId = new Map(
+    heroLensBranches
+      .map(branch => [branch.getAttribute("data-section-id") ?? "", branch])
+      .filter(([sectionId]) => sectionId),
+  );
+  const heroLensChildrenByBranchId = heroLensChildren.reduce((map, child) => {
+    const branchId = child.getAttribute("data-branch-id") ?? "";
+
+    if (!branchId) {
+      return map;
+    }
+
+    const items = map.get(branchId);
+
+    if (items) {
+      items.push(child);
+      return map;
+    }
+
+    map.set(branchId, [child]);
+    return map;
+  }, new Map());
   const heroLensOverviewState = heroLensHub
     ? {
         kicker: heroLensHubKicker?.textContent ?? "",
@@ -52,23 +79,17 @@
   let heroLensLayoutFrame = 0;
   let heroLensRelayoutObserver = null;
 
-  const isHeroLensMobileLayout = () =>
-    window.matchMedia("(max-width: 720px)").matches;
+  const heroLensMobileQuery = window.matchMedia("(max-width: 720px)");
+  const isHeroLensMobileLayout = () => heroLensMobileQuery.matches;
 
   const getHeroLensBranchElement = branchId =>
-    heroLensBranches.find(
-      branch => branch.getAttribute("data-branch-id") === branchId,
-    ) ?? null;
+    heroLensBranchById.get(branchId) ?? null;
 
   const getHeroLensBranchElementBySection = sectionId =>
-    heroLensBranches.find(
-      branch => branch.getAttribute("data-section-id") === sectionId,
-    ) ?? null;
+    heroLensBranchBySectionId.get(sectionId) ?? null;
 
   const getHeroLensChildElements = branchId =>
-    heroLensChildren.filter(
-      child => child.getAttribute("data-branch-id") === branchId,
-    );
+    heroLensChildrenByBranchId.get(branchId) ?? [];
 
   const getHeroLensCurrentBranchId = () => {
     if (state.heroLensMode === "detail") {
@@ -90,25 +111,23 @@
   const setHeroLensNodePosition = (element, x, y) => {
     if (!element) return;
 
-    element.style.setProperty("--node-x", `${x}%`);
-    element.style.setProperty("--node-y", `${y}%`);
-    element.dataset.nodeX = `${x}`;
-    element.dataset.nodeY = `${y}`;
+    const nextX = String(x);
+    const nextY = String(y);
+
+    if (element.dataset.nodeX === nextX && element.dataset.nodeY === nextY) {
+      return;
+    }
+
+    element.style.setProperty("--node-x", x + "%");
+    element.style.setProperty("--node-y", y + "%");
+    element.dataset.nodeX = nextX;
+    element.dataset.nodeY = nextY;
   };
 
   const clampLensPercent = value => clamp(value, 5, 95);
 
-  const setHeroLensLinePoints = (line, start, end) => {
-    if (!line || !start || !end) return;
-
-    line.setAttribute("x1", `${start.x}`);
-    line.setAttribute("y1", `${start.y}`);
-    line.setAttribute("x2", `${end.x}`);
-    line.setAttribute("y2", `${end.y}`);
-  };
-
   const setHeroLensPathData = (path, d) => {
-    if (!path) return;
+    if (!path || path.getAttribute("d") === d) return;
 
     path.setAttribute("d", d);
   };
@@ -116,18 +135,83 @@
   const setHeroLensCirclePoint = (circle, point) => {
     if (!circle || !point) return;
 
-    circle.setAttribute("cx", `${point.x}`);
-    circle.setAttribute("cy", `${point.y}`);
+    const nextX = String(point.x);
+    const nextY = String(point.y);
+
+    if (circle.getAttribute("cx") === nextX && circle.getAttribute("cy") === nextY) {
+      return;
+    }
+
+    circle.setAttribute("cx", nextX);
+    circle.setAttribute("cy", nextY);
   };
 
-  const getHeroLensGraphMetrics = () => {
-    const rect = heroLensGraph?.getBoundingClientRect();
+  const setHeroLensTextContent = (element, value) => {
+    if (!element || element.textContent === value) return;
+
+    element.textContent = value;
+  };
+
+  const setHeroLensAttribute = (element, name, value) => {
+    if (!element || element.getAttribute(name) === value) return;
+
+    element.setAttribute(name, value);
+  };
+
+  const setHeroLensTabIndex = (element, value) => {
+    if (!element || element.tabIndex === value) return;
+
+    element.tabIndex = value;
+  };
+
+  const setHeroLensDataState = (element, name, value) => {
+    if (!element || element.dataset[name] === value) return;
+
+    element.dataset[name] = value;
+  };
+
+  const getHeroLensLayoutElements = activeBranchId => {
+    if (state.heroLensMode === "detail" && activeBranchId) {
+      const contentElements = getHeroLensChildElements(activeBranchId);
+
+      return {
+        contentElements,
+        measuredElements: [
+          heroLensGraph,
+          heroLensHub,
+          getHeroLensBranchElement(activeBranchId),
+          ...contentElements,
+        ],
+      };
+    }
 
     return {
-      width: rect?.width ?? 0,
-      height: rect?.height ?? 0,
-      left: rect?.left ?? 0,
-      top: rect?.top ?? 0,
+      contentElements: heroLensBranches,
+      measuredElements: [heroLensGraph, heroLensHub, ...heroLensBranches],
+    };
+  };
+
+  const getHeroLensRectMap = elements => {
+    const rectMap = new Map();
+
+    elements.filter(Boolean).forEach(element => {
+      rectMap.set(element, element.getBoundingClientRect());
+    });
+
+    return rectMap;
+  };
+
+  const getHeroLensElementRect = (element, rectMap) =>
+    rectMap?.get(element) ?? element?.getBoundingClientRect() ?? null;
+
+  const getHeroLensGraphMetrics = rect => {
+    const nextRect = rect ?? heroLensGraph?.getBoundingClientRect();
+
+    return {
+      width: nextRect?.width ?? 0,
+      height: nextRect?.height ?? 0,
+      left: nextRect?.left ?? 0,
+      top: nextRect?.top ?? 0,
     };
   };
 
@@ -149,42 +233,51 @@
     };
   };
 
-  const getHeroLensNodeHeightEstimate = (elements, fallback) => {
+  const getHeroLensNodeHeightEstimate = (elements, fallback, rectMap) => {
     const heights = elements
-      .map(element => element.getBoundingClientRect().height || element.offsetHeight)
+      .map(
+        element =>
+          getHeroLensElementRect(element, rectMap)?.height ?? element.offsetHeight,
+      )
       .filter(height => height > 0);
 
     return heights.length > 0 ? Math.max(fallback, ...heights) : fallback;
   };
 
-  const updateHeroLensGraphHeight = activeBranchId => {
+  const updateHeroLensGraphHeight = (activeBranchId, elements, rectMap) => {
     if (!heroLensGraph) return;
 
     const layout = getHeroLensColumnLayout();
     const detailMode = state.heroLensMode === "detail" && activeBranchId;
-    const elements = detailMode
-      ? getHeroLensChildElements(activeBranchId)
-      : heroLensBranches;
+    const contentElements =
+      elements ??
+      (detailMode ? getHeroLensChildElements(activeBranchId) : heroLensBranches);
     const nodeHeight = getHeroLensNodeHeightEstimate(
-      elements,
+      contentElements,
       detailMode ? layout.childFallbackHeight : layout.branchFallbackHeight,
+      rectMap,
     );
     const stackHeight =
-      elements.length > 0
-        ? elements.length * nodeHeight +
-          Math.max(0, elements.length - 1) * layout.rowGap
+      contentElements.length > 0
+        ? contentElements.length * nodeHeight +
+          Math.max(0, contentElements.length - 1) * layout.rowGap
         : 0;
-    const hubHeight = heroLensHub?.offsetHeight ?? (layout.mobileLayout ? 80 : 88);
+    const hubHeight =
+      getHeroLensElementRect(heroLensHub, rectMap)?.height ??
+      heroLensHub?.offsetHeight ??
+      (layout.mobileLayout ? 80 : 88);
     const minHeight = detailMode ? layout.detailBaseHeight : layout.baseHeight;
     const computedHeight = Math.max(
       minHeight,
       Math.ceil(Math.max(stackHeight, hubHeight) + layout.rowGap * 1.65),
     );
+    const nextHeight = String(computedHeight) + "px";
 
-    heroLensGraph.style.setProperty(
-      "--hero-lens-graph-height",
-      `${computedHeight}px`,
-    );
+    if (heroLensGraph.style.getPropertyValue("--hero-lens-graph-height") === nextHeight) {
+      return;
+    }
+
+    heroLensGraph.style.setProperty("--hero-lens-graph-height", nextHeight);
   };
 
   const getHeroLensRowPositions = (count, inset) => {
@@ -203,15 +296,15 @@
     return Array.from({ length: count }, (_, index) => start + step * index);
   };
 
-  const getHeroLensHalfWidthPercent = (element, metrics) => {
-    const width = element?.getBoundingClientRect().width ?? element?.offsetWidth ?? 0;
+  const getHeroLensHalfWidthPercent = (element, metrics, rectMap) => {
+    const width = getHeroLensElementRect(element, rectMap)?.width ?? element?.offsetWidth ?? 0;
 
     return metrics.width > 0 ? (width / metrics.width) * 50 : 0;
   };
 
-  const getHeroLensHalfHeightPercent = (element, metrics) => {
+  const getHeroLensHalfHeightPercent = (element, metrics, rectMap) => {
     const height =
-      element?.getBoundingClientRect().height ?? element?.offsetHeight ?? 0;
+      getHeroLensElementRect(element, rectMap)?.height ?? element?.offsetHeight ?? 0;
 
     return metrics.height > 0 ? (height / metrics.height) * 50 : 0;
   };
@@ -230,10 +323,10 @@
     return Array.from({ length: count }, (_, index) => start + step * index);
   };
 
-  const getHeroLensAnchorPoint = (element, metrics, side) => {
+  const getHeroLensAnchorPoint = (element, metrics, side, rectMap) => {
     const centerX = Number.parseFloat(element?.dataset.nodeX ?? "50") || 50;
     const centerY = Number.parseFloat(element?.dataset.nodeY ?? "50") || 50;
-    const rect = element?.getBoundingClientRect();
+    const rect = getHeroLensElementRect(element, rectMap);
 
     if (
       rect &&
@@ -254,7 +347,7 @@
       };
     }
 
-    const halfWidth = getHeroLensHalfWidthPercent(element, metrics);
+    const halfWidth = getHeroLensHalfWidthPercent(element, metrics, rectMap);
 
     return {
       x: clampLensPercent(
@@ -271,30 +364,24 @@
     y: Number.parseFloat(heroLensHub?.dataset.nodeY ?? "50") || 50,
   });
 
-  const hasHeroLensStableMetrics = (metrics, activeBranchId) => {
-    const hasSizedHub = (heroLensHub?.getBoundingClientRect().width ?? 0) > 0;
-    const visibleBranches = heroLensBranches.filter(branch => {
-      const branchId = branch.getAttribute("data-branch-id") ?? "";
-
-      return state.heroLensMode !== "detail" || branchId === activeBranchId;
-    });
-    const activeChildren = activeBranchId
-      ? getHeroLensChildElements(activeBranchId)
-      : [];
+  const hasHeroLensStableMetrics = (metrics, activeBranchId, rectMap) => {
     const detailMode = state.heroLensMode === "detail" && activeBranchId;
-    const hasSizedBranches = visibleBranches.every(
-      branch => (branch.getBoundingClientRect().width ?? 0) > 0,
-    );
-    const hasSizedChildren = !detailMode || activeChildren.every(
-      child => (child.getBoundingClientRect().width ?? 0) > 0,
-    );
+    const visibleBranches = detailMode
+      ? [getHeroLensBranchElement(activeBranchId)].filter(Boolean)
+      : heroLensBranches;
+    const activeChildren = detailMode ? getHeroLensChildElements(activeBranchId) : [];
+    const hasSizedElement = element => {
+      const rect = getHeroLensElementRect(element, rectMap);
+
+      return (rect?.width ?? 0) > 0 && (rect?.height ?? 0) > 0;
+    };
 
     return (
       metrics.width > 0 &&
       metrics.height > 0 &&
-      hasSizedHub &&
-      hasSizedBranches &&
-      hasSizedChildren
+      hasSizedElement(heroLensHub) &&
+      visibleBranches.every(hasSizedElement) &&
+      (!detailMode || activeChildren.every(hasSizedElement))
     );
   };
 
@@ -310,12 +397,10 @@
   };
 
   const setHeroLensRoutesReady = ready => {
-    if (!heroLens) return;
-
-    heroLens.dataset.heroLensRoutesReady = ready ? "true" : "false";
+    setHeroLensDataState(heroLens, "heroLensRoutesReady", ready ? "true" : "false");
   };
 
-  const getHeroLensMonotoneRouteMap = (targets, metrics) => {
+  const getHeroLensMonotoneRouteMap = (targets, metrics, rectMap) => {
     const routes = targets
       .filter(target => target?.id && target?.targetAnchor)
       .sort(
@@ -328,8 +413,8 @@
     }
 
     const hubCenter = getHeroLensHubPoint();
-    const hubHalfWidth = getHeroLensHalfWidthPercent(heroLensHub, metrics);
-    const hubHalfHeight = getHeroLensHalfHeightPercent(heroLensHub, metrics);
+    const hubHalfWidth = getHeroLensHalfWidthPercent(heroLensHub, metrics, rectMap);
+    const hubHalfHeight = getHeroLensHalfHeightPercent(heroLensHub, metrics, rectMap);
     const hubAnchorX = clampLensPercent(hubCenter.x + hubHalfWidth - 0.9);
     const portInset = Math.max(1.3, Math.min(2.1, hubHalfHeight * 0.28));
     const portTop = clampLensPercent(
@@ -367,7 +452,7 @@
     );
   };
 
-  const getHeroLensBranchRouteMap = metrics =>
+  const getHeroLensBranchRouteMap = (metrics, rectMap) =>
     getHeroLensMonotoneRouteMap(
       heroLensBranchEdges
         .map((edge, index) => {
@@ -380,12 +465,13 @@
 
           return {
             id: branchId,
-            targetAnchor: getHeroLensAnchorPoint(branch, metrics, "left"),
+            targetAnchor: getHeroLensAnchorPoint(branch, metrics, "left", rectMap),
             index,
           };
         })
         .filter(Boolean),
       metrics,
+      rectMap,
     );
 
   const getHeroLensRoundedBranchPath = (start, end, approachX) => {
@@ -438,21 +524,10 @@
   const restoreHeroLensOverviewCopy = () => {
     if (!heroLensOverviewState) return;
 
-    if (heroLensHubKicker) {
-      heroLensHubKicker.textContent = heroLensOverviewState.kicker;
-    }
-
-    if (heroLensHubTitle) {
-      heroLensHubTitle.textContent = heroLensOverviewState.title;
-    }
-
-    if (heroLensHubMeta) {
-      heroLensHubMeta.textContent = heroLensOverviewState.meta;
-    }
-
-    if (heroLensReadout) {
-      heroLensReadout.textContent = heroLensOverviewState.readout;
-    }
+    setHeroLensTextContent(heroLensHubKicker, heroLensOverviewState.kicker);
+    setHeroLensTextContent(heroLensHubTitle, heroLensOverviewState.title);
+    setHeroLensTextContent(heroLensHubMeta, heroLensOverviewState.meta);
+    setHeroLensTextContent(heroLensReadout, heroLensOverviewState.readout);
   };
 
   const updateHeroLensDetailCopy = branchId => {
@@ -464,27 +539,20 @@
       return;
     }
 
-    if (heroLensHubKicker) {
-      heroLensHubKicker.textContent = "Subservice web";
-    }
-
-    if (heroLensHubTitle) {
-      heroLensHubTitle.textContent = data.label;
-    }
-
-    if (heroLensHubMeta) {
-      heroLensHubMeta.textContent = data.detail;
-    }
+    setHeroLensTextContent(heroLensHubKicker, "Subservice web");
+    setHeroLensTextContent(heroLensHubTitle, data.label);
+    setHeroLensTextContent(heroLensHubMeta, data.detail);
 
     if (heroLensReadout) {
       const suffix = data.childCount === 1 ? "route" : "routes";
-      heroLensReadout.textContent = `${data.childCount} live ${suffix} • leaf nodes open links`;
+      setHeroLensTextContent(
+        heroLensReadout,
+        String(data.childCount) + " live " + suffix + " • leaf nodes open links",
+      );
     }
 
-    if (heroLensDetailLink) {
-      heroLensDetailLink.textContent = `Open ${data.label} board`;
-      heroLensDetailLink.setAttribute("href", `#${data.sectionId}`);
-    }
+    setHeroLensTextContent(heroLensDetailLink, "Open " + data.label + " board");
+    setHeroLensAttribute(heroLensDetailLink, "href", "#" + data.sectionId);
   };
 
   const cancelHeroLensDetailSlotFrame = () => {
@@ -500,17 +568,38 @@
     if (!heroLensDetailSlot || !heroLensDetailPanel) return;
 
     const isDetail = state.heroLensMode === "detail" && branchId;
+    const detailState = isDetail ? branchId : "__overview__";
+    const currentStyleHeight = heroLensDetailSlot.style.height;
+    const targetHeight = isDetail ? heroLensDetailPanel.scrollHeight : 0;
+    const nextTargetHeight = String(Math.max(0, targetHeight)) + "px";
+
+    if (
+      heroLensDetailSlot.dataset.detailState === detailState &&
+      !heroLensDetailSlotFrame &&
+      ((!isDetail && currentStyleHeight === "0px") ||
+        (isDetail && currentStyleHeight === "auto"))
+    ) {
+      return;
+    }
+
     const currentHeight =
-      heroLensDetailSlot.style.height === "auto"
+      currentStyleHeight === "auto"
         ? heroLensDetailPanel.scrollHeight
         : heroLensDetailSlot.getBoundingClientRect().height;
-    const targetHeight = isDetail ? heroLensDetailPanel.scrollHeight : 0;
+    const nextCurrentHeight = String(Math.max(0, currentHeight)) + "px";
 
     cancelHeroLensDetailSlotFrame();
-    heroLensDetailSlot.style.height = `${Math.max(0, currentHeight)}px`;
+    setHeroLensDataState(heroLensDetailSlot, "detailState", detailState);
+
+    if (currentStyleHeight !== nextCurrentHeight) {
+      heroLensDetailSlot.style.height = nextCurrentHeight;
+    }
 
     heroLensDetailSlotFrame = window.requestAnimationFrame(() => {
-      heroLensDetailSlot.style.height = `${Math.max(0, targetHeight)}px`;
+      if (heroLensDetailSlot.style.height !== nextTargetHeight) {
+        heroLensDetailSlot.style.height = nextTargetHeight;
+      }
+
       heroLensDetailSlotFrame = 0;
     });
   };
@@ -520,26 +609,15 @@
 
     const isDetail = state.heroLensMode === "detail" && branchId;
 
-    heroLens.dataset.mode = isDetail ? "detail" : "overview";
-
-    if (heroLensDetailSlot) {
-      heroLensDetailSlot.setAttribute("aria-hidden", isDetail ? "false" : "true");
-    }
-
-    if (heroLensDetailPanel) {
-      heroLensDetailPanel.setAttribute("aria-hidden", isDetail ? "false" : "true");
-    }
-
-    if (heroLensBack) {
-      heroLensBack.tabIndex = isDetail ? 0 : -1;
-    }
-
-    if (heroLensDetailLink) {
-      heroLensDetailLink.tabIndex = isDetail ? 0 : -1;
-    }
+    setHeroLensDataState(heroLens, "mode", isDetail ? "detail" : "overview");
+    setHeroLensAttribute(heroLensDetailSlot, "aria-hidden", isDetail ? "false" : "true");
+    setHeroLensAttribute(heroLensDetailPanel, "aria-hidden", isDetail ? "false" : "true");
+    setHeroLensTabIndex(heroLensBack, isDetail ? 0 : -1);
+    setHeroLensTabIndex(heroLensDetailLink, isDetail ? 0 : -1);
 
     heroLensBranches.forEach(branch => {
-      branch.setAttribute(
+      setHeroLensAttribute(
+        branch,
         "aria-expanded",
         isDetail && branch.getAttribute("data-branch-id") === branchId
           ? "true"
@@ -579,16 +657,19 @@
     });
   };
 
-  const layoutHeroLensChildren = activeBranchId => {
+  const positionHeroLensChildren = activeBranchId => {
     const detailMode = state.heroLensMode === "detail" && activeBranchId;
+    const hubPoint = getHeroLensHubPoint();
 
     if (!detailMode) {
-      setHeroLensChildrenToHub();
-      return;
+      heroLensChildren.forEach(child => {
+        setHeroLensNodePosition(child, hubPoint.x, hubPoint.y);
+      });
+
+      return [];
     }
 
     const layout = getHeroLensColumnLayout();
-    const hubPoint = getHeroLensHubPoint();
     const activeChildren = getHeroLensChildElements(activeBranchId);
     const childRows = getHeroLensRowPositions(
       activeChildren.length,
@@ -611,24 +692,42 @@
       );
     });
 
-    const metrics = getHeroLensGraphMetrics();
-    const hubAnchor = getHeroLensAnchorPoint(heroLensHub, metrics, "right");
+    return activeChildren;
+  };
+
+  const layoutHeroLensChildren = (
+    activeBranchId,
+    activeChildren,
+    metrics,
+    rectMap,
+    hubAnchor,
+  ) => {
+    const detailMode = state.heroLensMode === "detail" && activeBranchId;
+
+    if (!detailMode) {
+      setHeroLensChildrenToHub();
+      return;
+    }
+
+    const nextHubAnchor =
+      hubAnchor ?? getHeroLensAnchorPoint(heroLensHub, metrics, "right", rectMap);
     const activeChildrenById = new Map(
       activeChildren.map(child => [child.getAttribute("data-child-id") ?? "", child]),
     );
-
     const activeChildRouteMap = getHeroLensMonotoneRouteMap(
       activeChildren.map((child, index) => ({
         id: child.getAttribute("data-child-id") ?? "",
-        targetAnchor: getHeroLensAnchorPoint(child, metrics, "left"),
+        targetAnchor: getHeroLensAnchorPoint(child, metrics, "left", rectMap),
         index,
       })),
       metrics,
+      rectMap,
     );
+    const hubAnchorPath = "M " + nextHubAnchor.x + " " + nextHubAnchor.y;
 
     heroLensChildEdges.forEach(edge => {
       if (edge.getAttribute("data-branch-id") !== activeBranchId) {
-        setHeroLensPathData(edge, `M ${hubAnchor.x} ${hubAnchor.y}`);
+        setHeroLensPathData(edge, hubAnchorPath);
         return;
       }
 
@@ -639,7 +738,7 @@
       setHeroLensPathData(
         edge,
         !route
-          ? `M ${hubAnchor.x} ${hubAnchor.y}`
+          ? hubAnchorPath
           : getHeroLensRoundedBranchPath(
               route.hubAnchor,
               route.targetAnchor,
@@ -650,7 +749,7 @@
 
     heroLensChildNodes.forEach(node => {
       if (node.getAttribute("data-branch-id") !== activeBranchId) {
-        setHeroLensCirclePoint(node, hubAnchor);
+        setHeroLensCirclePoint(node, nextHubAnchor);
         return;
       }
 
@@ -660,7 +759,7 @@
 
       setHeroLensCirclePoint(
         node,
-        child ? getHeroLensAnchorPoint(child, metrics, "left") : hubAnchor,
+        child ? getHeroLensAnchorPoint(child, metrics, "left", rectMap) : nextHubAnchor,
       );
     });
   };
@@ -671,7 +770,7 @@
     const activeBranchId = getHeroLensCurrentBranchId();
     const detailMode = state.heroLensMode === "detail" && state.heroLensSelectedBranchId;
 
-    heroLens.dataset.hasActiveBranch = activeBranchId ? "true" : "false";
+    setHeroLensDataState(heroLens, "hasActiveBranch", activeBranchId ? "true" : "false");
     syncHeroLensDetailPanel(activeBranchId);
 
     heroLensBranches.forEach(branch => {
@@ -705,13 +804,13 @@
   const layoutHeroLens = () => {
     if (!heroLens || !heroLensGraph || heroLensBranches.length === 0) return;
 
-    heroLens.dataset.heroLensEnhanced = "true";
+    setHeroLensDataState(heroLens, "heroLensEnhanced", "true");
 
     const detailMode = state.heroLensMode === "detail" && state.heroLensSelectedBranchId;
     const activeBranchId = getHeroLensCurrentBranchId();
+    const routeBranchId = detailMode ? state.heroLensSelectedBranchId : activeBranchId;
 
     applyHeroLensState();
-    updateHeroLensGraphHeight(detailMode ? state.heroLensSelectedBranchId : "");
 
     const layout = getHeroLensColumnLayout();
     const branchRows = getHeroLensRowPositions(
@@ -731,18 +830,26 @@
       setHeroLensNodePosition(branch, point.x, point.y);
     });
 
-    const metrics = getHeroLensGraphMetrics();
+    const activeChildren = positionHeroLensChildren(routeBranchId);
+    const { contentElements, measuredElements } = getHeroLensLayoutElements(routeBranchId);
+    const sizeRectMap = getHeroLensRectMap([heroLensHub, ...contentElements]);
 
-    if (!hasHeroLensStableMetrics(metrics, detailMode ? activeBranchId : "")) {
+    updateHeroLensGraphHeight(routeBranchId, contentElements, sizeRectMap);
+
+    const rectMap = getHeroLensRectMap(measuredElements);
+    const metrics = getHeroLensGraphMetrics(getHeroLensElementRect(heroLensGraph, rectMap));
+
+    if (!hasHeroLensStableMetrics(metrics, routeBranchId, rectMap)) {
       setHeroLensRoutesReady(false);
       scheduleLayoutHeroLens();
       return;
     }
 
+    const hubAnchor = getHeroLensAnchorPoint(heroLensHub, metrics, "right", rectMap);
+    const hubAnchorPath = "M " + hubAnchor.x + " " + hubAnchor.y;
     const branchRouteMap = detailMode
       ? new Map()
-      : getHeroLensBranchRouteMap(metrics);
-    const fallbackHubAnchor = getHeroLensAnchorPoint(heroLensHub, metrics, "right");
+      : getHeroLensBranchRouteMap(metrics, rectMap);
 
     heroLensBranchEdges.forEach(edge => {
       const branchId = edge.getAttribute("data-branch-id") ?? "";
@@ -751,7 +858,7 @@
       setHeroLensPathData(
         edge,
         !route
-          ? `M ${fallbackHubAnchor.x} ${fallbackHubAnchor.y}`
+          ? hubAnchorPath
           : getHeroLensRoundedBranchPath(
               route.hubAnchor,
               route.targetAnchor,
@@ -759,8 +866,6 @@
             ),
       );
     });
-
-    const hubAnchor = getHeroLensAnchorPoint(heroLensHub, metrics, "right");
 
     heroLensBranchNodes.forEach(node => {
       const branchId = node.getAttribute("data-branch-id") ?? "";
@@ -770,11 +875,11 @@
         node,
         !branch || detailMode
           ? hubAnchor
-          : getHeroLensAnchorPoint(branch, metrics, "left"),
+          : getHeroLensAnchorPoint(branch, metrics, "left", rectMap),
       );
     });
 
-    layoutHeroLensChildren(detailMode ? state.heroLensSelectedBranchId : activeBranchId);
+    layoutHeroLensChildren(routeBranchId, activeChildren, metrics, rectMap, hubAnchor);
     setHeroLensRoutesReady(true);
   };
 
