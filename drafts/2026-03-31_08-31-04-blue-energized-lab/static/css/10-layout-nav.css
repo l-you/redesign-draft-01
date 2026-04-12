@@ -81,7 +81,6 @@
 .rail-nav,
 .rail-status,
 .hero-main,
-.hero-side,
 .board-shell,
 .card,
 .footer-zone {
@@ -97,7 +96,6 @@
 .rail-nav,
 .rail-status,
 .hero-main,
-.hero-side,
 .board-shell,
 .card,
 .footer-zone,
@@ -334,7 +332,6 @@
 
 .surface-panel-shell,
 .hero-main,
-.hero-side,
 .board-shell,
 .footer-zone {
   border-radius: var(--radius-xl);

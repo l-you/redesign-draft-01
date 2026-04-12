@@ -625,7 +625,6 @@
 
   .surface-panel-shell,
 .hero-main,
-.hero-side,
 .board-shell,
 .footer-zone {
     padding: 1.2rem;
@@ -659,7 +658,7 @@
   }
 
   .hero-lens-branch {
-    padding: 0.34rem 0.36rem 0.34rem;
+    padding: 0.4rem 0.48rem 0.42rem;
   }
 
   .hero-lens-branch-detail {
@@ -707,7 +706,7 @@
 
   .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-branch {
     width: min(6.4rem, 46%);
-    padding: 0.28rem 0.3rem 0.3rem;
+    padding: 0.34rem 0.4rem 0.36rem;
   }
 
   .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-branch-label {

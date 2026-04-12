@@ -13,7 +13,6 @@
 .rail-nav,
 .rail-status,
 .hero-main,
-.hero-side,
 .board-shell,
 .card,
 .footer-zone,
@@ -251,7 +250,6 @@
 
 .surface-panel-shell,
 .hero-main,
-.hero-side,
 .board-shell,
 .footer-zone {
   border-radius: var(--radius-xl);
@@ -648,7 +646,7 @@
   display: grid;
   width: 100%;
   gap: 0.14rem;
-  padding: 0.38rem 0.42rem 0.38rem;
+  padding: 0.46rem 0.58rem 0.5rem;
   border-radius: 0.88rem;
   border: 1px solid rgba(var(--ink-rgb), 0.08);
   background: rgba(var(--white-rgb), 0.76);
@@ -873,6 +871,7 @@
 
 .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-branch {
   width: min(8.9rem, 43%);
+  padding: 0.46rem 0.58rem 0.5rem;
   z-index: 2;
 }
 

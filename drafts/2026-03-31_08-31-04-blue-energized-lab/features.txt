@@ -9,6 +9,8 @@ Current features
 - Hero lens restyled as a left-to-right RevoTale route web rendered with DOM nodes plus inline SVG edges.
 - Hero lens behavior: overview mode previews the primary lanes, clicking a lane drills into its own subservice web, only leaf nodes open outgoing links, and the same interactive tree runs on desktop and mobile.
 - Hero lens uses broadly supported web primitives instead of canvas or a free-running graph simulation. CSS handles presentation; JavaScript handles deterministic layout and state.
+- Hero lens stays a standalone card instead of inheriting padding from the right-column stats shell; mobile spacing should come from the lens card itself.
+- Hero lens branch cards need enough internal padding so the copy does not crowd the rounded border.
 - Swiper-powered board carousels for the five main content boards.
 - Battleship now uses the shared image-card layout; the old flagship-only card variant is removed.
 - Card footer chips and actions are retuned as tighter lab controls instead of generic pills.

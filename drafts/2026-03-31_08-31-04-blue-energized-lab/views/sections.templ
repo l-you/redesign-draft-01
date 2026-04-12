@@ -61,15 +61,27 @@ templ HeroSection(hero HeroModel) {
       @ChipList("chips", hero.Chips)
     </article>
 
-    <aside class="hero-side surface-panel surface-panel-shell reveal delay-1">
-      @HeroLensView(hero.Lens)
-      <div class="side-grid">
-        for _, stat := range hero.Stats {
-          @StatPanelView(stat)
-        }
-      </div>
+    <aside class="hero-side reveal delay-1">
+      @HeroLensPanelView(hero.Lens)
+      @HeroSideStatsView(hero.Stats)
     </aside>
   }
+}
+
+templ HeroLensPanelView(lens HeroLensModel) {
+  <div class="hero-lens-panel">
+    @HeroLensView(lens)
+  </div>
+}
+
+templ HeroSideStatsView(stats []StatPanel) {
+  <div class="hero-side-panel surface-panel surface-panel-shell">
+    <div class="side-grid">
+      for _, stat := range stats {
+        @StatPanelView(stat)
+      }
+    </div>
+  </div>
 }
 
 templ HeroLensView(lens HeroLensModel) {
