@@ -290,6 +290,7 @@
 
 .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-edge {
   stroke-linecap: round;
+  stroke-linejoin: round;
   fill: none;
 }
 

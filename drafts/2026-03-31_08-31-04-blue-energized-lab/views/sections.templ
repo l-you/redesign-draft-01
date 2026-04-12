@@ -81,7 +81,7 @@ templ HeroLensView(lens HeroLensModel) {
     <div class="hero-lens-graph" data-hero-lens-graph>
       <svg class="hero-lens-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         for _, branch := range lens.Branches {
-          <line class="hero-lens-edge hero-lens-edge-branch" data-hero-lens-branch-edge data-branch-id={ branch.ID }></line>
+          <path class="hero-lens-edge hero-lens-edge-branch" data-hero-lens-branch-edge data-branch-id={ branch.ID } d="M 0 0"></path>
           for childIndex := range branch.Children {
             <line class="hero-lens-edge hero-lens-edge-child" data-hero-lens-child-edge data-branch-id={ branch.ID } data-child-id={ heroLensChildID(branch, childIndex) }></line>
             <circle class="hero-lens-edge-node hero-lens-edge-node-child" data-hero-lens-child-node data-branch-id={ branch.ID } data-child-id={ heroLensChildID(branch, childIndex) } r="1.24"></circle>

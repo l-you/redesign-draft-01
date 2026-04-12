@@ -102,6 +102,12 @@
     line.setAttribute("y2", `${end.y}`);
   };
 
+  const setHeroLensPathData = (path, d) => {
+    if (!path) return;
+
+    path.setAttribute("d", d);
+  };
+
   const setHeroLensCirclePoint = (circle, point) => {
     if (!circle || !point) return;
 
@@ -189,6 +195,23 @@
   const getHeroLensHalfWidthPercent = (element, metrics) =>
     metrics.width > 0 ? (element.offsetWidth / metrics.width) * 50 : 0;
 
+  const getHeroLensHalfHeightPercent = (element, metrics) =>
+    metrics.height > 0 ? (element.offsetHeight / metrics.height) * 50 : 0;
+
+  const getHeroLensDistributedValues = (count, start, end) => {
+    if (count <= 0) {
+      return [];
+    }
+
+    if (count === 1) {
+      return [(start + end) / 2];
+    }
+
+    const step = (end - start) / (count - 1);
+
+    return Array.from({ length: count }, (_, index) => start + step * index);
+  };
+
   const getHeroLensAnchorPoint = (element, metrics, side) => {
     const centerX = Number.parseFloat(element?.dataset.nodeX ?? "50") || 50;
     const centerY = Number.parseFloat(element?.dataset.nodeY ?? "50") || 50;
@@ -208,6 +231,101 @@
     x: Number.parseFloat(heroLensHub?.dataset.nodeX ?? "50") || 50,
     y: Number.parseFloat(heroLensHub?.dataset.nodeY ?? "50") || 50,
   });
+
+  const getHeroLensBranchRouteMap = metrics => {
+    const routes = heroLensBranchEdges
+      .map((edge, index) => {
+        const branchId = edge.getAttribute("data-branch-id") ?? "";
+        const branch = getHeroLensBranchElement(branchId);
+
+        if (!branch) {
+          return null;
+        }
+
+        return {
+          branchId,
+          branchAnchor: getHeroLensAnchorPoint(branch, metrics, "left"),
+          index,
+        };
+      })
+      .filter(Boolean)
+      .sort(
+        (left, right) =>
+          left.branchAnchor.y - right.branchAnchor.y || left.index - right.index,
+      );
+
+    if (routes.length === 0) {
+      return new Map();
+    }
+
+    const hubCenter = getHeroLensHubPoint();
+    const hubHalfWidth = getHeroLensHalfWidthPercent(heroLensHub, metrics);
+    const hubHalfHeight = getHeroLensHalfHeightPercent(heroLensHub, metrics);
+    const hubAnchorX = clampLensPercent(hubCenter.x + hubHalfWidth - 0.9);
+    const portInset = Math.max(1.3, Math.min(2.1, hubHalfHeight * 0.28));
+    const portTop = clampLensPercent(hubCenter.y - Math.max(0, hubHalfHeight - portInset));
+    const portBottom = clampLensPercent(
+      hubCenter.y + Math.max(0, hubHalfHeight - portInset),
+    );
+    const hubAnchorYs = getHeroLensDistributedValues(
+      routes.length,
+      portTop,
+      portBottom,
+    );
+    const minBranchX = Math.min(...routes.map(route => route.branchAnchor.x));
+    const branchSpan = Math.max(0, minBranchX - hubAnchorX);
+    const approachGap = Math.max(2.4, Math.min(4.8, branchSpan * 0.22));
+    const approachX = clampLensPercent(
+      branchSpan > approachGap + 1.2
+        ? minBranchX - approachGap
+        : hubAnchorX + Math.max(1.8, branchSpan * 0.72),
+    );
+
+    return new Map(
+      routes.map((route, index) => [
+        route.branchId,
+        {
+          hubAnchor: {
+            x: hubAnchorX,
+            y: clampLensPercent(hubAnchorYs[index] ?? hubCenter.y),
+          },
+          branchAnchor: route.branchAnchor,
+          approachX,
+        },
+      ]),
+    );
+  };
+
+  const getHeroLensRoundedBranchPath = (start, end, approachX) => {
+    if (!start || !end) {
+      return "M 0 0";
+    }
+
+    const safeApproachX = clampLensPercent(
+      Math.min(end.x - 0.8, Math.max(start.x + 1.8, approachX)),
+    );
+    const curveSpan = safeApproachX - start.x;
+    const approachSpan = end.x - safeApproachX;
+
+    if (curveSpan <= 0.8) {
+      const directSpan = Math.max(1.2, end.x - start.x);
+      const directC1x = clampLensPercent(start.x + directSpan * 0.38);
+      const directC2x = clampLensPercent(start.x + directSpan * 0.74);
+
+      return `M ${start.x} ${start.y} C ${directC1x} ${start.y} ${directC2x} ${end.y} ${end.x} ${end.y}`;
+    }
+
+    const c1x = clampLensPercent(start.x + curveSpan * 0.34);
+    const c2x = clampLensPercent(start.x + curveSpan * 0.82);
+
+    return [
+      `M ${start.x} ${start.y}`,
+      `C ${c1x} ${start.y} ${c2x} ${end.y} ${safeApproachX} ${end.y}`,
+      approachSpan > 0.04 ? `H ${end.x}` : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+  };
 
   const setHeroLensChildrenToHub = () => {
     const hubPoint = getHeroLensHubPoint();
@@ -474,20 +592,28 @@
     });
 
     const metrics = getHeroLensGraphMetrics();
-    const hubAnchor = getHeroLensAnchorPoint(heroLensHub, metrics, "right");
+    const branchRouteMap = detailMode
+      ? new Map()
+      : getHeroLensBranchRouteMap(metrics);
+    const fallbackHubAnchor = getHeroLensAnchorPoint(heroLensHub, metrics, "right");
 
     heroLensBranchEdges.forEach(edge => {
       const branchId = edge.getAttribute("data-branch-id") ?? "";
-      const branch = getHeroLensBranchElement(branchId);
+      const route = branchRouteMap.get(branchId);
 
-      setHeroLensLinePoints(
+      setHeroLensPathData(
         edge,
-        hubAnchor,
-        !branch || detailMode
-          ? hubAnchor
-          : getHeroLensAnchorPoint(branch, metrics, "left"),
+        !route
+          ? `M ${fallbackHubAnchor.x} ${fallbackHubAnchor.y}`
+          : getHeroLensRoundedBranchPath(
+              route.hubAnchor,
+              route.branchAnchor,
+              route.approachX,
+            ),
       );
     });
+
+    const hubAnchor = getHeroLensAnchorPoint(heroLensHub, metrics, "right");
 
     heroLensBranchNodes.forEach(node => {
       const branchId = node.getAttribute("data-branch-id") ?? "";
