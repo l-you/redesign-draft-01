@@ -39,7 +39,9 @@ templ NavItem(item NavItemModel, active bool) {
     </a>
   } else if item.Variant == NavItemVariantRail {
     <a class={ joinClasses("nav-item", "nav-item-rail", "rail-link", boolClass(active, "active")) } href={ sectionHref(item.Section.ID) } data-link={ item.Section.ID }>
-      @LabOrb("nav-item-node node")
+      <span class="rail-link-node-slot" aria-hidden="true">
+        @LabOrb("nav-item-node node")
+      </span>
       <span class="nav-item-copy rail-link-copy">
         <span class="nav-item-index index">{ sectionNumber(item.Section) }</span>
         <span class="nav-item-label label">{ item.Section.Label }</span>
