@@ -2,7 +2,7 @@ package views
 
 templ MobileBar(model PageModel) {
   <div class="mobile-bar">
-    <div class="mobile-bar-inner surface-panel">
+    <div class="mobile-bar-inner">
       <div class="mobile-bar-top">
         <div class="mobile-brand-block">
           @LabOrb("mobile-brand-orb lab-orb-signal")
@@ -22,7 +22,7 @@ templ MobileBar(model PageModel) {
           </div>
         </div>
       </div>
-      <nav class="mobile-switch surface-inset" aria-label="Mobile section navigation">
+      <nav class="mobile-switch" aria-label="Mobile section navigation">
         for _, item := range navItems(model.NavSections, NavItemVariantMobile) {
           @NavItem(item, item.Section.ID == model.ActiveSectionID)
         }

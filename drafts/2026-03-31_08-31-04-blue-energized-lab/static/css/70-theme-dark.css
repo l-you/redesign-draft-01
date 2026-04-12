@@ -84,10 +84,6 @@
     opacity: 0.46;
   }
 
-  .mobile-bar-inner::after {
-    border-color: rgba(255, 255, 255, 0.08);
-  }
-
   .mobile-bar {
     --mobile-switch-bg:
       linear-gradient(180deg, rgba(13, 16, 20, 0.86), rgba(20, 24, 30, 0.7)),
