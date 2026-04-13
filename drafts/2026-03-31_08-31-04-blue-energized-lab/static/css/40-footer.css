@@ -106,22 +106,52 @@
   align-items: center;
   gap: 0.72rem;
   padding: 0.78rem 0.84rem 0.78rem 0.68rem;
+  position: relative;
   border-radius: var(--radius-md);
   border: 1px solid transparent;
   color: var(--ink-soft);
   transition:
-    transform 180ms ease,
     border-color 180ms ease,
     background-color 180ms ease,
-    color 180ms ease;
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.rail-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px transparent,
+    inset 0 0 0 2px transparent;
+  opacity: 0;
+  transition: box-shadow 180ms ease, opacity 180ms ease;
 }
 
 .rail-link:hover,
+.rail-link:focus-visible,
 .rail-link.active {
   color: var(--ink);
-  border-color: var(--line);
+  border-color: rgba(var(--ink-rgb), 0.08);
   background: var(--panel-muted);
-  transform: translateX(2px);
+  box-shadow: inset 0 0 0 1px rgba(var(--primary-rgb), 0.08);
+}
+
+.rail-link:hover::after,
+.rail-link.active::after {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 1px var(--interactive-outline),
+    inset 0 0 0 2px var(--interactive-outline-soft);
+}
+
+.rail-link:focus-visible::after {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 1px var(--interactive-outline),
+    inset 0 0 0 2px var(--interactive-outline-strong);
 }
 
 .rail-link-node-slot {
@@ -422,12 +452,29 @@
 .card-link,
 .footer-map,
 .mobile-link {
+  position: relative;
   transition:
-    transform 180ms ease,
     border-color 180ms ease,
     background-color 180ms ease,
     color 180ms ease,
     box-shadow 180ms ease;
+}
+
+.btn::after,
+.btn-ghost::after,
+.card-link::after,
+.footer-map::after,
+.mobile-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px transparent,
+    inset 0 0 0 2px transparent;
+  opacity: 0;
+  transition: box-shadow 180ms ease, opacity 180ms ease;
 }
 
 .btn,
@@ -453,9 +500,36 @@
 }
 
 .btn:hover,
+.btn:focus-visible,
+.btn-ghost:hover,
+.btn-ghost:focus-visible,
 .card-link:hover,
-.footer-map:hover {
-  transform: translateY(-1px);
+.card-link:focus-visible,
+.footer-map:hover,
+.footer-map:focus-visible {
+  border-color: transparent;
+}
+
+.btn:hover::after,
+.btn-ghost:hover::after,
+.card-link:hover::after,
+.footer-map:hover::after,
+.mobile-link:hover::after {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 1px var(--interactive-outline),
+    inset 0 0 0 2px var(--interactive-outline-soft);
+}
+
+.btn:focus-visible::after,
+.btn-ghost:focus-visible::after,
+.card-link:focus-visible::after,
+.footer-map:focus-visible::after,
+.mobile-link:focus-visible::after {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 1px var(--interactive-outline),
+    inset 0 0 0 2px var(--interactive-outline-strong);
 }
 
 .btn-ghost,
@@ -478,9 +552,9 @@
     0 12px 22px rgba(var(--primary-rgb), 0.08);
 }
 
-.rail-link:hover,
-.mobile-link:hover {
-  border-color: var(--line);
+.mobile-link:hover,
+.mobile-link:focus-visible {
+  border-color: var(--mobile-link-border);
   background: var(--panel-muted);
 }
 
@@ -1074,6 +1148,7 @@
   grid-column: span 4;
   border-radius: calc(var(--radius-lg) + 0.15rem);
   padding: 1rem;
+  position: relative;
   border: 1px solid rgba(var(--ink-rgb), 0.07);
   background: rgba(var(--white-rgb), 0.85);
   display: flex;
@@ -1082,10 +1157,30 @@
   box-shadow:
     inset 0 1px 0 rgba(var(--white-rgb), 0.62),
     0 12px 24px rgba(53, 76, 91, 0.08);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
-.card:hover {
-  transform: translateY(-2px);
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px transparent,
+    inset 0 0 0 2px transparent;
+  opacity: 0;
+  transition: box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.card:hover::after {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 1px var(--interactive-outline),
+    inset 0 0 0 2px var(--interactive-outline-soft);
 }
 
 .card-head {
@@ -1278,7 +1373,6 @@
     0 12px 22px rgba(53, 76, 91, 0.1);
   font: inherit;
   transition:
-    transform 180ms ease,
     border-color 180ms ease,
     background-color 180ms ease,
     color 180ms ease,
@@ -1293,6 +1387,19 @@
   border-radius: 0.82rem;
   background: linear-gradient(180deg, rgba(var(--white-rgb), 0.34), rgba(var(--primary-rgb), 0.05));
   pointer-events: none;
+}
+
+.carousel-nav::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px transparent,
+    inset 0 0 0 2px transparent;
+  opacity: 0;
+  transition: box-shadow 180ms ease, opacity 180ms ease;
 }
 
 .carousel-nav-icon {
@@ -1320,9 +1427,9 @@
   transform: translate(-58%, -50%) rotate(45deg);
 }
 
-.carousel-nav:hover {
-  transform: translateY(-1px);
-  border-color: rgba(var(--primary-rgb), 0.22);
+.carousel-nav:hover,
+.carousel-nav:focus-visible {
+  border-color: rgba(var(--ink-rgb), 0.08);
   background: linear-gradient(180deg, rgba(var(--white-rgb), 0.96), rgba(var(--primary-rgb), 0.08));
   color: var(--ink);
   box-shadow:
@@ -1330,13 +1437,26 @@
     0 14px 24px rgba(var(--primary-rgb), 0.12);
 }
 
+.carousel-nav:hover::after {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 1px var(--interactive-outline),
+    inset 0 0 0 2px var(--interactive-outline-soft);
+}
+
 .carousel-nav:focus-visible {
-  outline: none;
-  border-color: rgba(var(--primary-rgb), 0.28);
+  border-color: rgba(var(--ink-rgb), 0.08);
   box-shadow:
     0 0 0 4px rgba(var(--primary-rgb), 0.12),
     inset 0 1px 0 rgba(var(--white-rgb), 0.7),
     0 14px 24px rgba(var(--primary-rgb), 0.12);
+}
+
+.carousel-nav:focus-visible::after {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 1px var(--interactive-outline),
+    inset 0 0 0 2px var(--interactive-outline-strong);
 }
 
 .carousel-nav.swiper-button-disabled {
@@ -1623,23 +1743,50 @@
   min-width: 10.5rem;
   min-height: 3.55rem;
   padding: 0.8rem 1rem;
+  position: relative;
   border-radius: 1.15rem;
   border: 1px solid rgba(var(--ink-rgb), 0.08);
   background: rgba(var(--white-rgb), 0.86);
   color: var(--ink);
   box-shadow: inset 0 1px 0 rgba(var(--white-rgb), 0.9);
   transition:
-    transform 180ms ease,
     border-color 180ms ease,
     background-color 180ms ease,
     color 180ms ease;
 }
 
-.reach-link:hover {
-  transform: translateY(-1px);
-  border-color: var(--line);
+.reach-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px transparent,
+    inset 0 0 0 2px transparent;
+  opacity: 0;
+  transition: box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.reach-link:hover,
+.reach-link:focus-visible {
+  border-color: rgba(var(--ink-rgb), 0.08);
   background: var(--panel-muted);
   color: var(--accent);
+}
+
+.reach-link:hover::after {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 1px var(--interactive-outline),
+    inset 0 0 0 2px var(--interactive-outline-soft);
+}
+
+.reach-link:focus-visible::after {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 1px var(--interactive-outline),
+    inset 0 0 0 2px var(--interactive-outline-strong);
 }
 
 .reach-link-icon {
@@ -1661,15 +1808,48 @@
   width: fit-content;
   min-height: 3.55rem;
   padding: 0.95rem 1rem;
+  position: relative;
   border-radius: 1rem;
   border: 1px solid rgba(var(--ink-rgb), 0.07);
   background: rgba(var(--white-rgb), 0.86);
   color: var(--ink);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
-.reach-mail:hover {
-  border-color: var(--line);
+.reach-mail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px transparent,
+    inset 0 0 0 2px transparent;
+  opacity: 0;
+  transition: box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.reach-mail:hover,
+.reach-mail:focus-visible {
+  border-color: rgba(var(--ink-rgb), 0.07);
   background: var(--panel-muted);
+}
+
+.reach-mail:hover::after {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 1px var(--interactive-outline),
+    inset 0 0 0 2px var(--interactive-outline-soft);
+}
+
+.reach-mail:focus-visible::after {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 1px var(--interactive-outline),
+    inset 0 0 0 2px var(--interactive-outline-strong);
 }
 
 .reach-mail-label {

@@ -38,6 +38,9 @@
   --cool-soft: var(--primary-soft);
   --shadow: 0 24px 64px rgba(53, 76, 91, 0.14);
   --shadow-soft: 0 14px 30px rgba(53, 76, 91, 0.1);
+  --interactive-outline: rgba(var(--primary-rgb), 0.22);
+  --interactive-outline-soft: rgba(var(--primary-rgb), 0.12);
+  --interactive-outline-strong: rgba(var(--primary-rgb), 0.3);
   --radius-xl: 2rem;
   --radius-lg: 1.5rem;
   --radius-md: 1rem;
