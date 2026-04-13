@@ -34,20 +34,25 @@ templ FooterCardHead(kicker, title, description string) {
   </div>
 }
 
-templ FooterListCard(card FooterListModel) {
+templ FooterListCardShell(card FooterListModel) {
   <div class={ footerListCardClasses(card) }>
     @FooterCardHead(card.Kicker, card.Title, card.Description)
+    { children... }
+  </div>
+}
+
+templ FooterListCard(card FooterListModel) {
+  @FooterListCardShell(card) {
     <ul class={ footerLinkListClasses(card) }>
       for _, link := range card.Links {
         <li>@FooterListLink(link)</li>
       }
     </ul>
-  </div>
+  }
 }
 
 templ FooterReachCard(card FooterListModel) {
-  <div class={ footerListCardClasses(card) }>
-    @FooterCardHead(card.Kicker, card.Title, card.Description)
+  @FooterListCardShell(card) {
     if len(card.Links) > 0 {
       <div class="reach-socials">
         for _, link := range card.Links[:len(card.Links)-1] {
@@ -59,7 +64,7 @@ templ FooterReachCard(card FooterListModel) {
         </a>
       </div>
     }
-  </div>
+  }
 }
 
 templ FooterSummaryCard(summary FooterSummary) {

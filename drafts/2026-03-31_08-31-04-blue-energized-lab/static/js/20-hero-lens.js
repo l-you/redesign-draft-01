@@ -111,15 +111,35 @@
   const setHeroLensNodePosition = (element, x, y) => {
     if (!element) return;
 
-    const nextX = String(x);
-    const nextY = String(y);
+    const graphRect = heroLensGraph?.getBoundingClientRect();
+    const elementRect = element.getBoundingClientRect();
+    const snapPercentToPixel = (value, size) => {
+      if (!(size > 0)) {
+        return value;
+      }
 
-    if (element.dataset.nodeX === nextX && element.dataset.nodeY === nextY) {
+      return (Math.round((value / 100) * size) / size) * 100;
+    };
+    const snappedX = snapPercentToPixel(x, graphRect?.width ?? 0);
+    const snappedY = snapPercentToPixel(y, graphRect?.height ?? 0);
+    const offsetX = String(Math.round((elementRect?.width ?? 0) * 0.5)) + "px";
+    const offsetY = String(Math.round((elementRect?.height ?? 0) * 0.5)) + "px";
+    const nextX = String(snappedX);
+    const nextY = String(snappedY);
+
+    if (
+      element.dataset.nodeX === nextX &&
+      element.dataset.nodeY === nextY &&
+      element.style.getPropertyValue("--node-offset-x") === offsetX &&
+      element.style.getPropertyValue("--node-offset-y") === offsetY
+    ) {
       return;
     }
 
-    element.style.setProperty("--node-x", x + "%");
-    element.style.setProperty("--node-y", y + "%");
+    element.style.setProperty("--node-x", snappedX + "%");
+    element.style.setProperty("--node-y", snappedY + "%");
+    element.style.setProperty("--node-offset-x", offsetX);
+    element.style.setProperty("--node-offset-y", offsetY);
     element.dataset.nodeX = nextX;
     element.dataset.nodeY = nextY;
   };

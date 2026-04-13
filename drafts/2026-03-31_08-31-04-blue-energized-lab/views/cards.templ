@@ -19,11 +19,7 @@ templ Card(card CardModel) {
     </div>
     <div class="card-meta">
       @ActionLinksContainer("card-links", card.Links)
-      <div class="card-footer">
-        for _, chip := range card.Chips {
-          <span class="chip">{ chip }</span>
-        }
-      </div>
+      @ChipList("card-footer", card.Chips)
     </div>
   </article>
 }

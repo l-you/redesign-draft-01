@@ -14,22 +14,23 @@ templ SectionShell(shell SectionShellModel) {
   </section>
 }
 
+templ SectionBrow(section NavSection, eyebrow, className string) {
+  <div class={ className }>
+    <span class="section-tag">{ section.Index }</span>
+    <span class="eyebrow">{ eyebrow }</span>
+  </div>
+}
+
 templ SectionHeader(header SectionHeaderModel) {
   if header.Variant == SectionHeaderVariantHero {
     <div class="section-header section-header-hero">
-      <div class="hero-brow">
-        <span class="section-tag">{ header.Section.Index }</span>
-        <span class="eyebrow">{ header.Eyebrow }</span>
-      </div>
+      @SectionBrow(header.Section, header.Eyebrow, "hero-brow")
       <h1>{ header.Title }</h1>
       <p class="hero-lede">{ header.Description }</p>
     </div>
   } else if header.Variant == SectionHeaderVariantBoard {
     <div class="section-header section-header-board board-intro">
-      <div class="board-brow">
-        <span class="section-tag">{ header.Section.Index }</span>
-        <span class="eyebrow">{ header.Eyebrow }</span>
-      </div>
+      @SectionBrow(header.Section, header.Eyebrow, "board-brow")
       <div class="board-copy">
         <h2>{ header.Title }</h2>
         <p>{ header.Description }</p>
@@ -37,10 +38,7 @@ templ SectionHeader(header SectionHeaderModel) {
     </div>
   } else if header.Variant == SectionHeaderVariantFooter {
     <div class="section-header section-header-footer">
-      <div class="board-brow">
-        <span class="section-tag">{ header.Section.Index }</span>
-        <span class="eyebrow">{ header.Eyebrow }</span>
-      </div>
+      @SectionBrow(header.Section, header.Eyebrow, "board-brow")
       <div class="footer-heading">
         <h2>{ header.Title }</h2>
         <p>{ header.Description }</p>
@@ -62,20 +60,14 @@ templ HeroSection(hero HeroModel) {
     </article>
 
     <aside class="hero-side reveal delay-1">
-      @HeroLensPanelView(hero.Lens)
+      @HeroLensView(hero.Lens)
       @HeroSideStatsView(hero.Stats)
     </aside>
   }
 }
 
-templ HeroLensPanelView(lens HeroLensModel) {
-  <div class="hero-lens-panel">
-    @HeroLensView(lens)
-  </div>
-}
-
 templ HeroSideStatsView(stats []StatPanel) {
-  <div class="hero-side-panel surface-panel surface-panel-shell">
+  <div class="surface-panel surface-panel-shell">
     <div class="side-grid">
       for _, stat := range stats {
         @StatPanelView(stat)

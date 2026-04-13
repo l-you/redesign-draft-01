@@ -51,6 +51,11 @@
   --desktop-column-top-gap: var(--sticky-gap);
   --desktop-sticky-offset: 6rem;
   --mobile-sticky-offset: 8.5rem;
+  --type-overline: 0.75rem;
+  --type-caption: 0.8125rem;
+  --type-lede: clamp(0.98rem, 0.22vw + 0.94rem, 1.08rem);
+  --type-card-title: clamp(1.35rem, 0.55vw + 1.08rem, 1.8rem);
+  --tracking-overline: 0.12em;
   --font-body: "Aptos", "Segoe UI", "Trebuchet MS", sans-serif;
   --font-display: "Avenir Next Condensed", "Arial Narrow", "Gill Sans", sans-serif;
   --font-mono: "IBM Plex Mono", "Cascadia Mono", "SFMono-Regular", monospace;
@@ -109,8 +114,10 @@ img {
 .footer-kicker,
 .mobile-caption {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.14em;
+  font-size: var(--type-overline);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-overline);
   text-transform: uppercase;
 }
 
