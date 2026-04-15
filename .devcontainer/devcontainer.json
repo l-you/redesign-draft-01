@@ -1,6 +1,6 @@
 {
   "name": "redesign-draft-01",
-  "image": "mcr.microsoft.com/devcontainers/go",
+  "image": "mcr.microsoft.com/devcontainers/go:2.1-1.26-trixie",
   "workspaceFolder": "/workspaces/redesign-draft-01",
   "forwardPorts": [
     3000
