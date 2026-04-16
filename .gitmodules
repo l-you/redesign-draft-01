@@ -1,3 +1,6 @@
 [submodule "cms"]
 	path = cms
 	url = https://github.com/RevoTale/cms
+[submodule "root-website"]
+	path = root-website
+	url = https://github.com/RevoTale/root-website
