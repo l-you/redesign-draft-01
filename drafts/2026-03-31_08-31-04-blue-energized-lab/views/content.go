@@ -118,7 +118,7 @@ func defaultHero(section NavSection) HeroModel {
 					ID:        "blog",
 					SectionID: "blog",
 					Label:     "Blog",
-					Detail:    "Notes / Articles / Micro Tales",
+					Detail:    "Notes / Articles / Micro Tales / more",
 					Children: []HeroLensChild{
 						{Label: "Notes", URL: "https://revotale.com/blog/notes"},
 						{Label: "Articles", URL: "https://revotale.com/blog/articles"},
@@ -129,7 +129,7 @@ func defaultHero(section NavSection) HeroModel {
 					ID:        "games",
 					SectionID: "games",
 					Label:     "Games",
-					Detail:    "Browser Games / Battleship",
+					Detail:    "Browser Games / Battleship / more",
 					Children: []HeroLensChild{
 						{Label: "Browser Games", URL: "https://revotale.com/browser-games"},
 						{Label: "Battleship by Link", URL: "https://sea-battle.revotale.com"},
@@ -139,7 +139,7 @@ func defaultHero(section NavSection) HeroModel {
 					ID:        "source",
 					SectionID: "source",
 					Label:     "Open Source",
-					Detail:    "Lovely Eye / nav utils / scroll restore",
+					Detail:    "Lovely Eye / nav utils / scroll restore / more",
 					Children: []HeroLensChild{
 						{Label: "Lovely Eye", URL: "https://github.com/RevoTale/lovely-eye"},
 						{Label: "next-navigation-utils", URL: "https://github.com/RevoTale/next-navigation-utils"},
@@ -150,7 +150,7 @@ func defaultHero(section NavSection) HeroModel {
 					ID:        "services",
 					SectionID: "services",
 					Label:     "Services",
-					Detail:    "Watcharr / Gatus / Memos",
+					Detail:    "Watcharr / Gatus / Memos / more",
 					Children: []HeroLensChild{
 						{Label: "Watcharr", URL: "https://github.com/sbondCo/Watcharr"},
 						{Label: "Gatus", URL: "https://github.com/TwiN/gatus"},
@@ -161,7 +161,7 @@ func defaultHero(section NavSection) HeroModel {
 					ID:        "utilities",
 					SectionID: "utilities",
 					Label:     "Utilities",
-					Detail:    "Randomizer / URL / Video",
+					Detail:    "Randomizer / URL / Video / more",
 					Children: []HeroLensChild{
 						{Label: "Random Record Selector", URL: "https://revotale.com/utilities/random-record-selector"},
 						{Label: "URL Encode/Decode", URL: "https://revotale.com/utilities/url/encode-decode"},

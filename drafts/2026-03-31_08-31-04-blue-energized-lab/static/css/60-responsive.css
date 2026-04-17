@@ -545,7 +545,8 @@
   }
 
   .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-branch-label {
-    font-size: var(--type-overline);
+    font-size: 1.04rem;
+    line-height: 1.02;
   }
 
   .hero-lens[data-hero-lens-enhanced="true"] .hero-lens-branch-detail {
