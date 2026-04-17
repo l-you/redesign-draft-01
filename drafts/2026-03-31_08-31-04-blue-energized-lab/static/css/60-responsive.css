@@ -20,21 +20,36 @@
   .brand-mark {
     width: 3rem;
     height: 3rem;
-    margin-bottom: 0.75rem;
   }
 
-  .brand .mono {
-    margin-bottom: 0.4rem;
+  .brand-header {
+    gap: 0.82rem;
   }
 
-  .brand strong {
-    margin-bottom: 0.35rem;
-    font-size: clamp(1.6rem, 0.75vw + 1.2rem, 2rem);
+  .brand-title {
+    font-size: 1.78rem;
   }
 
-  .brand p {
+  .brand-description {
     font-size: 0.98rem;
     line-height: 1.55;
+  }
+
+  .brand.is-condensed {
+    padding: 0.74rem 0.84rem;
+  }
+
+  .brand.is-condensed .brand-mark {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .brand.is-condensed .brand-header {
+    gap: 0.55rem;
+  }
+
+  .brand.is-condensed .brand-title {
+    font-size: 1.18rem;
   }
 
   .rail-nav {
@@ -70,6 +85,7 @@
     font-size: 0.98rem;
     line-height: 1.45;
   }
+
 }
 
 @media (max-height: 760px) and (min-width: 1121px) {
@@ -83,7 +99,6 @@
 
   .rail-sticky {
     gap: 0.6rem;
-    grid-template-rows: auto minmax(0, 1fr) auto;
   }
 
   .brand {
@@ -99,16 +114,31 @@
   .brand-mark {
     width: 2.65rem;
     height: 2.65rem;
-    margin-bottom: 0.6rem;
   }
 
-  .brand strong {
+  .brand-header {
+    gap: 0.74rem;
+  }
+
+  .brand-title {
     font-size: 1.55rem;
   }
 
-  .brand p,
-  .rail-status p {
-    display: none;
+  .brand.is-condensed {
+    padding: 0.68rem 0.78rem;
+  }
+
+  .brand.is-condensed .brand-mark {
+    width: 1.92rem;
+    height: 1.92rem;
+  }
+
+  .brand.is-condensed .brand-header {
+    gap: 0.5rem;
+  }
+
+  .brand.is-condensed .brand-title {
+    font-size: 1.12rem;
   }
 
   .rail-nav {
@@ -148,6 +178,13 @@
   .rail-status .mono {
     margin-bottom: 0;
   }
+
+  .brand-description,
+  .rail-status p {
+    font-size: 0.92rem;
+    line-height: 1.38;
+  }
+
 }
 
 @media (max-width: 1120px) {

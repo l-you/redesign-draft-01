@@ -40,27 +40,53 @@ Desktop navigation lives in the left rail:
 - wrapper: `.rail`
 - layout shell: `.rail-sticky`
 - scrollable section list: `.rail-nav`
+- top brand card: `.brand`
+- bottom status panel: `.rail-status`
 - active items: `.rail-link.active`
 
-The rail itself stays sticky while the page scrolls. The brand block and status block stay fixed inside that sticky rail, and only the section list (`.rail-nav`) is allowed to scroll vertically.
+The rail itself stays sticky while the page scrolls, but the desktop rail chrome does not scroll internally anymore.
 
-When the active section changes, `scrollRailToActive()` keeps the matching `.rail-link` visible inside `.rail-nav`.
+- the brand card stays in the top row of the rail
+- the section list owns the only internal desktop rail scroll
+- the status block stays in the bottom row of the rail
+- the rail shell itself does not become a scroll container
+
+That keeps the structure deterministic:
+
+- top: brand
+- middle: nav list
+- bottom: status readout
+
+The desktop status readout now shows the current section status sentence.
+
+The brand collapse is now driven by page state, not rail scroll:
+
+- if the main page is scrolled down past the shallow desktop threshold, the brand condenses
+- if the active section is no longer the first section, the brand condenses
+- it expands again only when the page is back near the top and the first section is active
+
+That means the brand reacts correctly to both:
+
+- ordinary page scrolling
+- section changes triggered by clicking rail links
+
+When the active section changes, `scrollRailToActive()` keeps the matching `.rail-link` visible inside the independently scrolling `.rail-nav` list.
 
 On low-height desktop screens, the rail switches into a compact mode in CSS:
 
 - the brand block shrinks first
 - link rows tighten slightly
 - the status block compresses
-- on very short heights, long descriptive copy in the brand and status blocks is removed before the section list is sacrificed
+- on very short heights, type and spacing tighten before the section list is sacrificed
 
 The rule is intentionally simple:
 
 - if the first section is active, the rail scrolls to the top
 - if the last section is active, the rail scrolls to the bottom
 - if the active link is already fully visible, the rail does not move
-- otherwise, the rail uses a nearest-edge scroll to reveal the active link
+- otherwise, the nav list uses a nearest-edge scroll to reveal the active link
 
-That behavior is intentionally separate from page scroll. The page scroll chooses the active section; the rail only follows to keep the active item visible.
+That behavior is intentionally separate from page scroll. The page scroll chooses the active section and the brand collapse state; the nav list only follows to keep the active item visible.
 
 ## Mobile Behavior
 

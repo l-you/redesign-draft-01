@@ -37,6 +37,7 @@ Load order in `views/layout.templ` matters:
 ### Constants
 
 - `MOBILE_NAV_SCROLL_DURATION: 140`
+- `DESKTOP_RAIL_CONDENSE_SCROLL_Y: 12`
 - `RAIL_NAV_SCROLL_DURATION: 160`
 - `SECTION_JUMP_SCROLL_DURATION: 260`
 - `MOBILE_BAR_CONDENSE_SCROLL_Y: 12`
@@ -76,11 +77,13 @@ The module reads:
 
 - all `[data-link]` items
 - all `[data-section]` sections
+- desktop rail brand
 - desktop rail status text
 - mobile section labels
 - `.mobile-bar`
 - `.mobile-switch`
 - `.rail-nav`
+- `.brand`
 
 The module also builds a `sectionMeta` map from section attributes:
 
@@ -166,13 +169,36 @@ This uses direct horizontal `scrollTo()` behavior instead of `scrollIntoView()` 
 
 `scrollRailToActive()`:
 
-- bails out if the rail does not overflow
+- bails out if `.rail-nav` does not overflow
 - scrolls to top when the first item is active
 - scrolls to bottom when the last item is active
-- otherwise checks if the active link is already fully visible with padding
+- otherwise checks if the active link is already fully visible inside `.rail-nav`
 - if not, scrolls only enough to reveal the nearest hidden edge
 
 This is not a full recentering algorithm. It is a visibility-preserving follower.
+
+### Rail chrome sync
+
+Desktop rail chrome is now synchronized from page state, not from rail scroll.
+
+`syncDesktopRailState()`:
+
+- checks whether the viewport is in desktop layout
+- condenses the brand when `window.scrollY` passes the desktop threshold
+- also condenses the brand whenever the active section is no longer the first section
+- expands the brand only when both are true:
+  - the page is back near the top
+  - the first section is active
+
+The current desktop condense threshold lives in `00-runtime.js`:
+
+- `DESKTOP_RAIL_CONDENSE_SCROLL_Y: 12`
+
+This matches the mobile-bar philosophy:
+
+- the roomy state is visible on load
+- the condensed state activates almost immediately once the page moves
+- the desktop brand uses a simple class toggle instead of a scroll-progress morph
 
 ### Section update flow
 
@@ -182,10 +208,12 @@ It updates:
 
 - `Draft.state.activeSectionId`
 - `.active` classes on all nav links
+- desktop status section title
 - desktop status text
 - mobile section index/title
 - condensed mobile inline index/title
 - hero-lens branch sync via `Draft.heroLens.syncHeroLensBranchFromSection()`
+- desktop rail brand condense state
 - rail and mobile nav scroll position unless explicitly disabled
 
 ### Scroll scheduling

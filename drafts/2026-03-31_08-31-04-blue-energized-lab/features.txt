@@ -2,7 +2,9 @@ Blue-energized RevoTale lab homepage for a Software Organization, not a software
 
 Current features
 - Real RevoTale structure from the live site: Dock, Browser Games, Blog, Open Source, Self Hosted Services, Utilities, and the footer.
-- Shared active-section system across the desktop rail, mobile bar, rail status text, and hero lens.
+- Shared active-section system across the desktop rail, collapsing rail brand, mobile bar, rail status text, and hero lens.
+- Desktop rail uses a fixed three-zone layout: brand card at the top, independently scrollable `rail-nav` in the middle, and `STATUS READOUT` pinned at the bottom.
+- Desktop brand condenses to logo + `RevoTale` when the main page scroll leaves the top or when another section becomes active; it expands again only near the top with the first section active.
 - Desktop rail and main content aligned to the same top paper-border line.
 - Mobile top bar starts roomy, then condenses on scroll: it sticks flush to the viewport top, removes the top border/radius, hides extra captions, and compresses the current section into an inline `00 / Dock` readout while keeping the section switch visible.
 - Hero note restyled as a labeled structure note with a calmer lab-paper surface, left accent rail, and inset ring.
@@ -18,6 +20,6 @@ Current features
 - Footer language links use visible locale flags from lipis/flag-icons, responsive columns, wrapping labels, and cleaner dark-theme link/focus states.
 - Footer navigation map card reuses the same card-heading structure as the other footer cards.
 - CSS and JavaScript are split into independently linked modules by concern under `static/css` and `static/js`, with short README descriptions for each module set.
-- `navigation-behavior.md` documents the section-tracking logic, sticky offsets, and carousel isolation.
+- `navigation-behavior.md` documents the section-tracking logic, fixed desktop rail behavior, sticky offsets, and carousel isolation.
 
 Design rule: structural and secondary elements should stay squarer, while elements in the user's primary action path should stay rounder to keep affordance clear.

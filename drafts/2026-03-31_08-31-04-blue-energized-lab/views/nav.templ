@@ -52,17 +52,21 @@ templ NavItem(item NavItemModel, active bool) {
 
 templ RailBrand(model PageModel) {
   <div class="brand reveal surface-panel">
-    <div class="brand-mark" aria-hidden="true">
-      @LabOrb("brand-eye")
+    <div class="brand-header">
+      <div class="brand-mark" aria-hidden="true">
+        @LabOrb("brand-eye")
+      </div>
+      <div class="brand-copy">
+        <small class="mono brand-eyebrow">{ model.RailBrandEyebrow }</small>
+        <strong class="brand-title">{ model.RailBrandTitle }</strong>
+      </div>
     </div>
-    <small class="mono">{ model.RailBrandEyebrow }</small>
-    <strong>{ model.RailBrandTitle }</strong>
-    <p>{ model.RailBrandDescription }</p>
+    <p class="brand-description">{ model.RailBrandDescription }</p>
   </div>
 }
 
 templ RailNav(model PageModel) {
-  <nav class="rail-nav reveal delay-1 surface-panel" aria-label="Section navigation">
+  <nav class="rail-nav-shell rail-nav reveal delay-1 surface-panel" aria-label="Section navigation">
     for _, item := range navItems(model.NavSections, NavItemVariantRail) {
       @NavItem(item, item.Section.ID == model.ActiveSectionID)
     }

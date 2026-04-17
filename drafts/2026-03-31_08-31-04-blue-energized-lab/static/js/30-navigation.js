@@ -18,6 +18,7 @@
   );
   const mobileBar = document.querySelector(".mobile-bar");
   const mobileSwitch = document.querySelector(".mobile-switch");
+  const railBrand = document.querySelector(".brand");
   const railNav = document.querySelector(".rail-nav");
   const initialSectionId = sections[0]?.getAttribute("id") ?? "dock";
   const sectionMeta = new Map(
@@ -33,6 +34,7 @@
   );
   const state = Draft.state;
   const {
+    DESKTOP_RAIL_CONDENSE_SCROLL_Y,
     MOBILE_BAR_CONDENSE_SCROLL_Y,
     MOBILE_NAV_SCROLL_DURATION,
     RAIL_NAV_SCROLL_DURATION,
@@ -40,6 +42,18 @@
   } = Draft.constants;
   const { animateAxisScroll, animateWindowScrollTo, clamp, lerp } = Draft.utils;
   let ticking = false;
+
+  const syncDesktopRailState = () => {
+    const isDesktop = !window.matchMedia("(max-width: 1120px)").matches;
+    const shouldCondense =
+      isDesktop &&
+      (window.scrollY > DESKTOP_RAIL_CONDENSE_SCROLL_Y ||
+        state.activeSectionId !== initialSectionId);
+
+    if (!railBrand) return;
+
+    railBrand.classList.toggle("is-condensed", shouldCondense);
+  };
 
   const syncMobileBarState = () => {
     if (!mobileBar) return;
@@ -75,7 +89,10 @@
   };
 
   const scrollRailToActive = id => {
-    if (!railNav || window.matchMedia("(max-width: 1120px)").matches) {
+    if (
+      !railNav ||
+      window.matchMedia("(max-width: 1120px)").matches
+    ) {
       return;
     }
 
@@ -173,6 +190,7 @@
     }
 
     Draft.heroLens?.syncHeroLensBranchFromSection?.(id);
+    syncDesktopRailState();
 
     if (scrollMobileNav) {
       scrollMobileNavToActive(id);
@@ -313,10 +331,17 @@
   window.addEventListener("scroll", requestSyncSectionState, {
     passive: true,
   });
-  window.addEventListener("resize", requestSyncSectionState);
-  window.addEventListener("load", requestSyncSectionState);
+  window.addEventListener("resize", () => {
+    syncDesktopRailState();
+    requestSyncSectionState();
+  });
+  window.addEventListener("load", () => {
+    syncDesktopRailState();
+    requestSyncSectionState();
+  });
 
   Draft.heroLens?.initHeroLens?.();
+  syncDesktopRailState();
   requestSyncSectionState();
   Draft.initCardCarousels?.();
 })();
