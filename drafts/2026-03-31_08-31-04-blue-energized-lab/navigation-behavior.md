@@ -51,6 +51,9 @@ The rail itself stays sticky while the page scrolls, but the desktop rail chrome
 - the status block stays in the bottom row of the rail
 - the rail shell itself does not become a scroll container
 
+On taller desktop viewports, the nav card does not stretch just to fill empty vertical space.
+It keeps its content height, `STATUS READOUT` sits directly below it, and any remaining space below that reads as the page background instead of a stretched card surface.
+
 That keeps the structure deterministic:
 
 - top: brand

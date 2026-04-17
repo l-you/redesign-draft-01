@@ -4,6 +4,7 @@ Current features
 - Real RevoTale structure from the live site: Dock, Browser Games, Blog, Open Source, Self Hosted Services, Utilities, and the footer.
 - Shared active-section system across the desktop rail, collapsing rail brand, mobile bar, rail status text, and hero lens.
 - Desktop rail uses a fixed three-zone layout: brand card at the top, independently scrollable `rail-nav` in the middle, and `STATUS READOUT` pinned at the bottom.
+- On tall desktop viewports, the nav card hugs its content height instead of stretching to fill spare rail height; spare lower space falls back to the page background, with `STATUS READOUT` directly below the nav card.
 - Desktop brand condenses to logo + `RevoTale` when the main page scroll leaves the top or when another section becomes active; it expands again only near the top with the first section active.
 - Desktop rail and main content aligned to the same top paper-border line.
 - Mobile top bar starts roomy, then condenses on scroll: it sticks flush to the viewport top, removes the top border/radius, hides extra captions, and compresses the current section into an inline `00 / Dock` readout while keeping the section switch visible.

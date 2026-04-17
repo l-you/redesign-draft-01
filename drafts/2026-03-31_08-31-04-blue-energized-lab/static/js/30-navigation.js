@@ -18,8 +18,11 @@
   );
   const mobileBar = document.querySelector(".mobile-bar");
   const mobileSwitch = document.querySelector(".mobile-switch");
+  const railFrame = document.querySelector(".rail-sticky");
   const railBrand = document.querySelector(".brand");
   const railNav = document.querySelector(".rail-nav");
+  const railStatus = document.querySelector(".rail-status");
+  const railStatusCopy = document.querySelector(".rail-status-copy");
   const initialSectionId = sections[0]?.getAttribute("id") ?? "dock";
   const sectionMeta = new Map(
     sections.map(section => [
@@ -42,6 +45,76 @@
   } = Draft.constants;
   const { animateAxisScroll, animateWindowScrollTo, clamp, lerp } = Draft.utils;
   let ticking = false;
+  let statusTransitionFrame = 0;
+
+  const finishStatusTransition = () => {
+    if (!railStatusCopy) return;
+
+    railStatusCopy.style.removeProperty("height");
+    syncRailNavHeight();
+  };
+
+  const syncStatusText = nextText => {
+    if (!status) return;
+
+    if (status.textContent === nextText) {
+      syncRailNavHeight();
+      return;
+    }
+
+    if (
+      !railStatusCopy ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      status.textContent = nextText;
+      syncRailNavHeight();
+      return;
+    }
+
+    window.cancelAnimationFrame(statusTransitionFrame);
+
+    const startHeight = railStatusCopy.getBoundingClientRect().height;
+    railStatusCopy.style.height = `${Math.max(0, Math.round(startHeight))}px`;
+    status.textContent = nextText;
+
+    const endHeight = railStatusCopy.scrollHeight;
+
+    if (Math.abs(endHeight - startHeight) < 1) {
+      finishStatusTransition();
+      return;
+    }
+
+    void railStatusCopy.offsetHeight;
+
+    statusTransitionFrame = window.requestAnimationFrame(() => {
+      railStatusCopy.style.height = `${Math.max(0, Math.round(endHeight))}px`;
+      syncRailNavHeight();
+    });
+  };
+
+  const syncRailNavHeight = () => {
+    if (!railFrame || !railNav || !railStatus || !railBrand) return;
+
+    const isDesktop = !window.matchMedia("(max-width: 1120px)").matches;
+
+    if (!isDesktop) {
+      railNav.style.removeProperty("height");
+      return;
+    }
+
+    const frameStyles = window.getComputedStyle(railFrame);
+    const gap = parseFloat(frameStyles.rowGap || frameStyles.gap || "0") || 0;
+    const frameHeight = railFrame.clientHeight;
+    const brandHeight = railBrand.getBoundingClientRect().height;
+    const statusHeight = railStatus.getBoundingClientRect().height;
+    const availableHeight = Math.max(
+      0,
+      frameHeight - brandHeight - statusHeight - gap * 2,
+    );
+    const targetHeight = Math.min(railNav.scrollHeight, availableHeight);
+
+    railNav.style.height = `${Math.max(0, Math.round(targetHeight))}px`;
+  };
 
   const syncDesktopRailState = () => {
     const isDesktop = !window.matchMedia("(max-width: 1120px)").matches;
@@ -53,6 +126,7 @@
     if (!railBrand) return;
 
     railBrand.classList.toggle("is-condensed", shouldCondense);
+    window.requestAnimationFrame(syncRailNavHeight);
   };
 
   const syncMobileBarState = () => {
@@ -166,9 +240,7 @@
         link.classList.toggle("active", link.getAttribute("data-link") === id);
       });
 
-      if (status) {
-        status.textContent = meta.status;
-      }
+      syncStatusText(meta.status);
 
       if (mobileSectionIndex) {
         mobileSectionIndex.textContent = meta.index;
@@ -281,6 +353,7 @@
     ticking = false;
     syncMobileBarState();
     updateActiveSection(getCurrentSectionId());
+    syncRailNavHeight();
   };
 
   const requestSyncSectionState = () => {
@@ -340,8 +413,25 @@
     requestSyncSectionState();
   });
 
+  if (railFrame && railNav && railStatus && railBrand) {
+    const observer = new ResizeObserver(() => {
+      syncRailNavHeight();
+    });
+
+    observer.observe(railFrame);
+    observer.observe(railBrand);
+    observer.observe(railStatus);
+  }
+
+  railStatusCopy?.addEventListener("transitionend", event => {
+    if (event.propertyName !== "height") return;
+
+    finishStatusTransition();
+  });
+
   Draft.heroLens?.initHeroLens?.();
   syncDesktopRailState();
+  syncRailNavHeight();
   requestSyncSectionState();
   Draft.initCardCarousels?.();
 })();
