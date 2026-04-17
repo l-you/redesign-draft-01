@@ -292,6 +292,7 @@
 .rail-link {
   display: flex;
   align-items: center;
+  min-height: var(--rail-link-min-height);
   gap: var(--rail-link-gap);
   padding:
     var(--rail-link-padding-y)

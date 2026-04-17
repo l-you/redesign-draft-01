@@ -55,10 +55,11 @@
   --rail-stack-gap: clamp(0.6rem, 0.3rem + 0.58vh, 1rem);
   --rail-nav-padding: clamp(0.45rem, 0.3rem + 0.22vh, 0.56rem);
   --rail-nav-gap: clamp(0.3rem, 0.16rem + 0.22vh, 0.38rem);
-  --rail-link-gap: clamp(0.6rem, 0.38rem + 0.34vh, 0.72rem);
-  --rail-link-padding-y: clamp(0.56rem, 0.34rem + 0.38vh, 0.78rem);
-  --rail-link-padding-right: clamp(0.65rem, 0.5rem + 0.28vh, 0.84rem);
-  --rail-link-padding-left: clamp(0.58rem, 0.42rem + 0.26vh, 0.68rem);
+  --rail-link-gap: clamp(0.72rem, 0.54rem + 0.32vh, 0.86rem);
+  --rail-link-min-height: clamp(2.92rem, 2.68rem + 0.38vh, 3.12rem);
+  --rail-link-padding-y: clamp(0.72rem, 0.54rem + 0.32vh, 0.9rem);
+  --rail-link-padding-right: clamp(0.82rem, 0.68rem + 0.24vh, 0.96rem);
+  --rail-link-padding-left: clamp(0.72rem, 0.58rem + 0.22vh, 0.84rem);
   --rail-link-radius: clamp(0.95rem, 0.82rem + 0.2vh, 1rem);
   --rail-link-label-size: clamp(0.98rem, 0.84rem + 0.24vh, 1.04rem);
   --rail-node-size: clamp(0.78rem, 0.62rem + 0.24vh, 0.9rem);
