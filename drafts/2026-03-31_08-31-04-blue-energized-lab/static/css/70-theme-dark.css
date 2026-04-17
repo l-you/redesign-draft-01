@@ -129,7 +129,6 @@
   .card,
   .brand-mark,
   .status-indicator,
-  .mini-panel,
   .card-media.placeholder,
   .reach-link,
   .reach-mail,
@@ -199,8 +198,7 @@
   .board h2,
   .footer-zone h2,
   .card-copy h3,
-  .footer-card-head h3,
-  .mini-panel strong {
+  .footer-card-head h3 {
     color: var(--ink-title);
   }
 

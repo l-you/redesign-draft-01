@@ -67,6 +67,8 @@ func TestPageRenderSmoke(t *testing.T) {
 		`data-carousel-prev`,
 		`data-carousel-next`,
 		`data-carousel-scrollbar`,
+		`class="hero-lens-branch-count">45 notes</span>`,
+		`class="hero-lens-branch-count">19 repos</span>`,
 		`data-section-index="03 / Section"`,
 		`data-section-number="03"`,
 		`data-section-title="Open Source"`,

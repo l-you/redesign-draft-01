@@ -72,7 +72,6 @@ type HeroModel struct {
 	Actions     []ActionLink
 	Chips       []string
 	Lens        HeroLensModel
-	Stats       []StatPanel
 }
 
 type HeroLensModel struct {
@@ -88,18 +87,13 @@ type HeroLensBranch struct {
 	SectionID string
 	Label     string
 	Detail    string
+	CountText string
 	Children  []HeroLensChild
 }
 
 type HeroLensChild struct {
 	Label string
 	URL   string
-}
-
-type StatPanel struct {
-	Label       string
-	Value       string
-	Description string
 }
 
 type BoardSectionModel struct {

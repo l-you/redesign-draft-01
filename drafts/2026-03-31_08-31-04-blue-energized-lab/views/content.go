@@ -4,8 +4,15 @@ import "fmt"
 
 func DefaultPageModel() PageModel {
 	navSections := defaultNavSections()
+	boards := []BoardSectionModel{
+		defaultGamesBoard(navSections[1]),
+		defaultBlogBoard(navSections[2]),
+		defaultSourceBoard(navSections[3]),
+		defaultServicesBoard(navSections[4]),
+		defaultUtilitiesBoard(navSections[5]),
+	}
 
-	return PageModel{
+	model := PageModel{
 		DocumentTitle:        "RevoTale",
 		DocumentDescription:  "We are a software organization that specializes in building web applications. Elegant solutions for demanding tasks.",
 		ActiveSectionID:      navSections[0].ID,
@@ -17,15 +24,12 @@ func DefaultPageModel() PageModel {
 		MobileCaption:        "Blue Lab Index",
 		NavSections:          navSections,
 		Hero:                 defaultHero(navSections[0]),
-		Boards: []BoardSectionModel{
-			defaultGamesBoard(navSections[1]),
-			defaultBlogBoard(navSections[2]),
-			defaultSourceBoard(navSections[3]),
-			defaultServicesBoard(navSections[4]),
-			defaultUtilitiesBoard(navSections[5]),
-		},
-		Footer: defaultFooter(navSections[6]),
+		Boards:               boards,
+		Footer:               defaultFooter(navSections[6]),
 	}
+	applyHomeBranchCounts(&model)
+
+	return model
 }
 
 func defaultNavSections() []NavSection {
@@ -164,28 +168,6 @@ func defaultHero(section NavSection) HeroModel {
 						{Label: "Video Speed Changer", URL: "https://revotale.com/utilities/video-speed-up-slow-down"},
 					},
 				},
-			},
-		},
-		Stats: []StatPanel{
-			{
-				Label:       "Boards",
-				Value:       "5",
-				Description: "Browser Games, Blog, Open Source, Services, Utilities.",
-			},
-			{
-				Label:       "Notes",
-				Value:       "10",
-				Description: "Current note cards visible in the saved homepage.",
-			},
-			{
-				Label:       "Languages",
-				Value:       "8",
-				Description: "Public locale entries listed in the live footer.",
-			},
-			{
-				Label:       "Reach",
-				Value:       "3",
-				Description: "GitHub, Twitter, and email stay directly reachable.",
 			},
 		},
 	}

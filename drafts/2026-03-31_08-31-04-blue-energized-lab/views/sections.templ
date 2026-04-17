@@ -61,19 +61,8 @@ templ HeroSection(hero HeroModel) {
 
     <aside class="hero-side reveal delay-1">
       @HeroLensView(hero.Lens)
-      @HeroSideStatsView(hero.Stats)
     </aside>
   }
-}
-
-templ HeroSideStatsView(stats []StatPanel) {
-  <div class="surface-panel surface-panel-shell">
-    <div class="side-grid">
-      for _, stat := range stats {
-        @StatPanelView(stat)
-      }
-    </div>
-  </div>
 }
 
 templ HeroLensView(lens HeroLensModel) {
@@ -115,6 +104,9 @@ templ HeroLensView(lens HeroLensModel) {
             >
               <span class="hero-lens-branch-label">{ branch.Label }</span>
               <span class="hero-lens-branch-detail">{ branch.Detail }</span>
+              if branch.CountText != "" {
+                <span class="hero-lens-branch-count">{ branch.CountText }</span>
+              }
             </a>
           </li>
         }
@@ -143,14 +135,6 @@ templ HeroLensView(lens HeroLensModel) {
         <a class="hero-lens-detail-link" href="#" data-hero-lens-detail-link tabindex="-1">Open section board</a>
       </div>
     </div>
-  </div>
-}
-
-templ StatPanelView(stat StatPanel) {
-  <div class="mini-panel surface-card">
-    <span class="status-label">{ stat.Label }</span>
-    <strong>{ stat.Value }</strong>
-    <span>{ stat.Description }</span>
   </div>
 }
 

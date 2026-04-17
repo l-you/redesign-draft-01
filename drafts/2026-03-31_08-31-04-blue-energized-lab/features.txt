@@ -12,6 +12,7 @@ Current features
 - Hero note restyled as a labeled structure note with a calmer lab-paper surface, left accent rail, and inset ring.
 - Hero lens restyled as a left-to-right RevoTale route web rendered with DOM nodes plus inline SVG edges.
 - Hero lens behavior: overview mode previews the primary lanes, clicking a lane drills into its own subservice web, only leaf nodes open outgoing links, and the same interactive tree runs on desktop and mobile.
+- Hero lens branch cards now carry their own section counts, replacing the old stats shell; note totals come from a live-site snapshot and Open Source repo totals come from a GitHub build snapshot.
 - Hero lens uses broadly supported web primitives instead of canvas or a free-running graph simulation. CSS handles presentation; JavaScript handles deterministic layout and state.
 - Hero lens stays a standalone card instead of inheriting padding from the right-column stats shell; mobile spacing should come from the lens card itself.
 - Hero lens branch cards need enough internal padding so the copy does not crowd the rounded border.
