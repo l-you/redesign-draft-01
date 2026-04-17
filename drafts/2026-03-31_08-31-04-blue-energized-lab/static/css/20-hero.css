@@ -67,7 +67,6 @@
 .hero-lens-kicker,
 .hero-lens-readout,
 .hero-lens-hub-kicker,
-.hero-lens-child,
 .hero-lens-back,
 .hero-lens-detail-link {
   font-family: var(--font-mono);
@@ -256,18 +255,25 @@
 .hero-lens-child {
   display: none;
   align-items: center;
-  justify-content: center;
-  padding: 0.42rem 0.62rem 0.44rem;
+  justify-content: flex-start;
+  min-height: 2rem;
+  padding: 0.4rem 0.64rem 0.44rem;
   border-radius: 0.82rem;
-  border: 1px solid var(--hero-lens-surface-border);
+  border: 1px solid transparent;
   background: var(--hero-lens-surface-subtle);
   text-decoration: none;
-  text-align: center;
-  font-size: var(--type-caption);
-  line-height: 1.18;
-  color: var(--hero-lens-text-secondary);
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+  font-weight: 560;
+  color: var(--hero-lens-text-primary);
   overflow-wrap: anywhere;
-  box-shadow: inset 0 1px 0 rgba(var(--white-rgb), 0.74);
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--ink-rgb), 0.08),
+    inset 0 1px 0 rgba(var(--white-rgb), 0.72),
+    0 8px 16px rgba(53, 76, 91, 0.04);
 }
 
 .hero-lens-child.is-active {
@@ -276,9 +282,13 @@
 
 .hero-lens-child:hover,
 .hero-lens-child:focus-visible {
-  border-color: var(--hero-lens-accent-border);
+  border-color: transparent;
   background: var(--hero-lens-surface);
   color: var(--hero-lens-accent-text);
+  box-shadow:
+    inset 0 0 0 1px var(--hero-lens-accent-border),
+    inset 0 1px 0 rgba(var(--white-rgb), 0.76),
+    0 10px 18px rgba(var(--primary-rgb), 0.08);
 }
 
 .hero-lens-detail-slot {
