@@ -98,12 +98,21 @@
     const isDesktop = !window.matchMedia("(max-width: 1120px)").matches;
 
     if (!isDesktop) {
+      railNav.hidden = false;
       railNav.style.removeProperty("height");
       return;
     }
 
+    railNav.hidden = false;
+
     const frameStyles = window.getComputedStyle(railFrame);
     const gap = parseFloat(frameStyles.rowGap || frameStyles.gap || "0") || 0;
+    const minVisibleHeight =
+      parseFloat(
+        window
+          .getComputedStyle(document.documentElement)
+          .getPropertyValue("--rail-nav-min-visible-height"),
+      ) || 66;
     const frameHeight = railFrame.clientHeight;
     const brandHeight = railBrand.getBoundingClientRect().height;
     const statusHeight = railStatus.getBoundingClientRect().height;
@@ -111,6 +120,13 @@
       0,
       frameHeight - brandHeight - statusHeight - gap * 2,
     );
+
+    if (availableHeight < minVisibleHeight) {
+      railNav.hidden = true;
+      railNav.style.removeProperty("height");
+      return;
+    }
+
     const targetHeight = Math.min(railNav.scrollHeight, availableHeight);
 
     railNav.style.height = `${Math.max(0, Math.round(targetHeight))}px`;
@@ -165,6 +181,7 @@
   const scrollRailToActive = id => {
     if (
       !railNav ||
+      railNav.hidden ||
       window.matchMedia("(max-width: 1120px)").matches
     ) {
       return;

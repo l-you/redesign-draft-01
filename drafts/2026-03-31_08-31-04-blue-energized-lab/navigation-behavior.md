@@ -50,9 +50,13 @@ The rail itself stays sticky while the page scrolls, but the desktop rail chrome
 - the section list owns the only internal desktop rail scroll
 - the status block stays in the bottom row of the rail
 - the rail shell itself does not become a scroll container
+- the brand card and status block keep their intrinsic content height and do not yield that space to the nav list
 
 On taller desktop viewports, the nav card does not stretch just to fill empty vertical space.
 It keeps its content height, `STATUS READOUT` sits directly below it, and any remaining space below that reads as the page background instead of a stretched card surface.
+
+On cramped desktop heights, the nav list is still the only compressible rail zone.
+It can shrink only until its own panel would fall below `66px`; after that, the nav card hides completely instead of crushing the brand card, status block, or the nav rows themselves.
 
 That keeps the structure deterministic:
 

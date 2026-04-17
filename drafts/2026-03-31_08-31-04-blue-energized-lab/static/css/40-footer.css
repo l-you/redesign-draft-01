@@ -28,6 +28,7 @@
 }
 
 .brand {
+  flex: 0 0 auto;
   position: relative;
   z-index: 1;
   padding: clamp(0.9rem, 0.74rem + 0.8vh, 1.25rem);
@@ -142,15 +143,13 @@
 
 .brand-description {
   margin-top: clamp(0.35rem, 0.08rem + 0.95vh, 0.72rem);
-  max-height: clamp(2.2rem, 0.8rem + 5vh, 4.8rem);
   opacity: 1;
-  overflow: hidden;
+  overflow: visible;
   transform: none;
   font-size: clamp(0.92rem, 0.84rem + 0.16vh, 1rem);
   line-height: clamp(1.38, 1.18 + 0.32vh, 1.55);
   transition:
     margin-top 180ms ease,
-    max-height 180ms ease,
     opacity 180ms ease,
     transform 180ms ease;
 }
@@ -189,13 +188,15 @@
 .brand.is-condensed .brand-description {
   margin-top: 0;
   max-height: 0;
+  overflow: hidden;
   opacity: 0;
   transform: translateY(-0.28rem);
 }
 
 .rail-nav {
   flex: 0 1 auto;
-  padding: 0.56rem;
+  padding: var(--rail-nav-padding);
+  gap: var(--rail-nav-gap);
   transition: height 180ms ease;
 }
 
@@ -207,10 +208,14 @@
 .rail-link {
   display: flex;
   align-items: center;
-  gap: 0.72rem;
-  padding: 0.78rem 0.84rem 0.78rem 0.68rem;
+  gap: var(--rail-link-gap);
+  padding:
+    var(--rail-link-padding-y)
+    var(--rail-link-padding-right)
+    var(--rail-link-padding-y)
+    var(--rail-link-padding-left);
   position: relative;
-  border-radius: var(--radius-md);
+  border-radius: var(--rail-link-radius);
   border: 1px solid transparent;
   color: var(--ink-soft);
   transition:
@@ -268,8 +273,8 @@
 .node:not(.lab-orb-signal) {
   position: relative;
   flex: 0 0 auto;
-  width: 0.9rem;
-  height: 0.9rem;
+  width: var(--rail-node-size);
+  height: var(--rail-node-size);
   border-radius: 50%;
   border: 1px solid var(--line);
   background:
@@ -337,14 +342,17 @@
 .nav-item-label,
 .rail-link .label {
   font-weight: 600;
+  font-size: var(--rail-link-label-size);
+  line-height: 1.15;
   letter-spacing: 0.01em;
 }
 
 .rail-status {
-  padding: 1rem;
+  flex: 0 0 auto;
+  padding: var(--rail-status-padding);
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.9rem;
+  gap: var(--rail-status-gap);
   align-items: start;
 }
 
@@ -357,8 +365,8 @@
 }
 
 .status-indicator {
-  width: 2.6rem;
-  height: 2.6rem;
+  width: var(--rail-status-indicator-size);
+  height: var(--rail-status-indicator-size);
   border-radius: 50%;
   background:
     radial-gradient(circle at 42% 34%, rgba(var(--white-rgb), 0.95) 0%, rgba(230, 236, 241, 0.78) 58%, rgba(200, 210, 220, 0.45) 100%),
@@ -372,6 +380,11 @@
   color: var(--ink-faint);
   display: inline-block;
   margin-bottom: 0.05rem;
+}
+
+.rail-status p {
+  font-size: var(--rail-status-text-size);
+  line-height: var(--rail-status-text-line-height);
 }
 
 @media (prefers-reduced-motion: reduce) {
